@@ -9,7 +9,7 @@ If you would like to know more about RabbitMQ, please visit its [official websit
 
 ##Program Structures  
 * virtualStreamProcess.erl
-* resourceProcessMock.erl
+* resourceProcessMock.erl  Rightnow, this file is only base for the comming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code. It is a data generating process.
 * streamProcess.erl
 * datapoints_resource.erl  
 
