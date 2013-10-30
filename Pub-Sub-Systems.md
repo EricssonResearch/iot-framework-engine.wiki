@@ -20,3 +20,6 @@ If you would like to know more about RabbitMQ, please visit its [official websit
 * Datapoints  
 
 ##Clients  
+* web pages
+* sessions
+* users  
