@@ -1,6 +1,9 @@
 When a new datapoint arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. This system also supports the dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. NodeJS and socket.io are used to interact withe web pages. On the other hand, NodeJS and socket.io could be replaced by STOMP and socketJS. but according to related testing, the combination of NodeJS and socket.io is more efficient.  
 ##RabbitMQ  
-RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It could run on majority of operating systems and is quite easy to use. RabbitMQ has offerd client`s libraries for many mainstream programming languages, including Erlang which we are using in this project.  
+RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It could run on majority of operating systems and is quite easy to use. RabbitMQ has offerd client`s libraries for many mainstream programming languages, including Erlang which we are using in this project. RabbitMQ is AMQP based protocol and the following are essential concepts:  
+* Queues
+* Exchange  
+* Publisher/Subscriber  
 ##Program Structures  
 ##Concepts  
 ##Clients  
