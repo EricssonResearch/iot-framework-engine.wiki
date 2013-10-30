@@ -8,5 +8,10 @@ RabbitMQ is a message broker and provides robust messaging for many successful c
 If you would like to know more about RabbitMQ, please visit its [official website](http://www.rabbitmq.com/).    
 
 ##Program Structures  
+* virtualStreamProcess.erl
+* resourceProcessMock.erl
+* streamProcess.erl
+* datapoints_resource.erl  
+
 ##Concepts  
 ##Clients  
