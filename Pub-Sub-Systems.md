@@ -14,4 +14,9 @@ If you would like to know more about RabbitMQ, please visit its [official websit
 * datapoints_resource.erl  
 
 ##Concepts  
+* Streams
+* VirtualStreams
+* Prediction
+* Datapoints  
+
 ##Clients  
