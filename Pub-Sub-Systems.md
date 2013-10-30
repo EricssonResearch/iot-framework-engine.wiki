@@ -20,6 +20,6 @@ If you would like to know more about RabbitMQ, please visit its [official websit
 * Datapoints  
 
 ##Clients  
-* web pages
-* sessions
-* users  
+* web pages  Pub/Sub system could push data to webpages which enable dynamic visualization and prediction. 
+* sessions  When user close the web pages, he or she may be still connected to our system, so in this sense, our system will still need to push the data to the user`s session.
+* users  One stream may have some certain trigger, when 'special' data comes, the user need to be notified. We suppose to implement this functionality via sending email.
