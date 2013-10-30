@@ -3,7 +3,7 @@ When a new datapoint arrives for a stream, it is published in the pub/sub system
 RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It could run on majority of operating systems and is quite easy to use. RabbitMQ has offerd client`s libraries for many mainstream programming languages, including Erlang which we are using in this project. RabbitMQ is AMQP based protocol and the following are essential concepts:  
 * Queues Queues are used to cahce incoming messages and the clients could fetch messages from the queue.
 * Exchange Exchange is used to distribute messages according to their topics or the queue message subscribe to. One exchange for one publisher.
-* Publisher/Subscriber  
+* Publisher/Subscriber  the publishers could be stream processes and the subscribers could be webpages or sessions or users.
 
 If you would like to know more about RabbitMQ, please visit its [official website](http://www.rabbitmq.com/).    
 
