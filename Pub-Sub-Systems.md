@@ -4,7 +4,7 @@ RabbitMQ is a message broker and provides robust messaging for many successful c
 * Queues
 * Exchange
 * Publisher/Subscriber
-If you would like to know more about RabbitMQ, please visit its [official website](http://www.rabbitmq.com/).  
+If you would like to know more about RabbitMQ, please visit its [official website](http://www.rabbitmq.com/).    
 ##Program Structures  
 ##Concepts  
 ##Clients  
