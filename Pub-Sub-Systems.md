@@ -8,10 +8,10 @@ RabbitMQ is a message broker and provides robust messaging for many successful c
 If you would like to know more about RabbitMQ, please visit its [official website](http://www.rabbitmq.com/).    
 
 ##Program Structures  
-* virtualStreamProcess.erl
-* resourceProcessMock.erl    Rightnow, this file is only base for the comming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code. It is a data generating process.
-* streamProcess.erl
-* datapoints_resource.erl  
+* virtualStreamProcess.erl  The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
+* resourceProcessMock.erl  Rightnow, this file is only base for the comming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code. It is a data generating process.
+* streamProcess.erl  The implementation of the stream process, each stream process is associated with one stream.
+* datapoints_resource.erl
 
 ##Concepts  
 * Streams
