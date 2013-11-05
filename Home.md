@@ -27,6 +27,10 @@ Welcome to the sensor-cloud wiki!
     * [[Forecast package in R|Setup#Forecast package in R]]
 * [[Downloading the project|Setup#Downloading the project]]
     * [[Downloading dependencies|Setup#Downloading dependencies]]
+* [[Running the elasticsearch server|Setup#Running the elasticsearch server]]
+    * [[Configuring ES|Setup#Configuring ES]]
+* [[Run the application|Setup#Run the application]]
+* [[Running tests|Setup#Running tests]]
 
 ## API
 * [[API]]
