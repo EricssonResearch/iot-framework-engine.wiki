@@ -8,7 +8,7 @@ http://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erl
 
 Install it:
 
-```
+```bat
 sudo dpkg -i <deb file>
 ```
 
