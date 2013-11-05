@@ -20,17 +20,17 @@ When a new data point arrives for a stream, it is published in the pub/sub syste
 
 ##Program Structure
 [Top](Pub-Sub-Systems)  
-* **virtualStreamProcess.erl**  The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
-* resourceProcessMock.erl  Rightnow, this file is only base for the comming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code. It is a data generating process.
-* streamProcess.erl  The implementation of the stream process, each stream process is associated with one stream.
-* datapoints_resource.erl
+* **virtualStreamProcess.erl** The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
+* **resourceProcessMock.erl** Test replacement for the coming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code.
+* **streamProcess.erl** Implementation of a stream process. Each stream process is associated with one stream and handles to push data both to the DB and to the pub/sub system.
+* **datapoints_resource.erl** handles a data point when provided via the API.
 
 
 ##Clients
 [Top](Pub-Sub-Systems)  
-* web pages  Pub/Sub system could push data to webpages which enable dynamic visualization and prediction.
-* sessions  When user close the web pages, he or she may be still connected to our system, so in this sense, our system will still need to push the data to the user`s session.
-* users  One stream may have some certain trigger, when 'special' data comes, the user need to be notified. We suppose to implement this functionality via sending email.
+* **Web pages** Pub/Sub system could push data to webpages which enable dynamic visualization.
+* **Sessions** Inform a logged on user about their subscriptions.
+* **Users** Inform logged of users about their subscriptions.
 
 
 ##RabbitMQ
