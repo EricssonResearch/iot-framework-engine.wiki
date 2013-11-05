@@ -7,19 +7,24 @@ A user is created by doing a POST request to the API at the users tab, i.e. "API
 ###Example (webmachine running locally):
 ```haxe
 user@host ~ $ curl -XPOST 'localhost:8000/users' -H "Content-type: application/json" -d '{"username" : "Tomas"}'
-(add response)
 ```
-This has now added the given user document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
+Response:
+```haxe
+{"ok":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":1}
+```
+This has now added the given user document to the system and it was assigned the id E9ECUfb3Q6eNq6e8d1pgUg from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Resource
 A resource is created by doing a POST request to the API at the resources tab, i.e. "API-URI"/resources, where you send along a JSON object that is the resource that you want to create. Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: application/json" -d '{"user_id":"(add userid)","name":"Resource1","tags":"temperature,Uppsala","description":"Temperature in Uppsala","type":"Temperature","manufacturer":"Ericsson","model":"MES013","make":"23","serial":"0943123","location":"59.8581,17.6447","active":"true","uri":"http://uppsala.com","polling_freq":"20","creation_date":"2013-09-23"}'
+user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: application/json" -d '{"user_id":"E9ECUfb3Q6eNq6e8d1pgUg","name":"Resource1","tags":"temperature,Uppsala","description":"Temperature in Uppsala","type":"Temperature","manufacturer":"Ericsson","model":"MES013","make":"23","serial":"0943123","location":"59.8581,17.6447","active":"true","uri":"http://uppsala.com","polling_freq":"20","creation_date":"2013-09-23"}'
+```
+```haxe
 (add response)
 ```
-This has now added the resource document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
+This has now added the resource document to the system and it was assigned the id (add id) from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Stream
 A stream is created by doing a POST request to the API at the stream tab, i.e. "API-URI"/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to "API-URI"/users/"uid"/resources/"rid"/streams and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
