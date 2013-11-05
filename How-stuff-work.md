@@ -5,7 +5,11 @@ We are using elasticsearch for our datastore. Elasticsearch works like a documen
 A "flexible and powerful open source, distributed real-time
 search and analytics engine for the cloud" - http://www.elasticsearch.org/
 
+Elasticsearch is running with the default options. This means you can do http requests to it at port 9200. See [[Setup]] for installation instructions.
 
+Configuration of our elasticsearch server can be found here: https://github.com/projectcs13/elasticsearch/blob/configured/config/elasticsearch.yml
+
+Basically, the only thing we have changed is the cluster name.
 ## Entities
 The entities that exist within our system. Each of these entities is a special type of Elasticsearch document.
 ###  Users
