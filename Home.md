@@ -1,6 +1,6 @@
 Welcome to the sensor-cloud wiki!
 
-## How stuff work
+## [[How stuff work]]
 * Webmachine/Mochiweb
 * Data store
     * Entities
