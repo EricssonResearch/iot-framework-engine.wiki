@@ -37,24 +37,28 @@ Welcome to the sensor-cloud wiki!
 * [[Creating|API#Creating]]
     * [[Creating a User|API#Creating-a-User]]
     * [[Creating a Resource|API#Creating-a-Resource]]
-    * Creating a Stream
-    * Creating a Virtual Stream
-    * Creating a Group
-* Reading
-    * Reading a User
-    * Reading a Resource
-    * Reading a Stream
-    * Reading a Virtual Stream
-    * Reading a Group
-* Updating
-    * Updating a User
-    * Updating a Resource
-    * Updating a Stream
-    * Updating a Virtual Stream
-    * Updating a Group
-* Deleting
-    * Deleting a User
-    * Deleting a Resource
-    * Deleting a Stream
-    * Deleting a Virtual Stream
-    * Deleting a Group
+    * [[Creating a Stream|API#Creating a Stream]]
+    * [[Creating a Datapoint|API#Creating a Datapoint]]
+    * [[Creating a Virtual Stream|API#Creating a Virtual Stream]]
+    * [[Creating a Group|API#Creating a Group]]
+* [[Reading|API#Creating]]
+    * [[Reading a User|API#Reading-a-User]]
+    * [[Reading a Resource|API#Reading-a-Resource]]
+    * [[Reading a Stream|API#Reading a Stream]]
+    * [[Reading a Datapoint|API#Reading a Datapoint]]
+    * [[Reading a Virtual Stream|API#Reading a Virtual Stream]]
+    * [[Reading a Group|API#Reading a Group]]
+* [[Updating
+    * [[Updating a User|API#Updating-a-User]]
+    * [[Updating a Resource|API#Updating-a-Resource]]
+    * [[Updating a Stream|API#Updating a Stream]]
+    * [[Updating a Datapoint|API#Updating a Datapoint]]
+    * [[Updating a Virtual Stream|API#Updating a Virtual Stream]]
+    * [[Updating a Group|API#Updating a Group]]
+* [[Deleting|API#Creating]]
+    * [[Deleting a User|API#Deleting-a-User]]
+    * [[Deleting a Resource|API#Deleting-a-Resource]]
+    * [[Deleting a Stream|API#Deleting a Stream]]
+    * [[Deleting a Datapoint|API#Deleting a Datapoint]]
+    * [[Deleting a Virtual Stream|API#Deleting a Virtual Stream]]
+    * [[Deleting a Group|API#Deleting a Group]]
