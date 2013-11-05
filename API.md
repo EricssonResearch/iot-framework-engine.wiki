@@ -34,7 +34,7 @@ This has now added the stream document to the system and it was assigned the id 
 A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. "API-URI"/streams/"sid"/data, where you send along a JSON object that is the data-point that you want to create. The timestamp will soon be changed to be created server side so this will soon be removed.
 
 ###Example (webmachine running locally):
-user@host ~ $ curl -XPOST 'localhost:8000/users' -H 'Content-type: application/json' -d '{"timestamp" : "20131105T114543.0000", "value" : -2.5}'
+user@host ~ $ curl -XPOST 'localhost:8000/streams/(add stream id)/data' -H 'Content-type: application/json' -d '{"timestamp" : "20131105T114543.0000", "value" : -2.5}'
 (add response)
 
 This has now added the given data-point document to the system, with the field "streamid" added with value "sid", and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
@@ -53,7 +53,7 @@ A user is read by doing a GET request to the API at the users tab with the id of
 user@host ~ $ curl -XGET 'localhost:8000/users/(add userid)'
 (add response)
 
-This will return the document specified by the user id.
+This will return the user document specified by the user id.
 
 user@host ~ $ curl -XGET 'localhost:8000/users'
 (add response)
@@ -61,13 +61,13 @@ user@host ~ $ curl -XGET 'localhost:8000/users'
 This will return of all user documents currently in the system.
 
 ## Reading a Resource or listing several Resources
-A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. "API-URI"/resource/"uid" or if you want to list all resources do a GET request to the resources tab, i.e. "API-URI"/resources, if you want to list all resource beloing to a user do a get request to the same tab but before specify the user under the users tab, i.e. "API-URI"/users/"uid"/resources.
+A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. "API-URI"/resources/"uid" or if you want to list all resources do a GET request to the resources tab, i.e. "API-URI"/resources, if you want to list all resource belonging to a user do a get request to the same tab but before specify the user under the users tab, i.e. "API-URI"/users/"uid"/resources.
 
 ###  Example (webmachine running locally):
 user@host ~ $ curl -XGET 'localhost:8000/resources/(add resourceid)'
 (add response)
 
-This will return the document specified by the resource id.
+This will return the resource document specified by the resource id.
 
 user@host ~ $ curl -XGET 'localhost:8000/resources'
 (add response)
@@ -75,12 +75,41 @@ user@host ~ $ curl -XGET 'localhost:8000/resources'
 This will return of all resource documents currently in the system.
 
 
-user@host ~ $ curl -XGET 'localhost:8000/users/"uid"/resources'
+user@host ~ $ curl -XGET 'localhost:8000/users/(add user id)/resources'
 (add response)
 
-This will return of all resource documents owned by user with "uid" currently in the system.
+This will return of all resource documents owned by user with the given user id currently in the system.
 
 ## Reading a Stream or listing several Streams
-## Reading a Data-Point or listing several Data-Points
+A strean is read by doing a GET request to the API at the streams tab with the id of the stream you want, i.e. "API-URI"/streams/"sid" or if you want to list all streams do a GET request to the streams tab, i.e. "API-URI"/streams, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. "API-URI"/users/"uid"/resources/"rid"/streams.
+
+###  Example (webmachine running locally):
+user@host ~ $ curl -XGET 'localhost:8000/streams/(add streamid)'
+(add response)
+
+This will return the stream document specified by the given stream id.
+
+user@host ~ $ curl -XGET 'localhost:8000/streams'
+(add response)
+
+This will return of all stream documents currently in the system.
+
+
+user@host ~ $ curl -XGET 'localhost:8000/users/(add user id)/resources/(add resource id)/streams'
+(add response)
+
+This will return of all stream documents owned by resource with the given resource id currently in the system.
+
+## Reading Reading a Data-Point or listing several Data-Points
+A data-point can not currently be read individually but you can list all the data points belonging to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. "API-URI"/streams/"sid"/data
+
+user@host ~ $ curl -XGET 'localhost:8000/streams/(add stream id)/data'
+(add response)
+
+This will return of all data-point documents owned by the stream with the given stream id currently in the system.
+
 ## Reading a Group or listing several Groups
+Not implemented yet.
+
 ## Reading a Virtual-Stream or listing several Virtual-Streams
+Not implemented yet.
