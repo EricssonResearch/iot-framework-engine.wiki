@@ -35,18 +35,24 @@ rErlang is our internal api for connecting Erlang and R. It is included as a dep
 ### forecast package in R
 This one needs to be done manually, but is only required for actually running predictions. Start R in a terminal with the command `R`. Inside R, enter the following: `install.packages("forecast")`, choose `y` twice, then select the mirror you want to use (preferably one close to you). Once the installation is done, you can quit R with `q()`, and you are ready to go.
 
-## Running the project:
-This will download and install all dependencies.
-> make install
+## Downloading the project:
+All you need to do is check out our project. We recommend using the develop branch, as it is the latest (most) stable. The demo branch periodically has some newer functionality, but stability is not guaranteed.
+
+### Downloading dependencies:
+Just run the following command and all dependencies (except for R) will download and install automatically:
+`make install`
 
 ## Running the elasticsearch server
 This will run the elasticsearch server on your computer.
-> make run_es
+`make run_es`
+
+Our back-end can be started without it, but the API can not be used unless it is started. 
 
 ### Configuring ES
-COMING SOON
+COMING SOON.
+
 ## Run the application
-> make run
+`make run`
 
 ## Running tests:
 > make test
