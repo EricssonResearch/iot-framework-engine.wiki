@@ -12,7 +12,7 @@ user@host ~ $ curl -XPOST 'localhost:8000/users' -H "Content-type: application/j
 This has now added the given user document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
 
 ##Creating a Resource
-A resource is created by doing a POST request to the API at the resources tab, i.e. "API-URI"/resources, where you send along a JSON object that is the resource that you want to create.
+A resource is created by doing a POST request to the API at the resources tab, i.e. "API-URI"/resources, where you send along a JSON object that is the resource that you want to create. Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -22,7 +22,7 @@ user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: applicati
 This has now added the resource document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
 
 ##Creating a Stream
-A stream is created by doing a POST request to the API at the stream tab, i.e. "API-URI"/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to "API-URI"/users/"uid"/resources/"rid"/streams and then then the field "resource_id" will be added to the document with the value "rid"
+A stream is created by doing a POST request to the API at the stream tab, i.e. "API-URI"/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to "API-URI"/users/"uid"/resources/"rid"/streams and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
