@@ -5,7 +5,7 @@
 ###  Users
 ### Resources
 
-**Fields currently in a resource:  **   
+**Fields currently in a resource:**   
 user_id
 name
 tags
@@ -40,7 +40,7 @@ creation_date
 
 ### Virtual Streams
 
-**Fields currently in a virtual stream:  **
+**Fields currently in a virtual stream:**
 * name
 * description
 * tags
