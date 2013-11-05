@@ -5,7 +5,7 @@ The API handles all external calls to the system in a RESTful manner. The back-e
 A user is created by doing a POST request to the API at the users tab, i.e. "API-URI"/users, where you send along a JSON object that is the user that you want to create.
 
 ###Example (webmachine running locally):
-user@host ~ $ curl -XPOST 'localhost:8000/users' -H 'Content-type: application/json' -d '{"username" : "Tomas"}'
+user@host ~ $ curl -XPOST 'localhost:8000/users' -H "Content-type: application/json" -d '{"username" : "Tomas"}'
 (add response)
 
 This has now added the given user document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
@@ -14,7 +14,7 @@ This has now added the given user document to the system and it was assigned the
 A resource is created by doing a POST request to the API at the resources tab, i.e. "API-URI"/resources, where you send along a JSON object that is the resource that you want to create.
 
 ###Example (webmachine running locally):
-user@host ~ $ curl -XPOST 'localhost:8000/resources' -H 'Content-type: application/json' -d '{"user_id":"(add userid)","name":"Resource1","tags":"temperature,Uppsala","description":"Temperature in Uppsala","type":"Temperature","manufacturer":"Ericsson","model":"MES013","make":"23","serial":"0943123","location":"59.8581,17.6447","active":"true","uri":"http://uppsala.com","polling_freq":"20","creation_date":"2013-09-23"}'
+user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: application/json" -d '{"user_id":"(add userid)","name":"Resource1","tags":"temperature,Uppsala","description":"Temperature in Uppsala","type":"Temperature","manufacturer":"Ericsson","model":"MES013","make":"23","serial":"0943123","location":"59.8581,17.6447","active":"true","uri":"http://uppsala.com","polling_freq":"20","creation_date":"2013-09-23"}'
 (add response)
 
 This has now added the resource document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
@@ -23,7 +23,7 @@ This has now added the resource document to the system and it was assigned the i
 A stream is created by doing a POST request to the API at the stream tab, i.e. "API-URI"/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to "API-URI"/users/"uid"/resources/"rid"/streams and then then the field "resource_id" will be added to the document with the value "rid"
 
 ###Example (webmachine running locally):
-user@host ~ $ curl -XPOST 'localhost:8000/resources' -H 'Content-type: application/json' -d '{"resource_id":"(add resourceid)","name":"Stream1","tags":\"temperature,celsius,Norrtalje","description":"Temperature in Celsius in Norrtalje","private":"false","type":"Temperature","unit":"celsius","accuracy":0.95,"min_val":-50.0,"max_val":50.0,"active":"true","user_ranking":10.0,"subscribers":6,"last_updated":"2013-10-05T010502.0000", "creation_date":"2013-10-01","history_size": 5000,"location":"59.7667,18.7000"}'
+user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: application/json" -d '{"resource_id":"(add resourceid)","name":"Stream1","tags":\"temperature,celsius,Norrtalje","description":"Temperature in Celsius in Norrtalje","private":"false","type":"Temperature","unit":"celsius","accuracy":0.95,"min_val":-50.0,"max_val":50.0,"active":"true","user_ranking":10.0,"subscribers":6,"last_updated":"2013-10-05T010502.0000", "creation_date":"2013-10-01","history_size": 5000,"location":"59.7667,18.7000"}'
 (add response)
 
 This has now added the stream document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
@@ -34,7 +34,7 @@ This has now added the stream document to the system and it was assigned the id 
 A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. "API-URI"/streams/"sid"/data, where you send along a JSON object that is the data-point that you want to create. The timestamp will soon be changed to be created server side so this will soon be removed.
 
 ###Example (webmachine running locally):
-user@host ~ $ curl -XPOST 'localhost:8000/streams/(add stream id)/data' -H 'Content-type: application/json' -d '{"timestamp" : "20131105T114543.0000", "value" : -2.5}'
+user@host ~ $ curl -XPOST 'localhost:8000/streams/(add stream id)/data' -H "Content-type: application/json" -d '{"timestamp" : "20131105T114543.0000", "value" : -2.5}'
 (add response)
 
 This has now added the given data-point document to the system, with the field "streamid" added with value "sid", and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
@@ -81,7 +81,7 @@ user@host ~ $ curl -XGET 'localhost:8000/users/(add user id)/resources'
 This will return of all resource documents owned by user with the given user id currently in the system.
 
 ## Reading a Stream or listing several Streams
-A strean is read by doing a GET request to the API at the streams tab with the id of the stream you want, i.e. "API-URI"/streams/"sid" or if you want to list all streams do a GET request to the streams tab, i.e. "API-URI"/streams, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. "API-URI"/users/"uid"/resources/"rid"/streams.
+A stream is read by doing a GET request to the API at the streams tab with the id of the stream you want, i.e. "API-URI"/streams/"sid" or if you want to list all streams do a GET request to the streams tab, i.e. "API-URI"/streams, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. "API-URI"/users/"uid"/resources/"rid"/streams.
 
 ###  Example (webmachine running locally):
 user@host ~ $ curl -XGET 'localhost:8000/streams/(add streamid)'
@@ -103,6 +103,7 @@ This will return of all stream documents owned by resource with the given resour
 ## Reading Reading a Data-Point or listing several Data-Points
 A data-point can not currently be read individually but you can list all the data points belonging to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. "API-URI"/streams/"sid"/data
 
+###  Example (webmachine running locally):
 user@host ~ $ curl -XGET 'localhost:8000/streams/(add stream id)/data'
 (add response)
 
@@ -112,4 +113,41 @@ This will return of all data-point documents owned by the stream with the given 
 Not implemented yet.
 
 ## Reading a Virtual-Stream or listing several Virtual-Streams
+Not implemented yet.
+
+# Updating
+## Updating a User
+A user is updated by doing a POST request to the API at the users tab with the id of the user you want to update, i.e. "API-URI"/users/"uid". This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+
+###  Example (webmachine running locally):
+user@host ~ $ curl -XPOST 'localhost:8000/users/(add user id)' -H "Content-type: application/json" -d '{"username" : "Andreas"}'
+(add response)
+
+This will now update the user document with the given user id to have the new username of Andreas, all the other fields will have the same values as before the update.
+
+## Updating a Resource
+A resource is updated by doing a POST request to the API at the resources tab with the id of the resource you want to update, i.e. "API-URI"/resources/"rid". This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+
+###  Example (webmachine running locally):
+user@host ~ $ curl -XPOST 'localhost:8000/resources/(add resource id)' -H "Content-type: application/json" -d '{"name" : "Resource0","description":"Temperature in Uppsala Centrum"}'
+(add response)
+
+This will now update the resource document with the given resource id to have the new name of Resource0 and the new description of Temperature in Uppsala Centrum, all the other fields will have the same values as before the update.
+
+## Updating a Stream
+A stream is updated by doing a POST request to the API at the streams tab with the id of the stream you want to update, i.e. "API-URI"/streams/"sid". This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+
+###  Example (webmachine running locally):
+user@host ~ $ curl -XPOST 'localhost:8000/streams/(add stream id)' -H "Content-type: application/json" -d '{"name" : "Stream0","description":"Temperature in Uppsala Centrum in Celsius"}'
+(add response)
+
+This will now update the stream document with the given stream id to have the new name of Stream0 and the new description of Temperature in Uppsala Centrum in Celsius, all the other fields will have the same values as before the update.
+
+## Updating a Data-Point
+Not allowed in the system.
+
+## Updating a Group
+Not implemented yet.
+
+## Updating a Virtual-Stream
 Not implemented yet.
