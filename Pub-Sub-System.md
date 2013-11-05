@@ -1,9 +1,63 @@
-1. [Concepts](Pub-Sub-System#concepts)
-2. [Overview](Pub-Sub-System#overview)
-3. [Program Structure](Pub-Sub-System#program-structure)
-4. [Clients](Pub-Sub-System#clients)
-5. [RabbitMQ](Pub-Sub-Systemsrabbitmq)
+1. [How to subscribe](Pub-Sub-System#how-to-subscribe)
+2. [How to publish](Pub-Sub-System#how-to-publish)
+3. [Concepts](Pub-Sub-System#concepts)
+4. [Overview](Pub-Sub-System#overview)
+5. [Program Structure](Pub-Sub-System#program-structure)
+6. [Clients](Pub-Sub-System#clients)
+7. [RabbitMQ](Pub-Sub-Systemsrabbitmq)
 
+## How to subscribe
+[Top](Pub-Sub-System)  
+In the system each stream/virtual stream has it own exchange in RabbitMQ and clients subscribe to these exchanges by hooking up queues to them. To subscribe you need to connect to the exchange, this is an example how to do it in an Erlang module:  
+
+        %% Connect  
+        {ok, Connection} =
+                amqp_connection:start(#amqp_params_network{host = ?IP_ADDRESS}),
+        
+        %% Open channel
+        {ok, ChannelIn} = amqp_connection:open_channel(Connection),
+
+        %% Declare queue
+        amqp_channel:call(ChannelIn, #'exchange.declare'{exchange = ?EXCHANGE, type = ?TYPE}),
+        #'queue.declare_ok'{queue = QueueIn} = amqp_channel:call(ChannelIn, #'queue.declare'{exclusive = true}),
+        amqp_channel:call(ChannelIn, #'queue.bind'{exchange = ?EXCHANGE, queue = QueueIn}),
+
+        %% Subscribe to INPUT queue
+        amqp_channel:subscribe(ChannelIn, #'basic.consume'{queue = QueueIn, no_ack = true}, self()),
+        receive
+                {#'basic.deliver'{}, #amqp_msg{payload = Body}} ->
+                      // Do something with the data
+        end.
+
+For further details check the documentation [here](http://www.rabbitmq.com/erlang-client-user-guide.html)  
+  
+How to subscribe via Node.js using rabbit.js:  
+
+        var sub = context.socket('SUB');
+        sub.connect(?EXCHANGE);
+        sub.on('data', function(data) {
+                // Do something with the data
+        });
+
+For further details check the documentation [here](https://github.com/squaremo/rabbit.js)  
+
+
+## How to publish
+[Top](Pub-Sub-System)  
+When a data point is published it is published to an exchange and sent to the queues in a specified manner, this is an example of doing a fanout in an Erlang module:  
+
+        %% Connect
+        {ok, Connection} =
+                amqp_connection:start(#amqp_params_network{host = ?IP_ADDRESS}),
+        %% Open channel
+        {ok, ChannelOut} = amqp_connection:open_channel(Connection),
+        %% Declare exchange
+        amqp_channel:call(ChannelOut, #'exchange.declare'{exchange = ?EXCHANGE, type = <<"fanout">>}),
+        %% Publish data point
+        amqp_channel:cast(Channel, #'basic.publish'{exchange = ?EXCHANGE}, #amqp_msg{payload = ?DATAPOINT}).
+
+For further details check the documentation [here](http://www.rabbitmq.com/erlang-client-user-guide.html)  
+Check the documentation [here](https://github.com/squaremo/rabbit.js) for how to publish via Node.js
 
 ##Concepts
 [Top](Pub-Sub-System)  
