@@ -2,7 +2,7 @@ The API handles all external calls to the system in a RESTful manner. The back-e
 
 #Creating
 ##Creating a User
-A user is created by doing a POST request to the API at the users tab, i.e. \<API-URI\>/users, where you send along a JSON object that is the user that you want to create.
+A user is created by doing a POST request to the API at the users tab, i.e. `<API-URI>/users`, where you send along a JSON object that is the user that you want to create.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -15,7 +15,7 @@ Response:
 This has now added the given user document to the system and it was assigned the id `E9ECUfb3Q6eNq6e8d1pgUg` from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Resource
-A resource is created by doing a POST request to the API at the resources tab, i.e. <API-URI>/resources, where you send along a JSON object that is the resource that you want to create. Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
+A resource is created by doing a POST request to the API at the resources tab, i.e. \<API-URI\>/resources, where you send along a JSON object that is the resource that you want to create. Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -28,7 +28,7 @@ Response:
 This has now added the resource document to the system and it was assigned the id `yYiUDG6QRfiVt2ey37AuDA` from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Stream
-A stream is created by doing a POST request to the API at the stream tab, i.e. <API-URI>/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to <API-URI>/users/<UID>/resources/<RID>/streams and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
+A stream is created by doing a POST request to the API at the stream tab, i.e. \<API-URI\>/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to \<API-URI\>/users/\<UID\>/resources/\<RID\>/streams and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -42,7 +42,7 @@ This has now added the stream document to the system and it was assigned the id 
 (add example for the other URI)
 
 ##Creating a Data-Point
-A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. <API-URI>/streams/<SID>/data, where you send along a JSON object that is the data-point that you want to create. Timestamp will soon be changed so it is generated server side so then that field should not be part of the document here.
+A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. \<API-URI\>/streams/\<SID\>/data, where you send along a JSON object that is the data-point that you want to create. Timestamp will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -64,7 +64,7 @@ Not implemented yet.
 
 # Reading
 ## Reading a User or listing several Users
-A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. <API-URI>/users/<UID> or if you want to list all users do a GET request to the users tab, i.e. <API-URI>/users.
+A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. \<API-URI\>/users/\<UID\> or if you want to list all users do a GET request to the users tab, i.e. \<API-URI\>/users.
 
 ###  Example (webmachine running locally):
 ```haxe
