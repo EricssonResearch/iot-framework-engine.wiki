@@ -8,19 +8,19 @@
 ##Concepts
 [Top](Pub-Sub-System)  
 * **Streams.** A stream is a flow of data. A user can subscribe to a stream.
-* **Virtual Streams.** A virtual stream subscribes to a one or several streams/virtual streams and process incoming data according to a defined function, which could be a prediction or some other aggregation of data. A user can subscribe to a virtual stream.
+* **Virtual Streams.** A virtual stream subscribes to one or several streams/virtual streams and process incoming data according to a defined function, which could be a prediction or some other aggregation of data. A user can subscribe to a virtual stream.
 * **Prediction.** Currently, the predictions are calculated using R.
-* **Data points.** A data point is a data value for a stream. When the system receives a data point from a external resources in Json format, the system parse it and transform it to a data point. A data point contains three attributes: Stream id, Time stamp and Value.
+* **Data points.** A data point is a data value for a stream/virtual stream. When the system receives a data point from a external resources in Json format, the system parse it and transform it to a data point. A data point contains three attributes: Stream id, Time stamp and Value.
 
 
 ## Overview
 [Top](Pub-Sub-Systems)  
-When a new datapoint arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. This system also supports the dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. NodeJS and socket.io are used to interact withe web pages. On the other hand, NodeJS and socket.io could be replaced by STOMP and socketJS. but according to related testing, the combination of NodeJS and socket.io is more efficient.
+When a new data point arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. The system also supports dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. Node.js and Socket.IO are used to interact with the web pages via web-sockets.
 
 
 ##Program Structure
 [Top](Pub-Sub-Systems)  
-* virtualStreamProcess.erl  The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
+* **virtualStreamProcess.erl**  The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
 * resourceProcessMock.erl  Rightnow, this file is only base for the comming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code. It is a data generating process.
 * streamProcess.erl  The implementation of the stream process, each stream process is associated with one stream.
 * datapoints_resource.erl
