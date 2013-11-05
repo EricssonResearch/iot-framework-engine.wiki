@@ -32,7 +32,7 @@ Unfortunately, R does not set the variable R_HOME to what we need to use it from
 ### rErlang
 rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run `make install`. It does require R to compile, so make sure you have done that first.
 
-### forecast package in R
+### Forecast package in R
 This one needs to be done manually, but is only required for actually running predictions. Start R in a terminal with the command `R`. Inside R, enter the following: `install.packages("forecast")`, choose `y` twice, then select the mirror you want to use (preferably one close to you). Once the installation is done, you can quit R with `q()`, and you are ready to go.
 
 ## Downloading the project
