@@ -179,7 +179,7 @@ A user is deleted by doing a DELETE request to the API at the users tab with the
 user@host ~ $ curl -XDELETE 'localhost:8000/users/(add user id)'
 (add response)
 ```
-This has now deleted the user document with the given user id from the Elastic-Search data store.This will also delete all resource documents owned by the given user id and all streams that belong to these resources and should also delete all the data-points belonging to those streams but this is not implemented yet.
+This has now deleted the user document with the given user id from the Elastic-Search data store.This should also delete all resource documents owned by the given user id and all streams that belong to these resources and delete all the data-points belonging to those streams but this has not been merged with develop yet.
 
 ## Deleting a Resource
 A resource is deleted by doing a DELETE request to the API at the resources tab with the id of the resource you want to delete, i.e. "API-URI"/resources/"rid".
@@ -189,7 +189,7 @@ A resource is deleted by doing a DELETE request to the API at the resources tab 
 user@host ~ $ curl -XDELETE 'localhost:8000/resources/(add resource id)'
 (add response)
 ```
-This has now deleted the resource document with the given resource id from the Elastic-Search data store. This will also delete all stream documents owned by the given resource id and all the data-points belonging to those streams. (not sure if all implemented yet)
+This has now deleted the resource document with the given resource id from the Elastic-Search data store. This will also delete all stream documents owned by the given resource id and should also delete all the data-points belonging to these streams but this is not implemented yet.
 
 ## Deleting a Stream
 A stream is deleted by doing a DELETE request to the API at the stream tab with the id of the stream you want to delete, i.e. "API-URI"/streams/"sid".
