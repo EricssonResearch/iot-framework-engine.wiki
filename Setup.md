@@ -43,6 +43,7 @@ All you need to do is check out our project. We recommend using the develop bran
 ### Downloading dependencies
 The following commands will install the needed dependencies:
 `sudo apt-get install -qq xsltproc`
+
 `make install`
 
 ## Running the elasticsearch server
