@@ -1,16 +1,16 @@
-1. [Concepts](Pub-Sub-Systems#concepts)
-2. [Overview](Pub-Sub-Systems#overview)
-3. [Program Structure](Pub-Sub-Systems#program-structure)
-4. [Clients](Pub-Sub-Systems#clients)
-5. [RabbitMQ](Pub-Sub-Systems#rabbitmq)
+1. [Concepts](Pub-Sub-System#concepts)
+2. [Overview](Pub-Sub-System#overview)
+3. [Program Structure](Pub-Sub-System#program-structure)
+4. [Clients](Pub-Sub-System#clients)
+5. [RabbitMQ](Pub-Sub-Systemsrabbitmq)
 
 
 ##Concepts
-[Top](Pub-Sub-Systems)  
-* **Streams.** A stream is a flow of data. A user could subscribe to a topic, and one topic is associated with a stream.
-* **Virtual Streams.** A virtual stream could subscribe to a few streams, and process coming data to do prediction.
-* **Prediction.**  Currently, the prediction is done using R packages.
-* **Data points.**  A data point is a package of data which is being transporting in our system. When we receive a data from external resources, it is Json format. Then we use parser to transform it to a data point. In our current design, a data point contains three attributes: StreamId, TimeStamp, Value.
+[Top](Pub-Sub-System)  
+* **Streams.** A stream is a flow of data. A user can subscribe to a stream.
+* **Virtual Streams.** A virtual stream subscribes to a one or several streams/virtual streams and process incoming data according to a defined function, which could be a prediction or some other aggregation of data. A user can subscribe to a virtual stream.
+* **Prediction.** Currently, the predictions are calculated using R.
+* **Data points.** A data point is a data value for a stream. When the system receives a data point from a external resources in Json format, the system parse it and transform it to a data point. A data point contains three attributes: Stream id, Time stamp and Value.
 
 
 ## Overview
