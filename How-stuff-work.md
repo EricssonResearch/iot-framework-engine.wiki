@@ -72,18 +72,67 @@ A stream is a representation of a stream of data. A stream has meta-data associa
 ### Groups
 
 # Polling system
+
 # Publisher/Subscriber system
-1. [How to subscribe](Pub-Sub-System#how-to-subscribe)
-2. [How to publish](Pub-Sub-System#how-to-publish)
-3. [How to use a web-socket](Pub-Sub-System#how-to-use-a-web-socket)
-3. [Concepts](Pub-Sub-System#concepts)
-4. [Overview](Pub-Sub-System#overview)
-5. [Program Structure](Pub-Sub-System#program-structure)
-6. [Clients](Pub-Sub-System#clients)
-7. [RabbitMQ](Pub-Sub-System#rabbitmq)
+
+1. [Concepts](Pub-Sub-System#concepts)
+2. [Overview](Pub-Sub-System#overview)
+3. [Clients](Pub-Sub-System#clients)
+4. [Program Structure](Pub-Sub-System#program-structure)
+5. [How to publish](Pub-Sub-System#how-to-publish)
+6. [How to subscribe](Pub-Sub-System#how-to-subscribe)
+7. [How to use a web-socket](Pub-Sub-System#how-to-use-a-web-socket)
+8. [RabbitMQ](Pub-Sub-System#rabbitmq)
+
+##Concepts
+[Top](How-stuff-work#publisher/subscriber-system)  
+* **Streams.** A stream is a flow of data. A user can subscribe to a stream.
+* **Virtual Streams.** A virtual stream subscribes to one or several streams/virtual streams and process incoming data according to a defined function, which could be a prediction or some other aggregation of data. A user can subscribe to a virtual stream.
+* **Prediction.** Currently, the predictions are calculated using R.
+* **Data points.** A data point is a data value for a stream/virtual stream. When the system receives a data point from a external resources in Json format, the system parse it and transform it to a data point.
+
+
+## Overview
+[Top](How-stuff-work#publisher/subscriber-system)  
+When a new data point arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. The system also supports dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. Node.js and Socket.IO are used to interact with the web pages via web-sockets.
+
+
+##Clients
+[Top](How-stuff-work#publisher/subscriber-system)  
+* **Web pages** Pub/Sub system could push data to webpages which enable dynamic visualization.
+* **Sessions** Inform a logged on user about their subscriptions.
+* **Users** Inform logged of users about their subscriptions.
+
+
+##Program Structure
+[Top](How-stuff-work#publisher/subscriber-system)  
+* **virtualStreamProcess.erl** The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
+* **resourceProcessMock.erl** Test replacement for the coming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code.
+* **streamProcess.erl** Implementation of a stream process. Each stream process is associated with one stream and handles to push data both to the DB and to the pub/sub system.
+* **datapoints_resource.erl** handles a data point when provided via the API.
+
+
+## How to publish
+[Top](How-stuff-work#publisher/subscriber-system)  
+When a data point is published it is published to an exchange and sent to the queues in a specified manner, this is an example of doing a fanout in an Erlang module:  
+
+        %% Connect
+        {ok, Connection} =
+                amqp_connection:start(#amqp_params_network{host = ?IP_ADDRESS}),
+        %% Open channel
+        {ok, ChannelOut} = amqp_connection:open_channel(Connection),
+        %% Declare exchange
+        amqp_channel:call(ChannelOut, #'exchange.declare'{exchange = ?EXCHANGE, type = <<"fanout">>}),
+        %% Publish data point
+        amqp_channel:cast(Channel, #'basic.publish'{exchange = ?EXCHANGE}, #amqp_msg{payload = ?DATAPOINT}).
+
+For further details check the documentation [here](http://www.rabbitmq.com/erlang-client-user-guide.html)  
+Check the documentation [here](https://github.com/squaremo/rabbit.js) for how to publish via Node.js
+
+
 
 ## How to subscribe
-[Top](Pub-Sub-System#index)  
+[Top](How-stuff-work#publisher/subscriber-system)  
 In the system each stream/virtual stream has it own exchange in RabbitMQ and clients subscribe to these exchanges by hooking up queues to them. To subscribe you need to connect to the exchange, this is an example how to do it in an Erlang module:  
 
         %% Connect  
@@ -118,24 +167,6 @@ How to subscribe via Node.js using rabbit.js:
 For further details check the documentation [here](https://github.com/squaremo/rabbit.js)  
 
 
-## How to publish
-[Top](Pub-Sub-System#index)  
-When a data point is published it is published to an exchange and sent to the queues in a specified manner, this is an example of doing a fanout in an Erlang module:  
-
-        %% Connect
-        {ok, Connection} =
-                amqp_connection:start(#amqp_params_network{host = ?IP_ADDRESS}),
-        %% Open channel
-        {ok, ChannelOut} = amqp_connection:open_channel(Connection),
-        %% Declare exchange
-        amqp_channel:call(ChannelOut, #'exchange.declare'{exchange = ?EXCHANGE, type = <<"fanout">>}),
-        %% Publish data point
-        amqp_channel:cast(Channel, #'basic.publish'{exchange = ?EXCHANGE}, #amqp_msg{payload = ?DATAPOINT}).
-
-For further details check the documentation [here](http://www.rabbitmq.com/erlang-client-user-guide.html)  
-Check the documentation [here](https://github.com/squaremo/rabbit.js) for how to publish via Node.js
-
-
 ## How to use a web-socket
 [Top](Pub-Sub-System#index)  
 The system allows subscriptions via web-sockets, which is used to update web pages in real time.
@@ -151,36 +182,8 @@ For further details look in the documentation [here](http://socket.io/)
 Tip: If you want to connect several clients on different things through one web-socket, consider using namespaces, a functionality provided in Socket.IO.
 
 
-##Concepts
-[Top](Pub-Sub-System#index)  
-* **Streams.** A stream is a flow of data. A user can subscribe to a stream.
-* **Virtual Streams.** A virtual stream subscribes to one or several streams/virtual streams and process incoming data according to a defined function, which could be a prediction or some other aggregation of data. A user can subscribe to a virtual stream.
-* **Prediction.** Currently, the predictions are calculated using R.
-* **Data points.** A data point is a data value for a stream/virtual stream. When the system receives a data point from a external resources in Json format, the system parse it and transform it to a data point.
-
-
-## Overview
-[Top](Pub-Sub-System#index)  
-When a new data point arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. The system also supports dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. Node.js and Socket.IO are used to interact with the web pages via web-sockets.
-
-
-##Program Structure
-[Top](Pub-Sub-System#index)  
-* **virtualStreamProcess.erl** The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
-* **resourceProcessMock.erl** Test replacement for the coming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code.
-* **streamProcess.erl** Implementation of a stream process. Each stream process is associated with one stream and handles to push data both to the DB and to the pub/sub system.
-* **datapoints_resource.erl** handles a data point when provided via the API.
-
-
-##Clients
-[Top](Pub-Sub-System#index)  
-* **Web pages** Pub/Sub system could push data to webpages which enable dynamic visualization.
-* **Sessions** Inform a logged on user about their subscriptions.
-* **Users** Inform logged of users about their subscriptions.
-
-
 ##RabbitMQ
-[Top](Pub-Sub-System#index)  
+[Top](How-stuff-work#publisher/subscriber-system)  
 RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It runs on a majority of operating systems and is easy to use. RabbitMQ offers client`s libraries for many mainstream programming languages, including Erlang which we are using in this project. RabbitMQ is AMQP based protocol and the following are essential concepts:
 * **Queues.** A queue is used to cache incoming messages and a client could fetch messages from the queue.
 * **Exchange.** A exchange is where data points arrive and distribute to the connected queues according to some rule.
