@@ -46,3 +46,41 @@ Not implemented yet.
 Not implemented yet.
 
 # Reading
+## Reading a User or listing several Users
+A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. "API-URI"/users/"uid" or if you want to list all users do a GET request to the users tab, i.e. "API-URI"/users.
+
+###  Example (webmachine running locally):
+user@host ~ $ curl -XGET 'localhost:8000/users/(add userid)'
+(add response)
+
+This will return the document specified by the user id.
+
+user@host ~ $ curl -XGET 'localhost:8000/users'
+(add response)
+
+This will return of all user documents currently in the system.
+
+## Reading a Resource or listing several Resources
+A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. "API-URI"/resource/"uid" or if you want to list all resources do a GET request to the resources tab, i.e. "API-URI"/resources, if you want to list all resource beloing to a user do a get request to the same tab but before specify the user under the users tab, i.e. "API-URI"/users/"uid"/resources.
+
+###  Example (webmachine running locally):
+user@host ~ $ curl -XGET 'localhost:8000/resources/(add resourceid)'
+(add response)
+
+This will return the document specified by the resource id.
+
+user@host ~ $ curl -XGET 'localhost:8000/resources'
+(add response)
+
+This will return of all resource documents currently in the system.
+
+
+user@host ~ $ curl -XGET 'localhost:8000/users/"uid"/resources'
+(add response)
+
+This will return of all resource documents owned by user with "uid" currently in the system.
+
+## Reading a Stream or listing several Streams
+## Reading a Data-Point or listing several Data-Points
+## Reading a Group or listing several Groups
+## Reading a Virtual-Stream or listing several Virtual-Streams
