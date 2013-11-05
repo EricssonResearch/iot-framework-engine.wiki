@@ -217,7 +217,7 @@ user@host ~ $ curl -XDELETE 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg'
 ```
 Response:
 ```haxe
-a
+{"ok":true,"found":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":3}
 ```
 This has now deleted the user document with the given user id from the Elastic-Search data store.This should also delete all resource documents owned by the given user id and all streams that belong to these resources and delete all the data-points belonging to those streams but this has not been merged with develop yet.
 
@@ -230,7 +230,7 @@ user@host ~ $ curl -XDELETE 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA'
 ```
 Response:
 ```haxe
-a
+{"ok":true,"found":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":3}
 ```
 This has now deleted the resource document with the given resource id from the Elastic-Search data store. This will also delete all stream documents owned by the given resource id and should also delete all the data-points belonging to these streams but this is not implemented yet.
 
@@ -243,7 +243,7 @@ user@host ~ $ curl -XDELETE 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug'
 ```
 Response:
 ```haxe
-a
+{"ok":true,"found":true,"_index":"sensorcloud","_type":"stream","_id":"lEUbrYY3RT-VY-rdffE2Ug","_version":3}
 ```
 This has now deleted the stream document with the given stream id from the Elastic-Search data store. This should also delete all the data-points owned by the given stream id but this is not implemented yet.
 
