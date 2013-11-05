@@ -4,9 +4,22 @@
 ## Entities
 ###  Users
 ### Resources
+
+**Fields currently in a resource:  **   
+user_id
+name
+tags
+description
+type
+manufacturer
+streams
+uri
+polling_freq
+creation_date
+
 ### Streams
 
-Fields currently in a stream:      
+**Fields currently in a stream:**      
 * resource_id                 
 * name
 * tags
@@ -27,7 +40,7 @@ Fields currently in a stream:
 
 ### Virtual Streams
 
-Fields currently in a virtual stream:  
+**Fields currently in a virtual stream:  **
 * name
 * description
 * tags
