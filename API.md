@@ -103,7 +103,7 @@ user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources'
 ```
 Response:
 ```haxe
-{"hits":[{"active":"true","creation_date":"2013-09-23","description":"Temperature in Uppsala","id":"koXcB0YPT-Gsvl7vFvoZFA","location":"59.8581,17.6447","make":"23","manufacturer":"Ericsson","model":"MES013","name":"Resource1","polling_freq":"20","serial":"0943123","tags":"temperature,Uppsala","type":"Temperature","uri":"http://uppsala.com","user_id":"E9ECUfb3Q6eNq6e8d1pgUg"}]}
+{"hits":[{"active":"true","creation_date":"2013-09-23","description":"Temperature in Uppsala","id":"yYiUDG6QRfiVt2ey37AuDA","location":"59.8581,17.6447","make":"23","manufacturer":"Ericsson","model":"MES013","name":"Resource1","polling_freq":"20","serial":"0943123","tags":"temperature,Uppsala","type":"Temperature","uri":"http://uppsala.com","user_id":"E9ECUfb3Q6eNq6e8d1pgUg"}]}
 ```
 This will return of all resource documents owned by user with the given user id currently in the system.
 
@@ -112,20 +112,29 @@ A stream is read by doing a GET request to the API at the streams tab with the i
 
 ###  Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XGET 'localhost:8000/streams/(add streamid)'
-(add response)
+user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug'
+```
+Response:
+```haxe
+{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return the stream document specified by the given stream id.
 
 ```haxe
 user@host ~ $ curl -XGET 'localhost:8000/streams'
-(add response)
+```
+Response:
+```haxe
+{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return of all stream documents currently in the system.
 
 ```haxe
-user@host ~ $ curl -XGET 'localhost:8000/users/(add user id)/resources/(add resource id)/streams'
-(add response)
+user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources/yYiUDG6QRfiVt2ey37AuDA/streams'
+```
+Response:
+```haxe
+{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return of all stream documents owned by resource with the given resource id currently in the system.
 
@@ -134,8 +143,11 @@ A data-point can not currently be read individually but you can list all the dat
 
 ###  Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XGET 'localhost:8000/streams/(add stream id)/data'
-(add response)
+user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data'
+```
+Response:
+```haxe
+{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return of all data-point documents owned by the stream with the given stream id currently in the system.
 
