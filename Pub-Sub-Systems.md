@@ -4,8 +4,10 @@
 4. [Clients](Pub-Sub-Systems#clients)
 5. [RabbitMQ](Pub-Sub-Systems#rabbitmq)
 
-##Concepts [Top](Pub-Sub-Systems)
-* Streams  a stream is a flow of data. A user could subscribe to a topic, and one topic is associated with a stream.
+
+##Concepts
+[Top](Pub-Sub-Systems)
+* **Streams** a stream is a flow of data. A user could subscribe to a topic, and one topic is associated with a stream.
 * VirtualStreams  A virtualStream could subscribe to a few streams, and process coming data to do prediction. Each virtual stream is the final proxy which talk with the external clients.
 * Prediction  Currently, the prediction is done using R packages.
 * Datapoints  a datapoint is a package of data which is being transporting in our system. When we receive a data from external resources, it is json format. Then we use parser to transform it to a datapoint. In our current design, a datapoint contains three attributes: StreamId, TimeStamp, Value.
