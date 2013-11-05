@@ -14,7 +14,7 @@ Welcome to the sensor-cloud wiki!
         * [[Datapoints|How-stuff-work#datapoints]]
 
 * Polling system
-* [[Publisher/Subscriber system|Pub-Sub-Systems]]
+* [[Publisher/Subscriber system|Pub-Sub-System]]
     * [[RabbitMQ|Pub-Sub-Systems#rabbitmq]]
 
 ## [[Setup]]
