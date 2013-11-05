@@ -3,7 +3,10 @@
 ## Elasticsearch
 A "flexible and powerful open source, distributed real-time
 search and analytics engine for the cloud" - http://www.elasticsearch.org/
+
+
 ## Entities
+The entities that exist within our system. Each of these entities is a special type of Elasticsearch document.
 ###  Users
 ### Resources
 
