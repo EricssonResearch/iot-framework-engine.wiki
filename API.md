@@ -86,7 +86,7 @@ Response:
 This will return of all user documents currently in the system.
 
 ## Reading a Resource or listing several Resources
-A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. "API-URI"/resources/"uid" or if you want to list all resources do a GET request to the resources tab, i.e. "API-URI"/resources, if you want to list all resource belonging to a user do a get request to the same tab but before specify the user under the users tab, i.e. "API-URI"/users/"uid"/resources.
+A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. "API-URI"/resources/"uid", listing all resources in the system is not allowed, if you want to list all resources belonging to a user do a get request to the same tab but before specify the user under the users tab, i.e. "API-URI"/users/"uid"/resources.
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -94,25 +94,16 @@ user@host ~ $ curl -XGET 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA'
 ```
 Response:
 ```haxe
-{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
+{"active":"true","creation_date":"2013-09-23","description":"Temperature in Uppsala","id":"yYiUDG6QRfiVt2ey37AuDA","location":"59.8581,17.6447","make":"23","manufacturer":"Ericsson","model":"MES013","name":"Resource1","polling_freq":"20","serial":"0943123","tags":"temperature,Uppsala","type":"Temperature","uri":"http://uppsala.com","user_id":"E9ECUfb3Q6eNq6e8d1pgUg"}
 ```
 This will return the resource document specified by the resource id.
-
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/resources'
-```
-Response:
-```haxe
-{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
-```
-This will return of all resource documents currently in the system.
 
 ```haxe
 user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources'
 ```
 Response:
 ```haxe
-{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
+{"hits":[{"active":"true","creation_date":"2013-09-23","description":"Temperature in Uppsala","id":"koXcB0YPT-Gsvl7vFvoZFA","location":"59.8581,17.6447","make":"23","manufacturer":"Ericsson","model":"MES013","name":"Resource1","polling_freq":"20","serial":"0943123","tags":"temperature,Uppsala","type":"Temperature","uri":"http://uppsala.com","user_id":"E9ECUfb3Q6eNq6e8d1pgUg"}]}
 ```
 This will return of all resource documents owned by user with the given user id currently in the system.
 
