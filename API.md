@@ -2,7 +2,7 @@ The API handles all external calls to the system in a RESTful manner. The back-e
 
 #Creating
 ##Creating a User
-A user is created by doing a POST request to the API at the users tab, i.e. "API-URI"/users, where you send along a JSON object that is the user that you want to create.
+A user is created by doing a POST request to the API at the users tab, i.e. <API-URI>/users, where you send along a JSON object that is the user that you want to create.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -15,7 +15,7 @@ Response:
 This has now added the given user document to the system and it was assigned the id E9ECUfb3Q6eNq6e8d1pgUg from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Resource
-A resource is created by doing a POST request to the API at the resources tab, i.e. "API-URI"/resources, where you send along a JSON object that is the resource that you want to create. Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
+A resource is created by doing a POST request to the API at the resources tab, i.e. <API-URI>/resources, where you send along a JSON object that is the resource that you want to create. Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -28,7 +28,7 @@ Response:
 This has now added the resource document to the system and it was assigned the id yYiUDG6QRfiVt2ey37AuDA from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Stream
-A stream is created by doing a POST request to the API at the stream tab, i.e. "API-URI"/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to "API-URI"/users/"uid"/resources/"rid"/streams and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
+A stream is created by doing a POST request to the API at the stream tab, i.e. <API-URI>/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to <API-URI>/users/<UID>/resources/<RID>/streams and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -42,7 +42,7 @@ This has now added the stream document to the system and it was assigned the id 
 (add example for the other URI)
 
 ##Creating a Data-Point
-A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. "API-URI"/streams/"sid"/data, where you send along a JSON object that is the data-point that you want to create. Timestamp will soon be changed so it is generated server side so then that field should not be part of the document here.
+A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. <API-URI>/streams/<SID>/data, where you send along a JSON object that is the data-point that you want to create. Timestamp will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -64,7 +64,7 @@ Not implemented yet.
 
 # Reading
 ## Reading a User or listing several Users
-A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. "API-URI"/users/"uid" or if you want to list all users do a GET request to the users tab, i.e. "API-URI"/users.
+A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. <API-URI>/users/<UID> or if you want to list all users do a GET request to the users tab, i.e. <API-URI>/users.
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -86,7 +86,7 @@ Response:
 This will return of all user documents currently in the system.
 
 ## Reading a Resource or listing several Resources
-A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. "API-URI"/resources/"uid", listing all resources in the system is not allowed, if you want to list all resources belonging to a user do a get request to the same tab but before specify the user under the users tab, i.e. "API-URI"/users/"uid"/resources.
+A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. <API-URI>/resources/<UID>, listing all resources in the system is not allowed, if you want to list all resources belonging to a user do a get request to the same tab but before specify the user under the users tab, i.e. <API-URI>/users/<UID>/resources.
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -108,7 +108,7 @@ Response:
 This will return of all resource documents owned by user with the given user id currently in the system.
 
 ## Reading a Stream or listing several Streams
-A stream is read by doing a GET request to the API at the streams tab with the id of the stream you want, i.e. "API-URI"/streams/"sid" or if you want to list all streams do a GET request to the streams tab, i.e. "API-URI"/streams, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. "API-URI"/users/"uid"/resources/"rid"/streams.
+A stream is read by doing a GET request to the API at the streams tab with the id of the stream you want, i.e. <API-URI>/streams/<SID> or if you want to list all streams do a GET request to the streams tab, i.e. <API-URI>/streams, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. <API-URI>/users/<UID>/resources/<RID>/streams.
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -139,7 +139,7 @@ Response:
 This will return of all stream documents owned by resource with the given resource id currently in the system.
 
 ## Reading Reading a Data-Point or listing several Data-Points
-A data-point can not currently be read individually but you can list all the data points belonging to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. "API-URI"/streams/"sid"/data
+A data-point can not currently be read individually but you can list all the data points belonging to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. <API-URI>/streams/<SID>/data
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -160,7 +160,7 @@ Not implemented yet.
 
 # Updating
 ## Updating a User
-A user is updated by doing a POST request to the API at the users tab with the id of the user you want to update, i.e. "API-URI"/users/"uid". This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+A user is updated by doing a PUT request to the API at the users tab with the id of the user you want to update, i.e. <API-URI>/users/<UID>. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -180,7 +180,7 @@ This will now update the user document with the given user id to have the new us
 
 
 ## Updating a Resource
-A resource is updated by doing a POST request to the API at the resources tab with the id of the resource you want to update, i.e. "API-URI"/resources/"rid". This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+A resource is updated by doing a PUT request to the API at the resources tab with the id of the resource you want to update, i.e. <API-URI>/resources/<RID>. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -193,7 +193,7 @@ Response:
 This will now update the resource document with the given resource id to have the new name of Resource0 and the new description of Temperature in Uppsala Centrum, all the other fields will have the same values as before the update.
 
 ## Updating a Stream
-A stream is updated by doing a POST request to the API at the streams tab with the id of the stream you want to update, i.e. "API-URI"/streams/"sid". This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+A stream is updated by doing a PUT request to the API at the streams tab with the id of the stream you want to update, i.e. <API-URI>/streams/<SID>. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -216,7 +216,7 @@ Not implemented yet.
 
 # Deleting
 ## Deleting a User
-A user is deleted by doing a DELETE request to the API at the users tab with the id of the user you want to delete, i.e. "API-URI"/users/"uid".
+A user is deleted by doing a DELETE request to the API at the users tab with the id of the user you want to delete, i.e. <API-URI>/users/<UID>.
 
 ### Example (webmachine running locally):
 ```haxe
@@ -229,7 +229,7 @@ Response:
 This has now deleted the user document with the given user id from the Elastic-Search data store.This should also delete all resource documents owned by the given user id and all streams that belong to these resources and delete all the data-points belonging to those streams but this has not been merged with develop yet.
 
 ## Deleting a Resource
-A resource is deleted by doing a DELETE request to the API at the resources tab with the id of the resource you want to delete, i.e. "API-URI"/resources/"rid".
+A resource is deleted by doing a DELETE request to the API at the resources tab with the id of the resource you want to delete, i.e. <API-URI>/resources/<RID>.
 
 ### Example (webmachine running locally):
 ```haxe
@@ -242,7 +242,7 @@ Response:
 This has now deleted the resource document with the given resource id from the Elastic-Search data store. This will also delete all stream documents owned by the given resource id and should also delete all the data-points belonging to these streams but this is not implemented yet.
 
 ## Deleting a Stream
-A stream is deleted by doing a DELETE request to the API at the stream tab with the id of the stream you want to delete, i.e. "API-URI"/streams/"sid".
+A stream is deleted by doing a DELETE request to the API at the stream tab with the id of the stream you want to delete, i.e. <API-URI>/streams/<SID>.
 
 ### Example (webmachine running locally):
 ```haxe
