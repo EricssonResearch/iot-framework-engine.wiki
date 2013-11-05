@@ -1,20 +1,20 @@
 To run the project, you first need to make sure that you have erlang and R installed.
 
-Install Erlang:
+### Install Erlang:
 
-Install R:
+### Install R:
 
 
-Running the project:
+### Running the project:
 > make install
 
 This will download and install all dependencies.
 
-Running the elasticsearch server
+### Running the elasticsearch server
 > make run_es
 
-Run the application $ make run
+### Run the application
 > make run
 
-Running tests:
+### Running tests:
 > make test
