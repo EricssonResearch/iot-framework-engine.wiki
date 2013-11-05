@@ -2,7 +2,7 @@ The API handles all external calls to the system in a RESTful manner. The back-e
 
 #Creating
 ##Creating a User
-A user is created by doing a POST request to the API at the users tab, i.e. <API-URI>/users, where you send along a JSON object that is the user that you want to create.
+A user is created by doing a POST request to the API at the users tab, i.e. <\API-URI\>/users, where you send along a JSON object that is the user that you want to create.
 
 ###Example (webmachine running locally):
 ```haxe
