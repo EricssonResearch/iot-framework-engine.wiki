@@ -181,7 +181,7 @@ user@host ~ $ curl -XPUT 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA' -H "C
 ```
 Response:
 ```haxe
-a
+{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":2}
 ```
 This will now update the resource document with the given resource id to have the new name of Resource0 and the new description of Temperature in Uppsala Centrum, all the other fields will have the same values as before the update.
 
@@ -190,7 +190,7 @@ A stream is updated by doing a POST request to the API at the streams tab with t
 
 ###  Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPUT 'localhost:8000/streams/(add stream id)' -H "Content-type: application/json" -d '{"name" : "Stream0","description":"Temperature in Uppsala Centrum in Celsius"}'
+user@host ~ $ curl -XPUT 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug' -H "Content-type: application/json" -d '{"name" : "Stream0","description":"Temperature in Uppsala Centrum in Celsius"}'
 ```
 Response:
 ```haxe
