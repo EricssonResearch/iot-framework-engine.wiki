@@ -25,7 +25,7 @@ Response:
 ```haxe
 {"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":1}
 ```
-This has now added the resource document to the system and it was assigned the id yYiUDG6QRfiVt2ey37AuDA from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
+This has now added the resource document to the system and it was assigned the id `yYiUDG6QRfiVt2ey37AuDA` from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Stream
 A stream is created by doing a POST request to the API at the stream tab, i.e. <API-URI>/streams, where you send along a JSON object that is the stream that you want to create. You can also do requests to <API-URI>/users/<UID>/resources/<RID>/streams and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
@@ -38,7 +38,7 @@ Response:
 ```haxe
 {"ok":true,"_index":"sensorcloud","_type":"stream","_id":"lEUbrYY3RT-VY-rdffE2Ug","_version":1}
 ```
-This has now added the stream document to the system and it was assigned the id lEUbrYY3RT-VY-rdffE2Ug from elastic search, the document is of type stream, under index sensorcloud, the post was ok and the document now have version one.
+This has now added the stream document to the system and it was assigned the id `lEUbrYY3RT-VY-rdffE2Ug` from elastic search, the document is of type stream, under index sensorcloud, the post was ok and the document now have version one.
 (add example for the other URI)
 
 ##Creating a Data-Point
@@ -52,7 +52,7 @@ Response:
 ```haxe
 {"ok":true,"_index":"sensorcloud","_type":"datapoint","_id":"EKeFQx-FR1CyCxiL4QXpHg","_version":1}
 ```
-This has now added the given data-point document to the system, with the field "streamid" added with value of the given stream id, and it was assigned the id EKeFQx-FR1CyCxiL4QXpHg from elastic search, the document is of type data-point, under index sensorcloud, the post was ok and the document now have version one.
+This has now added the given data-point document to the system, with the field "streamid" added with value of the given stream id, and it was assigned the id `EKeFQx-FR1CyCxiL4QXpHg` from elastic search, the document is of type data-point, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Virtual-Stream
 Not implemented yet.
