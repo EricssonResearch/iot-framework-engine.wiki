@@ -7,6 +7,7 @@ Install R:
 
 Running the project:
 > make install
+
 This will download and install all dependencies.
 
 Running the elasticsearch server
