@@ -5,7 +5,9 @@ The API handles all external calls to the system in a RESTful manner. The back-e
 A user is created by doing a POST request to the API at the users tab, i.e. "API-URI"/users, where you send along a JSON object that is the user that you want to create.
 
 ###Example (webmachine running locally):
+```haxe
 user@host ~ $ curl -XPOST 'localhost:8000/users' -H "Content-type: application/json" -d '{"username" : "Tomas"}'
+```
 (add response)
 
 This has now added the given user document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
