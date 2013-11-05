@@ -116,7 +116,7 @@ user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug'
 ```
 Response:
 ```haxe
-{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
+{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}
 ```
 This will return the stream document specified by the given stream id.
 
@@ -125,7 +125,7 @@ user@host ~ $ curl -XGET 'localhost:8000/streams'
 ```
 Response:
 ```haxe
-{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
+{"hits":[{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}]}
 ```
 This will return of all stream documents currently in the system.
 
@@ -134,7 +134,7 @@ user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources/
 ```
 Response:
 ```haxe
-{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
+{"hits":[{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}]}
 ```
 This will return of all stream documents owned by resource with the given resource id currently in the system.
 
@@ -147,7 +147,7 @@ user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data'
 ```
 Response:
 ```haxe
-{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
+{"hits":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
 ```
 This will return of all data-point documents owned by the stream with the given stream id currently in the system.
 
