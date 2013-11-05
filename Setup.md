@@ -1,15 +1,13 @@
-NOTE THAT THESE INSTRUCTIONS MIGHT ONLY WORK WITH THE UBUNTU 12.04 LTS 64bit RELEASE
+NOTE: these instructions might only work with the Ubuntu 12.04 LTS 64bit release!
 
-To run the project, you first need to make sure that you have erlang and R installed.
-
-
+To run the project, you first need to make sure that you have Erlang and R installed, and for some functionality in R to work you need to manually install a package for it..
 
 ## Install Erlang
 Download erlang: 
 http://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erlang_16.b.1~ubuntu~precise_amd64.deb
 
 Install it:
-sudo dpkg -i <deb file>
+`sudo dpkg -i <deb file>`
 
 ## Install R (and friends)
 The backend system uses R for statistical computations, such as time series forecasting (a.k.a predictions). It can be used through calls to the API, and uses an internal interface to feed commands from Erlang to R and get back results. In order to compile the project, two of three parts are necessary, and in order to run time series forecasting, an extra step is required.
