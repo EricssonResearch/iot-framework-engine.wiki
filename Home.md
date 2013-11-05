@@ -48,7 +48,7 @@ Welcome to the sensor-cloud wiki!
     * [[Reading a Datapoint|API#Reading a Datapoint]]
     * [[Reading a Virtual Stream|API#Reading a Virtual Stream]]
     * [[Reading a Group|API#Reading a Group]]
-* [[Updating
+* [[Updating|API#Updating]]
     * [[Updating a User|API#Updating-a-User]]
     * [[Updating a Resource|API#Updating-a-Resource]]
     * [[Updating a Stream|API#Updating a Stream]]
