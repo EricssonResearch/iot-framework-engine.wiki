@@ -1,4 +1,8 @@
-[[_TOC_]]
+1. [Concepts](Pub-Sub-Systems#concepts)
+2. [Overview](Pub-Sub-Systems#overview)
+3. [Program Structure](Pub-Sub-Systems#program-structure)
+4. [Clients](Pub-Sub-Systems#clients)
+5. [RabbitMQ](Pub-Sub-Systems#rabbitmq)
 
 ##Concepts
 * Streams  a stream is a flow of data. A user could subscribe to a topic, and one topic is associated with a stream.
@@ -11,7 +15,7 @@
 When a new datapoint arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. This system also supports the dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. NodeJS and socket.io are used to interact withe web pages. On the other hand, NodeJS and socket.io could be replaced by STOMP and socketJS. but according to related testing, the combination of NodeJS and socket.io is more efficient.
 
 
-##Program Structures
+##Program Structure
 * virtualStreamProcess.erl  The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
 * resourceProcessMock.erl  Rightnow, this file is only base for the comming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code. It is a data generating process.
 * streamProcess.erl  The implementation of the stream process, each stream process is associated with one stream.
