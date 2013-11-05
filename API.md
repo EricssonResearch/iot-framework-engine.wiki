@@ -90,20 +90,29 @@ A resource is read by doing a GET request to the API at the resources tab with t
 
 ###  Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XGET 'localhost:8000/resources/(add resourceid)'
-(add response)
+user@host ~ $ curl -XGET 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA'
+```
+Response:
+```haxe
+{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return the resource document specified by the resource id.
 
 ```haxe
 user@host ~ $ curl -XGET 'localhost:8000/resources'
-(add response)
+```
+Response:
+```haxe
+{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return of all resource documents currently in the system.
 
 ```haxe
-user@host ~ $ curl -XGET 'localhost:8000/users/(add user id)/resources'
-(add response)
+user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources'
+```
+Response:
+```haxe
+{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return of all resource documents owned by user with the given user id currently in the system.
 
