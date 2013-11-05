@@ -1,6 +1,8 @@
 # Webmachine/Mochiweb
 # Data store
 ## Elasticsearch
+A "flexible and powerful open source, distributed real-time
+search and analytics engine for the cloud" -http://www.elasticsearch.org/
 ## Entities
 ###  Users
 ### Resources
