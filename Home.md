@@ -16,6 +16,7 @@ Welcome to the sensor-cloud wiki!
 
 ## [[Setup]]
 * Installing
+    * [[R]]
 .
 .
 .
