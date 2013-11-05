@@ -25,7 +25,7 @@ Using a terminal, you enter the following commands:
 Now you should be ready to run R. If you run `make install` it should now be able to download and compile rErlang, and the rest of the project. 
 
 #### rErlang
-rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run `make install`
+rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run `make install`. It does require R to compile, so make sure you have done that first.
 
 ## Running the project:
 This will download and install all dependencies.
