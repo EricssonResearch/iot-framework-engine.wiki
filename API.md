@@ -39,11 +39,13 @@ user@host ~ $ curl -XPOST 'localhost:8000/streams/(add stream id)/data' -H "Cont
 
 This has now added the given data-point document to the system, with the field "streamid" added with value "sid", and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
 
+##Creating a Virtual-Stream
+Not implemented yet.
+
 ##Creating a Group
 Not implemented yet.
 
-##Creating a Virtual-Stream
-Not implemented yet.
+
 
 # Reading
 ## Reading a User or listing several Users
@@ -109,11 +111,13 @@ user@host ~ $ curl -XGET 'localhost:8000/streams/(add stream id)/data'
 
 This will return of all data-point documents owned by the stream with the given stream id currently in the system.
 
+## Reading a Virtual-Stream or listing several Virtual-Streams
+Not implemented yet.
+
 ## Reading a Group or listing several Groups
 Not implemented yet.
 
-## Reading a Virtual-Stream or listing several Virtual-Streams
-Not implemented yet.
+
 
 # Updating
 ## Updating a User
@@ -146,8 +150,45 @@ This will now update the stream document with the given stream id to have the ne
 ## Updating a Data-Point
 Not allowed in the system.
 
+## Updating a Virtual-Stream
+Not implemented yet.
+
 ## Updating a Group
 Not implemented yet.
 
-## Updating a Virtual-Stream
+# Deleting
+## Deleting a User
+A user is deleted by doing a DELETE request to the API at the users tab with the id of the user you want to delete, i.e. "API-URI"/users/"uid".
+
+### Example (webmachine running locally):
+user@host ~ $ curl -XDELETE 'localhost:8000/users/(add user id)'
+(add response)
+
+This has now deleted the user document with the given user id from the Elastic-Search data store. This will also delete all resource documents owned by the given user id and all streams that belong to these resources and all the data-points belonging to those streams. (not sure if all implemented yet)
+
+## Deleting a Resource
+A resource is deleted by doing a DELETE request to the API at the resources tab with the id of the resource you want to delete, i.e. "API-URI"/resources/"rid".
+
+### Example (webmachine running locally):
+user@host ~ $ curl -XDELETE 'localhost:8000/resources/(add resource id)'
+(add response)
+
+This has now deleted the resource document with the given resource id from the Elastic-Search data store. This will also delete all stream documents owned by the given resource id and all the data-points belonging to those streams. (not sure if all implemented yet)
+
+## Deleting a Stream
+A stream is deleted by doing a DELETE request to the API at the stream tab with the id of the stream you want to delete, i.e. "API-URI"/streams/"sid".
+
+### Example (webmachine running locally):
+user@host ~ $ curl -XDELETE 'localhost:8000/streams/(add stream id)'
+(add response)
+
+This has now deleted the stream document with the given stream id from the Elastic-Search data store. This will also delete all the data-points owned by the given stream id. (not sure if all implemented yet)
+
+## Deleting a Data-Point
+You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
+
+## Deleting a Virtual-Stream
+Not implemented yet.
+
+## Deleting a Group
 Not implemented yet.
