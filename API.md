@@ -158,15 +158,17 @@ Not implemented yet.
 Not implemented yet.
 
 
-
 # Updating
 ## Updating a User
 A user is updated by doing a POST request to the API at the users tab with the id of the user you want to update, i.e. "API-URI"/users/"uid". This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
 
 ###  Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/users/(add user id)' -H "Content-type: application/json" -d '{"username" : "Andreas"}'
-(add response)
+user@host ~ $ curl -XPOST 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg' -H "Content-type: application/json" -d '{"username" : "Andreas"}'
+```
+Response:
+```haxe
+a
 ```
 This will now update the user document with the given user id to have the new username of Andreas, all the other fields will have the same values as before the update.
 
@@ -175,8 +177,11 @@ A resource is updated by doing a POST request to the API at the resources tab wi
 
 ###  Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/resources/(add resource id)' -H "Content-type: application/json" -d '{"name" : "Resource0","description":"Temperature in Uppsala Centrum"}'
-(add response)
+user@host ~ $ curl -XPOST 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA' -H "Content-type: application/json" -d '{"name" : "Resource0","description":"Temperature in Uppsala Centrum"}'
+```
+Response:
+```haxe
+a
 ```
 This will now update the resource document with the given resource id to have the new name of Resource0 and the new description of Temperature in Uppsala Centrum, all the other fields will have the same values as before the update.
 
@@ -186,7 +191,10 @@ A stream is updated by doing a POST request to the API at the streams tab with t
 ###  Example (webmachine running locally):
 ```haxe
 user@host ~ $ curl -XPOST 'localhost:8000/streams/(add stream id)' -H "Content-type: application/json" -d '{"name" : "Stream0","description":"Temperature in Uppsala Centrum in Celsius"}'
-(add response)
+```
+Response:
+```haxe
+a
 ```
 This will now update the stream document with the given stream id to have the new name of Stream0 and the new description of Temperature in Uppsala Centrum in Celsius, all the other fields will have the same values as before the update.
 
@@ -205,8 +213,11 @@ A user is deleted by doing a DELETE request to the API at the users tab with the
 
 ### Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XDELETE 'localhost:8000/users/(add user id)'
-(add response)
+user@host ~ $ curl -XDELETE 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg'
+```
+Response:
+```haxe
+a
 ```
 This has now deleted the user document with the given user id from the Elastic-Search data store.This should also delete all resource documents owned by the given user id and all streams that belong to these resources and delete all the data-points belonging to those streams but this has not been merged with develop yet.
 
@@ -215,8 +226,11 @@ A resource is deleted by doing a DELETE request to the API at the resources tab 
 
 ### Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XDELETE 'localhost:8000/resources/(add resource id)'
-(add response)
+user@host ~ $ curl -XDELETE 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA'
+```
+Response:
+```haxe
+a
 ```
 This has now deleted the resource document with the given resource id from the Elastic-Search data store. This will also delete all stream documents owned by the given resource id and should also delete all the data-points belonging to these streams but this is not implemented yet.
 
@@ -225,8 +239,11 @@ A stream is deleted by doing a DELETE request to the API at the stream tab with 
 
 ### Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XDELETE 'localhost:8000/streams/(add stream id)'
-(add response)
+user@host ~ $ curl -XDELETE 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug'
+```
+Response:
+```haxe
+a
 ```
 This has now deleted the stream document with the given stream id from the Elastic-Search data store. This should also delete all the data-points owned by the given stream id but this is not implemented yet.
 
