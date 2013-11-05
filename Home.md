@@ -8,7 +8,7 @@ Welcome to the sensor-cloud wiki!
 * Installing
 
 ## API
-* [How to use the API](API#How to use the API)
+* [[API|How to use the API]]
 * Creating
     * Creating a User
     * Creating a Resource
