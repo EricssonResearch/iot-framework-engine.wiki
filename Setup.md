@@ -8,9 +8,7 @@ http://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erl
 
 Install it:
 
-```
-sudo dpkg -i <deb file>
-```
+```sudo dpkg -i <deb file>```
 
 ## Install R (and friends)
 The backend system uses R for statistical computations, such as time series forecasting (a.k.a predictions). It can be used through calls to the API, and uses an internal interface to feed commands from Erlang to R and get back results. In order to compile the project, two of three parts are necessary, and in order to run time series forecasting, an extra step is required.
