@@ -19,9 +19,9 @@ Welcome to the sensor-cloud wiki!
 
 ## API
 * [[API]]
-* Creating
-    * Creating a User
-    * Creating a Resource
+* [[Creating|API#Creating]]
+    * [[Creating a User|API#Creating a User]]
+    * [[Creating a Resource|API#Creating a Resource]]
     * Creating a Stream
     * Creating a Virtual Stream
     * Creating a Group
