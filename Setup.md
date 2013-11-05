@@ -24,6 +24,11 @@ Using a terminal, you enter the following commands:
 ```
 Now you should be ready to run R. If you run `make install` it should now be able to download and compile rErlang, and the rest of the project. 
 
+#### Setting R_HOME (important!)
+Unfortunately, R does not set the variable R_HOME to what we need to use it from within our engine. There are two ways to set this variable:
+* For each session, before you start the engine, run `export R_HOME=/usr/lib/R` in the terminal. NO BLANKSPACES AROUND THE = SIGN!
+* In `$HOME/.profile`, insert the line `export R_HOME="/usr/lib/R"`. This will set the variable when you log in to the system (will not take effect until you relog/restart ubuntu). This way you don't have to worry about remembering to set it every time you start a new terminal.
+
 ### rErlang
 rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run `make install`. It does require R to compile, so make sure you have done that first.
 
