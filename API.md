@@ -1,7 +1,7 @@
 The API handles all external calls to the system in a RESTful manner. The back-end here uses the webmachine which is written in erlang. The webmachine will receive calls on port 8000 and then reroute them to the appropriate module which will handle the call.
 
 #Creating
-##Creating a user
+##Creating a User
 A user is created by doing a POST request to the API at the users tab, i.e. "API-URI"/users, where you send along a JSON object that is the user that you want to create.
 
 **Example (webmachine running locally):**
@@ -10,7 +10,7 @@ tomas@tomas ~ $ curl -XPOST 'localhost:8000/users' -H 'Content-type: application
 
 This has now added the user document {"username" : "Tomas", "email" : "tomas@tomas.se"} to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
 
-##Createing a resource
+##Createing a Resource
 A resource is created by doing a POST request to the API at the resources tab, i.e. "API-URI"/resources, where you send along a JSON object that is the resource that you want to create.
 
 **Example (webmachine running locally):**
