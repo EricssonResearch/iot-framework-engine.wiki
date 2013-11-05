@@ -21,6 +21,7 @@ search and analytics engine for the cloud" - http://www.elasticsearch.org/
 
 ### Streams
 A stream is a representation of a stream of data. A stream has meta-data associated with it. The actual data is saved as individual datapoints.
+
 **Fields currently in a stream:**      
 * resource_id                 
 * name
