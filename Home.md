@@ -1,9 +1,9 @@
 Welcome to the sensor-cloud wiki!
 
-# How stuff work
-# Setup
-# Getting Started Guide
-# API
+## How stuff work
+## Setup
+## Getting Started Guide
+## API
 
 --
 * [Pub/Sub](Pub-Sub-Systems)
