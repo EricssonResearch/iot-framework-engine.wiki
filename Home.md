@@ -18,7 +18,7 @@ Welcome to the sensor-cloud wiki!
     * [[RabbitMQ|Pub-Sub-Systems#rabbitmq]]
 
 ## [[Setup]]
-* Installing
+* [[Install Erlang|Setup#Install Erlang]]
     * [[R]]
 .
 .
