@@ -56,5 +56,5 @@ No configuration should be necessary for now.
 This command starts the back-end service, enabling the API.
 `make run`
 
-## Running tests:
+## Running tests
 `make test`
