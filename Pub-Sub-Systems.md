@@ -1,4 +1,14 @@
-When a new datapoint arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. This system also supports the dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. NodeJS and socket.io are used to interact withe web pages. On the other hand, NodeJS and socket.io could be replaced by STOMP and socketJS. but according to related testing, the combination of NodeJS and socket.io is more efficient.  
+##Concepts  
+* Streams  a stream is a flow of data. A user could subscribe to a topic, and one topic is associated with a stream.
+* VirtualStreams  A virtualStream could subscribe to a few streams, and process coming data to do prediction. Each virtual stream is the final proxy which talk with the external clients.
+* Prediction  Currently, the prediction is done using R packages.
+* Datapoints  a datapoint is a package of data which is being transporting in our system. When we receive a data from external resources, it is json format. Then we use parser to transform it to a datapoint. In our current design, a datapoint contains three attributes: StreamId, TimeStamp, Value.
+
+
+## Overview
+When a new datapoint arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. This system also supports the dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. NodeJS and socket.io are used to interact withe web pages. On the other hand, NodeJS and socket.io could be replaced by STOMP and socketJS. but according to related testing, the combination of NodeJS and socket.io is more efficient.
+
+ 
 ##RabbitMQ  
 RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It could run on majority of operating systems and is quite easy to use. RabbitMQ has offerd client`s libraries for many mainstream programming languages, including Erlang which we are using in this project. RabbitMQ is AMQP based protocol and the following are essential concepts:  
 * Queues Queues are used to cahce incoming messages and the clients could fetch messages from the queue.
@@ -12,12 +22,6 @@ If you would like to know more about RabbitMQ, please visit its [official websit
 * resourceProcessMock.erl  Rightnow, this file is only base for the comming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code. It is a data generating process.
 * streamProcess.erl  The implementation of the stream process, each stream process is associated with one stream.
 * datapoints_resource.erl
-
-##Concepts  
-* Streams  a stream is a flow of data. A user could subscribe to a topic, and one topic is associated with a stream.
-* VirtualStreams  A virtualStream could subscribe to a few streams, and process coming data to do prediction. Each virtual stream is the final proxy which talk with the external clients.
-* Prediction  Currently, the prediction is done using R packages.
-* Datapoints  a datapoint is a package of data which is being transporting in our system. When we receive a data from external resources, it is json format. Then we use parser to transform it to a datapoint. In our current design, a datapoint contains three attributes: StreamId, TimeStamp, Value.
 
 ##Clients  
 * web pages  Pub/Sub system could push data to webpages which enable dynamic visualization and prediction. 
