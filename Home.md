@@ -2,10 +2,8 @@ Welcome to the sensor-cloud wiki!
 
 ## How stuff work
 * Webmachine/Mochiweb
-
 * Data store
     * Elastic Search
-
 * [Publisher/Subscriber system](Pub-Sub-Systems)
     * [RabbitMQ](Pub-Sub-Systems#rabbitmq)
 
