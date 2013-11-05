@@ -59,7 +59,7 @@ A stream is a representation of a stream of data. A stream has meta-data associa
 **Fields currently in a datapoint:**
 * timestamp
 * value
-* streamid
+* stream_id
 
 ### Groups
 
