@@ -139,7 +139,7 @@ Response:
 This will return of all stream documents owned by resource with the given resource id currently in the system.
 
 ## Reading Reading a Data-Point or listing several Data-Points
-A data-point can not currently be read individually but you can list all the data points belonging to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. <API-URI>/streams/<SID>/data
+A data-point can not currently be read individually but you can list all the data points belonging to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. `<API-URI>/streams/<SID>/data`.
 
 ###  Example (webmachine running locally):
 ```haxe
