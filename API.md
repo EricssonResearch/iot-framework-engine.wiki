@@ -44,3 +44,5 @@ Not implemented yet.
 
 ##Creating a Virtual-Stream
 Not implemented yet.
+
+# Reading
