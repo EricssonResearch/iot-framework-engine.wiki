@@ -72,7 +72,7 @@ user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg'
 ```
 Response:
 ```haxe
-a
+{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}
 ```
 This will return the user document specified by the user id.
 
@@ -81,7 +81,7 @@ user@host ~ $ curl -XGET 'localhost:8000/users'
 ```
 Response:
 ```haxe
-a
+{"hits":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return of all user documents currently in the system.
 
