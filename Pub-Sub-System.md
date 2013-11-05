@@ -1,5 +1,6 @@
 1. [How to subscribe](Pub-Sub-System#how-to-subscribe)
 2. [How to publish](Pub-Sub-System#how-to-publish)
+3. [How to use a web-socket](Pub-Sub-System#how-to-use-a-web-socket)
 3. [Concepts](Pub-Sub-System#concepts)
 4. [Overview](Pub-Sub-System#overview)
 5. [Program Structure](Pub-Sub-System#program-structure)
@@ -59,12 +60,27 @@ When a data point is published it is published to an exchange and sent to the qu
 For further details check the documentation [here](http://www.rabbitmq.com/erlang-client-user-guide.html)  
 Check the documentation [here](https://github.com/squaremo/rabbit.js) for how to publish via Node.js
 
+
+## How to use a web-socket
+The system allows subscriptions via web-sockets, which is used to update web pages in real time.
+To let a webpage connect via a web-socket Socket.IO is used.  
+Here is an example of how to connect to a web-socket:
+
+        var socket = io.connect(?IP_ADDRESS);
+        socket.on(?MSG_TYPE, function(data) {
+            // Do something with the data
+        });
+
+For further details look in the documentation [here](http://socket.io/)  
+Tip: If you want to connect several clients on different things through one web-socket, consider using namespaces, a functionality provided in Socket.IO.
+
+
 ##Concepts
 [Top](Pub-Sub-System)  
 * **Streams.** A stream is a flow of data. A user can subscribe to a stream.
 * **Virtual Streams.** A virtual stream subscribes to one or several streams/virtual streams and process incoming data according to a defined function, which could be a prediction or some other aggregation of data. A user can subscribe to a virtual stream.
 * **Prediction.** Currently, the predictions are calculated using R.
-* **Data points.** A data point is a data value for a stream/virtual stream. When the system receives a data point from a external resources in Json format, the system parse it and transform it to a data point. A data point contains three attributes: Stream id, Time stamp and Value.
+* **Data points.** A data point is a data value for a stream/virtual stream. When the system receives a data point from a external resources in Json format, the system parse it and transform it to a data point.
 
 
 ## Overview
