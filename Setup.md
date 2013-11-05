@@ -1,3 +1,5 @@
+NOTE THAT THESE INSTRUCTIONS MIGHT ONLY WORK WITH THE UBUNTU 12.04 LTS 64bit RELEASE
+
 To run the project, you first need to make sure that you have erlang and R installed.
 
 ## Install Erlang:
