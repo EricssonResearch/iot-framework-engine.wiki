@@ -3,13 +3,15 @@ Welcome to the sensor-cloud wiki!
 ## [[How stuff work]]
 * Webmachine/Mochiweb
 * Data store
-    * Entities
-        * Users
-        * Resources
-        * Streams
-        * Virtual Streams
-        * Groups
-    * Elastic Search
+  
+    * [[Elasticsearch|How-stuff-work#elasticsearch]]
+    * [[Entities|How-stuff-work#Entities]]
+        * [[Users|How-stuff-work#Users]]Users
+        * [[Resources|How-stuff-work#Resources]]
+        * [[Streams|How-stuff-work#Streams]]
+        * [[Virtual Streams|How-stuff-work#virtual-streams]]
+        * [[Groups|How-stuff-work#Groups]]
+
 * Polling system
 * [[Publisher/Subscriber system|Pub-Sub-Systems]]
     * [[RabbitMQ|Pub-Sub-Systems#rabbitmq]]
