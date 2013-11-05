@@ -7,7 +7,6 @@ A user is created by doing a POST request to the API at the users tab, i.e. "API
 ###Example (webmachine running locally):
 ```haxe
 user@host ~ $ curl -XPOST 'localhost:8000/users' -H "Content-type: application/json" -d '{"username" : "Tomas"}'
-
 (add response)
 ```
 This has now added the given user document to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
