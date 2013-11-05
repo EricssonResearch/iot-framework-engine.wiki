@@ -12,7 +12,7 @@ Welcome to the sensor-cloud wiki!
     * Elastic Search
 * Polling system
 * [[Publisher/Subscriber system|Pub-Sub-Systems]]
-    * [RabbitMQ](Pub-Sub-Systems#rabbitmq)
+    * [[RabbitMQ|Pub-Sub-Systems#rabbitmq]]
 
 ## Setup
 * Installing
