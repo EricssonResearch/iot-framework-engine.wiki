@@ -36,9 +36,9 @@ user@host ~ $ curl -XPOST 'localhost:8000/streams' -H "Content-type: application
 ```
 Response:
 ```haxe
-{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"koXcB0YPT-Gsvl7vFvoZFA","_version":1}
+{"ok":true,"_index":"sensorcloud","_type":"stream","_id":"lEUbrYY3RT-VY-rdffE2Ug","_version":1}
 ```
-This has now added the stream document to the system and it was assigned the id (add id) from elastic search, the document is of type stream, under index sensorcloud, the post was ok and the document now have version one.
+This has now added the stream document to the system and it was assigned the id lEUbrYY3RT-VY-rdffE2Ug from elastic search, the document is of type stream, under index sensorcloud, the post was ok and the document now have version one.
 (add example for the other URI)
 
 ##Creating a Data-Point
@@ -46,7 +46,7 @@ A data-point is created by doing a POST request to the API at the data tab of th
 
 ###Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/streams/(add stream id)/data' -H "Content-type: application/json" -d '{"timestamp" : "20131105T114543.0000", "value" : -2.5}'
+user@host ~ $ curl -XPOST 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data' -H "Content-type: application/json" -d '{"timestamp" : "20131105T114543.0000", "value" : -2.5}'
 ```
 Response:
 ```haxe
