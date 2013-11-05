@@ -20,17 +20,16 @@ Now you have R! Now you need to install the forecast package in R. This is done 
 `$`
 
 Done!
+
 ## Running the project:
 This will download and install all dependencies.
 > make install
-
-
 
 ## Running the elasticsearch server
 This will run the elasticsearch server on your computer.
 > make run_es
 
-## Configuring ES
+### Configuring ES
 COMING SOON
 ## Run the application
 > make run
