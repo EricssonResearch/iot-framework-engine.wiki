@@ -5,11 +5,11 @@ Installing R can be done in two ways, either manually, separate from the rest of
 
 ## Manually installing R
 Using a terminal, you enter the following commands:
-
-**haxe**
-sudo add-apt-repository "deb http://ftp.sunet.se/pub/lang/CRAN/bin/linux/ubuntu precise/"
-sudo apt-get update
-sudo apt-get install r-base
+```haxe
+    sudo add-apt-repository "deb http://ftp.sunet.se/pub/lang/CRAN/bin/linux/ubuntu precise/"
+    sudo apt-get update
+    sudo apt-get install r-base
+```
 
 
 ##Createing a Resource
