@@ -2,7 +2,7 @@ NOTE THAT THESE INSTRUCTIONS MIGHT ONLY WORK WITH THE UBUNTU 12.04 LTS 64bit REL
 
 To run the project, you first need to make sure that you have erlang and R installed.
 
-`sudo apt-get install -qq xsltproc`
+
 
 ## Install Erlang
 Download erlang: 
@@ -41,7 +41,8 @@ This one needs to be done manually, but is only required for actually running pr
 All you need to do is check out our project. We recommend using the develop branch, as it is the latest (most) stable. The demo branch periodically has some newer functionality, but stability is not guaranteed.
 
 ### Downloading dependencies
-Just run the following command and all dependencies (except for R) will download and install automatically:
+The following commands will install the needed dependencies:
+`sudo apt-get install -qq xsltproc`
 `make install`
 
 ## Running the elasticsearch server
