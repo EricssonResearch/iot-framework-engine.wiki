@@ -9,19 +9,23 @@ http://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erl
 Install it:
 sudo dpkg -i <deb file>
 
-## Install R:
+## Install R (and friends):
 The backend system uses R for statistical computations, such as time series forecasting (a.k.a predictions). It can be used through calls to the API, and uses an internal interface to feed commands from Erlang to R and get back results. In order to compile the project, two of three parts are necessary, and in order to run time series forecasting, an extra step is required.
 
 ###R (required)
-Installing R can be done in two ways, either manually, separate from the rest of the system, or through our included installation script. Both versions require you to manually set an environment variable when the installation is finished.
+Installing R simply requires a few simple commands, but after you are required to manually set an environment variable when the installation is finished.
 
-#### Manually installing R
+#### installing R
 Using a terminal, you enter the following commands:
 ```haxe
     sudo add-apt-repository "deb http://ftp.sunet.se/pub/lang/CRAN/bin/linux/ubuntu precise/"
     sudo apt-get update
     sudo apt-get install r-base
 ```
+Now you should be ready to run R. If you run `make install` it should now be able to download and compile rErlang, and the rest of the project. 
+
+#### rErlang
+rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run `make install`
 
 ## Running the project:
 This will download and install all dependencies.
