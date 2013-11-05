@@ -1,8 +1,8 @@
 To run the project, you first need to make sure that you have erlang and R installed.
 
-### Install Erlang:
+## Install Erlang:
 
-### Install R:
+## Install R:
 `sudo add-apt-repository "deb http://ftp.sunet.se/pub/lang/CRAN/bin/linux/ubuntu precise/"`
  
 `sudo apt-get update`
@@ -20,16 +20,20 @@ Now you have R! Now you need to install the forecast package in R. This is done 
 `$`
 
 Done!
-### Running the project:
+## Running the project:
+This will download and install all dependencies.
 > make install
 
-This will download and install all dependencies.
 
-### Running the elasticsearch server
+
+## Running the elasticsearch server
+This will run the elasticsearch server on your computer.
 > make run_es
 
-### Run the application
+## Configuring ES
+COMING SOON
+## Run the application
 > make run
 
-### Running tests:
+## Running tests:
 > make test
