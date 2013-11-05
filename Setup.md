@@ -63,15 +63,21 @@ It does require R to compile, so make sure you have done that first.
 ### Forecast package in R
 This one needs to be done manually, but is only required for actually running predictions. Start R in a terminal with the command 
 
-`R`
+```
+R
+```
 
 Inside R, enter the following: 
 
-`install.packages("forecast")`
+```
+install.packages("forecast")
+```
 
 choose `y` twice, then select the mirror you want to use (preferably one close to you). Once the installation is done, you can quit R with 
 
-`q()`
+```
+q()
+```
 
 You should now be ready to go.
 
@@ -81,14 +87,20 @@ All you need to do is check out our project. We recommend using the develop bran
 ### Downloading dependencies
 The following commands will install the needed dependencies:
 
-`sudo apt-get install -qq xsltproc`
+```
+sudo apt-get install -qq xsltproc
+```
 
-`make install`
+```
+make install
+```
 
 ## Running the elasticsearch server
 This will run the elasticsearch server on your computer.
 
-`make run_es`
+```
+make run_es
+```
 
 
 Our back-end can be started without it, but the API can not be used unless it is started. 
@@ -100,7 +112,11 @@ No configuration should be necessary for now.
 ## Run the application
 This command starts the back-end service, enabling the API.
 
-`make run`
+```
+make run
+```
 
 ## Running tests
-`make test`
+```
+make test
+```
