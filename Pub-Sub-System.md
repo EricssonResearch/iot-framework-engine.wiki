@@ -6,7 +6,7 @@
 4. [Overview](Pub-Sub-System#overview)
 5. [Program Structure](Pub-Sub-System#program-structure)
 6. [Clients](Pub-Sub-System#clients)
-7. [RabbitMQ](Pub-Sub-Systemsrabbitmq)
+7. [RabbitMQ](Pub-Sub-System#rabbitmq)
 
 ## How to subscribe
 [Top](Pub-Sub-System#index)  
@@ -107,9 +107,9 @@ When a new data point arrives for a stream, it is published in the pub/sub syste
 
 ##RabbitMQ
 [Top](Pub-Sub-System#index)  
-RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It could run on majority of operating systems and is quite easy to use. RabbitMQ has offerd client`s libraries for many mainstream programming languages, including Erlang which we are using in this project. RabbitMQ is AMQP based protocol and the following are essential concepts:
-* Queues Queues are used to cahce incoming messages and the clients could fetch messages from the queue.
-* Exchange Exchange is used to distribute messages according to their topics or the queue message subscribe to. One exchange for one publisher.
-* Publisher/Subscriber  the publishers could be stream processes and the subscribers could be webpages or sessions or users.
+RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It runs on a majority of operating systems and is easy to use. RabbitMQ offers client`s libraries for many mainstream programming languages, including Erlang which we are using in this project. RabbitMQ is AMQP based protocol and the following are essential concepts:
+* **Queues.** A queue is used to cache incoming messages and a client could fetch messages from the queue.
+* **Exchange.** A exchange is where data points arrive and distribute to the connected queues according to some rule.
+* **Publisher/Subscriber.** A publisher is something that push data into the pub/sub system and a subscriber is something that listens to specific data that comes in to the pub/sub system.
 
 If you would like to know more about RabbitMQ, please visit its [official website](http://www.rabbitmq.com/).
