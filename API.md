@@ -10,7 +10,7 @@ tomas@tomas ~ $ curl -XPOST 'localhost:8000/users' -H 'Content-type: application
 
 This has now added the user document {"username" : "Tomas", "email" : "tomas@tomas.se"} to the system and it was assigned the id (add id) from elastic search, (explain the extra stuff from the call).
 
-## Createing a resource
+##Createing a resource
 A resource is created by doing a POST request to the API at the resources tab, i.e. "API-URI"/resources, where you send along a JSON object that is the resource that you want to create.
 
 **Example (webmachine running locally):**
