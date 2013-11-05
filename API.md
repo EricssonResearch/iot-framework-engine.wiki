@@ -32,11 +32,11 @@ A stream is created by doing a POST request to the API at the stream tab, i.e. "
 
 ###Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: application/json" -d '{"resource_id":"yYiUDG6QRfiVt2ey37AuDA","name":"Stream1","tags":\"temperature,celsius,Norrtalje","description":"Temperature in Celsius in Norrtalje","private":"false","type":"Temperature","unit":"celsius","accuracy":0.95,"min_val":-50.0,"max_val":50.0,"active":"true","user_ranking":10.0,"subscribers":6,"last_updated":"2013-10-05T010502.0000", "creation_date":"2013-10-01","history_size": 5000,"location":"59.7667,18.7000"}'
+user@host ~ $ curl -XPOST 'localhost:8000/streams' -H "Content-type: application/json" -d '{"resource_id":"yYiUDG6QRfiVt2ey37AuDA","name":"Stream1","tags":\"temperature,celsius,Norrtalje","description":"Temperature in Celsius in Norrtalje","private":"false","type":"Temperature","unit":"celsius","accuracy":0.95,"min_val":-50.0,"max_val":50.0,"active":"true","user_ranking":10.0,"subscribers":6,"last_updated":"2013-10-05T010502.0000", "creation_date":"2013-10-01","history_size": 5000,"location":"59.7667,18.7000"}'
 ```
 Response:
 ```haxe
-{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":1}
+{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"koXcB0YPT-Gsvl7vFvoZFA","_version":1}
 ```
 This has now added the stream document to the system and it was assigned the id (add id) from elastic search, the document is of type stream, under index sensorcloud, the post was ok and the document now have version one.
 (add example for the other URI)
