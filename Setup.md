@@ -2,6 +2,8 @@ NOTE THAT THESE INSTRUCTIONS MIGHT ONLY WORK WITH THE UBUNTU 12.04 LTS 64bit REL
 
 To run the project, you first need to make sure that you have erlang and R installed.
 
+`sudo apt-get install -qq xsltproc`
+
 ## Install Erlang
 Download erlang: 
 http://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erlang_16.b.1~ubuntu~precise_amd64.deb
