@@ -7,3 +7,4 @@ Welcome to the sensor-cloud wiki!
 ## Setup
 ## Getting Started Guide
 ## API
+* [How to use the API](API#How to use the API)
