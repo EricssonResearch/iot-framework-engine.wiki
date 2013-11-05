@@ -34,7 +34,7 @@ This has now added the stream document to the system and it was assigned the id 
 (add example for the other URI)
 
 ##Creating a Data-Point
-A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. "API-URI"/streams/"sid"/data, where you send along a JSON object that is the data-point that you want to create. The timestamp will soon be changed to be created server side so this will soon be removed.
+A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. "API-URI"/streams/"sid"/data, where you send along a JSON object that is the data-point that you want to create. Timestamp will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
