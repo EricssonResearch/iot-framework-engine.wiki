@@ -21,8 +21,9 @@ A resource is created by doing a POST request to the API at the resources tab, i
 ```haxe
 user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: application/json" -d '{"user_id":"E9ECUfb3Q6eNq6e8d1pgUg","name":"Resource1","tags":"temperature,Uppsala","description":"Temperature in Uppsala","type":"Temperature","manufacturer":"Ericsson","model":"MES013","make":"23","serial":"0943123","location":"59.8581,17.6447","active":"true","uri":"http://uppsala.com","polling_freq":"20","creation_date":"2013-09-23"}'
 ```
+Response:
 ```haxe
-(add response)
+
 ```
 This has now added the resource document to the system and it was assigned the id (add id) from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
 
