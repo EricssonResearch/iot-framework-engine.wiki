@@ -49,7 +49,8 @@ This will run the elasticsearch server on your computer.
 Our back-end can be started without it, but the API can not be used unless it is started. 
 
 ### Configuring ES
-COMING SOON. No configuration should be necessary for now.
+COMING SOON.
+No configuration should be necessary for now.
 
 ## Run the application
 This command starts the back-end service, enabling the API.
