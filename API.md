@@ -50,9 +50,9 @@ user@host ~ $ curl -XPOST 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data' -
 ```
 Response:
 ```haxe
-{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":1}
+{"ok":true,"_index":"sensorcloud","_type":"datapoint","_id":"EKeFQx-FR1CyCxiL4QXpHg","_version":1}
 ```
-This has now added the given data-point document to the system, with the field "streamid" added with value of the given stream id, and it was assigned the id (add id) from elastic search, the document is of type data-point, under index sensorcloud, the post was ok and the document now have version one.
+This has now added the given data-point document to the system, with the field "streamid" added with value of the given stream id, and it was assigned the id EKeFQx-FR1CyCxiL4QXpHg from elastic search, the document is of type data-point, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Virtual-Stream
 Not implemented yet.
@@ -68,14 +68,20 @@ A user is read by doing a GET request to the API at the users tab with the id of
 
 ###  Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XGET 'localhost:8000/users/(add userid)'
-(add response)
+user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg'
+```
+Response:
+```haxe
+
 ```
 This will return the user document specified by the user id.
 
 ```haxe
 user@host ~ $ curl -XGET 'localhost:8000/users'
-(add response)
+```
+Response:
+```haxe
+
 ```
 This will return of all user documents currently in the system.
 
