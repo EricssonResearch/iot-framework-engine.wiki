@@ -19,11 +19,10 @@ Welcome to the sensor-cloud wiki!
 
 ## [[Setup]]
 * [[Install Erlang|Setup#Install Erlang]]
-    * [[R]]
-.
-.
-.
-
+* [[Install R (and friends)|Setup#Install R (and friends)]]
+    * [[R|Setup#R]]
+        * [[Installing R|Setup#Installing R]]
+        * [[Setting R_HOME (important!)|Setup#Setting R_HOME (important!)]]
 ## API
 * [[API]]
 * [[Creating|API#Creating]]
