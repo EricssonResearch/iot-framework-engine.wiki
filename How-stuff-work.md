@@ -26,6 +26,18 @@ Fields currently in a stream:
 * location
 
 ### Virtual Streams
+
+Fields currently in a virtual stream:  
+* name
+* description
+* tags
+* group
+* private
+* history_size
+* last_updated
+* creation_date
+* function
+
 ### Groups
 
 # Polling system
