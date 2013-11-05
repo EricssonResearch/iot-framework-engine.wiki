@@ -2,14 +2,14 @@ NOTE THAT THESE INSTRUCTIONS MIGHT ONLY WORK WITH THE UBUNTU 12.04 LTS 64bit REL
 
 To run the project, you first need to make sure that you have erlang and R installed.
 
-## Install Erlang:
+## Install Erlang
 Download erlang: 
 http://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erlang_16.b.1~ubuntu~precise_amd64.deb
 
 Install it:
 sudo dpkg -i <deb file>
 
-## Install R (and friends):
+## Install R (and friends)
 The backend system uses R for statistical computations, such as time series forecasting (a.k.a predictions). It can be used through calls to the API, and uses an internal interface to feed commands from Erlang to R and get back results. In order to compile the project, two of three parts are necessary, and in order to run time series forecasting, an extra step is required.
 
 ###R
@@ -35,10 +35,10 @@ rErlang is our internal api for connecting Erlang and R. It is included as a dep
 ### forecast package in R
 This one needs to be done manually, but is only required for actually running predictions. Start R in a terminal with the command `R`. Inside R, enter the following: `install.packages("forecast")`, choose `y` twice, then select the mirror you want to use (preferably one close to you). Once the installation is done, you can quit R with `q()`, and you are ready to go.
 
-## Downloading the project:
+## Downloading the project
 All you need to do is check out our project. We recommend using the develop branch, as it is the latest (most) stable. The demo branch periodically has some newer functionality, but stability is not guaranteed.
 
-### Downloading dependencies:
+### Downloading dependencies
 Just run the following command and all dependencies (except for R) will download and install automatically:
 `make install`
 
