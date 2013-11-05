@@ -1,3 +1,4 @@
+## Index
 1. [How to subscribe](Pub-Sub-System#how-to-subscribe)
 2. [How to publish](Pub-Sub-System#how-to-publish)
 3. [How to use a web-socket](Pub-Sub-System#how-to-use-a-web-socket)
@@ -8,7 +9,7 @@
 7. [RabbitMQ](Pub-Sub-Systemsrabbitmq)
 
 ## How to subscribe
-[Top](Pub-Sub-System)  
+[Top](Pub-Sub-System#index)  
 In the system each stream/virtual stream has it own exchange in RabbitMQ and clients subscribe to these exchanges by hooking up queues to them. To subscribe you need to connect to the exchange, this is an example how to do it in an Erlang module:  
 
         %% Connect  
@@ -44,7 +45,7 @@ For further details check the documentation [here](https://github.com/squaremo/r
 
 
 ## How to publish
-[Top](Pub-Sub-System)  
+[Top](Pub-Sub-System#index)  
 When a data point is published it is published to an exchange and sent to the queues in a specified manner, this is an example of doing a fanout in an Erlang module:  
 
         %% Connect
@@ -62,6 +63,7 @@ Check the documentation [here](https://github.com/squaremo/rabbit.js) for how to
 
 
 ## How to use a web-socket
+[Top](Pub-Sub-System#index)  
 The system allows subscriptions via web-sockets, which is used to update web pages in real time.
 To let a webpage connect via a web-socket Socket.IO is used.  
 Here is an example of how to connect to a web-socket:
@@ -76,7 +78,7 @@ Tip: If you want to connect several clients on different things through one web-
 
 
 ##Concepts
-[Top](Pub-Sub-System)  
+[Top](Pub-Sub-System#index)  
 * **Streams.** A stream is a flow of data. A user can subscribe to a stream.
 * **Virtual Streams.** A virtual stream subscribes to one or several streams/virtual streams and process incoming data according to a defined function, which could be a prediction or some other aggregation of data. A user can subscribe to a virtual stream.
 * **Prediction.** Currently, the predictions are calculated using R.
@@ -84,12 +86,12 @@ Tip: If you want to connect several clients on different things through one web-
 
 
 ## Overview
-[Top](Pub-Sub-Systems)  
+[Top](Pub-Sub-System#index)  
 When a new data point arrives for a stream, it is published in the pub/sub system and distributed to all clients who have subscribed to the stream. The system also supports dynamic visualization and prediction. RabbitMQ has been utilized to implement the back-end messaging. Node.js and Socket.IO are used to interact with the web pages via web-sockets.
 
 
 ##Program Structure
-[Top](Pub-Sub-Systems)  
+[Top](Pub-Sub-System#index)  
 * **virtualStreamProcess.erl** The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
 * **resourceProcessMock.erl** Test replacement for the coming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code.
 * **streamProcess.erl** Implementation of a stream process. Each stream process is associated with one stream and handles to push data both to the DB and to the pub/sub system.
@@ -97,14 +99,14 @@ When a new data point arrives for a stream, it is published in the pub/sub syste
 
 
 ##Clients
-[Top](Pub-Sub-Systems)  
+[Top](Pub-Sub-System#index)  
 * **Web pages** Pub/Sub system could push data to webpages which enable dynamic visualization.
 * **Sessions** Inform a logged on user about their subscriptions.
 * **Users** Inform logged of users about their subscriptions.
 
 
 ##RabbitMQ
-[Top](Pub-Sub-Systems)  
+[Top](Pub-Sub-System#index)  
 RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It could run on majority of operating systems and is quite easy to use. RabbitMQ has offerd client`s libraries for many mainstream programming languages, including Erlang which we are using in this project. RabbitMQ is AMQP based protocol and the following are essential concepts:
 * Queues Queues are used to cahce incoming messages and the clients could fetch messages from the queue.
 * Exchange Exchange is used to distribute messages according to their topics or the queue message subscribe to. One exchange for one publisher.
