@@ -14,7 +14,7 @@ Welcome to the sensor-cloud wiki!
 * [[Publisher/Subscriber system|Pub-Sub-Systems]]
     * [[RabbitMQ|Pub-Sub-Systems#rabbitmq]]
 
-## Setup
+## [[Setup]]
 * Installing
 .
 .
