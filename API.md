@@ -166,11 +166,18 @@ A user is updated by doing a POST request to the API at the users tab with the i
 ```haxe
 user@host ~ $ curl -XPUT 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg' -H "Content-type: application/json" -d '{"username" : "Andreas"}'
 ```
-Response:
+Response (now):
 ```haxe
-a
+{"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":1,"exists":true,"_source":{"username":"Tomas"}}
 ```
-This will now update the user document with the given user id to have the new username of Andreas, all the other fields will have the same values as before the update.
+The Response should look like this, it will be changed soon:
+```haxe
+{"ok":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":2}
+```
+
+This will now update the user document with the given user id to have the new username of Andreas, all the other fields will have the same values as before the update. 
+
+
 
 ## Updating a Resource
 A resource is updated by doing a POST request to the API at the resources tab with the id of the resource you want to update, i.e. "API-URI"/resources/"rid". This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
