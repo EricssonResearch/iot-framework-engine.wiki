@@ -12,7 +12,7 @@ sudo dpkg -i <deb file>
 ## Install R (and friends):
 The backend system uses R for statistical computations, such as time series forecasting (a.k.a predictions). It can be used through calls to the API, and uses an internal interface to feed commands from Erlang to R and get back results. In order to compile the project, two of three parts are necessary, and in order to run time series forecasting, an extra step is required.
 
-###R (required)
+###R
 Installing R simply requires a few simple commands, but after you are required to manually set an environment variable when the installation is finished.
 
 #### installing R
@@ -24,8 +24,11 @@ Using a terminal, you enter the following commands:
 ```
 Now you should be ready to run R. If you run `make install` it should now be able to download and compile rErlang, and the rest of the project. 
 
-#### rErlang
+### rErlang
 rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run `make install`. It does require R to compile, so make sure you have done that first.
+
+### forecast package in R
+This one needs to be done manually, but is only required for actually running predictions. Start R in a terminal with the command `R`. Inside R, enter the following: `install.packages("forecast")`, choose `y` twice, then select the mirror you want to use (preferably one close to you). Once the installation is done, you can quit R with `q()`, and you are ready to go.
 
 ## Running the project:
 This will download and install all dependencies.
