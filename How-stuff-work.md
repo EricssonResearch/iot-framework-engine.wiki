@@ -75,14 +75,14 @@ A stream is a representation of a stream of data. A stream has meta-data associa
 
 # Publisher/Subscriber system
 
-1. [Concepts](How-stuff-works#concepts)
-2. [Overview](How-stuff-works#overview)
-3. [Clients](How-stuff-works#clients)
-4. [Program Structure](How-stuff-works#program-structure)
-5. [How to publish](How-stuff-works#how-to-publish)
-6. [How to subscribe](How-stuff-works#how-to-subscribe)
-7. [How to use a web-socket](How-stuff-works#how-to-use-a-web-socket)
-8. [RabbitMQ](How-stuff-works#rabbitmq)
+1. [Concepts](How-stuff-work#concepts)
+2. [Overview](How-stuff-work#overview)
+3. [Clients](How-stuff-work#clients)
+4. [Program Structure](How-stuff-work#program-structure)
+5. [How to publish](How-stuff-work#how-to-publish)
+6. [How to subscribe](How-stuff-work#how-to-subscribe)
+7. [How to use a web-socket](How-stuff-work#how-to-use-a-web-socket)
+8. [RabbitMQ](How-stuff-work#rabbitmq)
 
 ##Concepts
 [Top](How-stuff-work#publishersubscriber-system)  
