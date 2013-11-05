@@ -16,6 +16,9 @@ Welcome to the sensor-cloud wiki!
 
 ## Setup
 * Installing
+.
+.
+.
 
 ## API
 * [[API]]
