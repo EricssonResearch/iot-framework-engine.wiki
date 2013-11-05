@@ -36,8 +36,7 @@ Welcome to the sensor-cloud wiki!
 * [[Run the application|Setup#Run the application]]
 * [[Running tests|Setup#Running tests]]
 
-## API
-* [[API]]
+## [[API]]
 * [[Creating|API#Creating]]
     * [[Creating a User|API#Creating-a-User]]
     * [[Creating a Resource|API#Creating-a-Resource]]
