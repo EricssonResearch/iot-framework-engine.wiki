@@ -5,6 +5,7 @@ Welcome to the sensor-cloud wiki!
     * [RabbitMQ](Pub-Sub-Systems#rabbitmq)
 
 ## Setup
+* Installing
 ## Getting Started Guide
 ## API
 * [How to use the API](API#How to use the API)
