@@ -5,12 +5,12 @@ Welcome to the sensor-cloud wiki!
 * Data store
   
     * [[Elasticsearch|How-stuff-work#elasticsearch]]
-    * [[Entities|How-stuff-work#Entities]]
-        * [[Users|How-stuff-work#Users]]Users
-        * [[Resources|How-stuff-work#Resources]]
-        * [[Streams|How-stuff-work#Streams]]
+    * [[Entities|How-stuff-work#entities]]
+        * [[Users|How-stuff-work#users]]
+        * [[Resources|How-stuff-work#resources]]
+        * [[Streams|How-stuff-work#streams]]
         * [[Virtual Streams|How-stuff-work#virtual-streams]]
-        * [[Groups|How-stuff-work#Groups]]
+        * [[Groups|How-stuff-work#groups]]
 
 * Polling system
 * [[Publisher/Subscriber system|Pub-Sub-Systems]]
