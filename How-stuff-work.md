@@ -6,16 +6,16 @@
 ### Resources
 
 **Fields currently in a resource:**   
-user_id
-name
-tags
-description
-type
-manufacturer
-streams
-uri
-polling_freq
-creation_date
+* user_id
+* name
+* tags
+* description
+* type
+* manufacturer
+* streams
+* uri
+* polling_freq
+* creation_date
 
 ### Streams
 
