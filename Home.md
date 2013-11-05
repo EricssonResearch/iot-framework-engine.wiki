@@ -25,6 +25,8 @@ Welcome to the sensor-cloud wiki!
         * [[Setting R_HOME (important!)|Setup#Setting R_HOME (important!)]]
     * [[rErlang|Setup#rErlang]]
     * [[Forecast package in R|Setup#Forecast package in R]]
+* [[Downloading the project|Setup#Downloading the project]]
+    * [[Downloading dependencies|Setup#Downloading dependencies]]
 
 ## API
 * [[API]]
