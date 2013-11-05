@@ -15,7 +15,7 @@ Welcome to the sensor-cloud wiki!
 
 * Polling system
 * [[Publisher/Subscriber system|Pub-Sub-System]]
-    * [[RabbitMQ|Pub-Sub-Systems#rabbitmq]]
+    * [[RabbitMQ|Pub-Sub-System#rabbitmq]]
 
 ## [[Setup]]
 * [[Install Erlang|Setup#Install Erlang]]
