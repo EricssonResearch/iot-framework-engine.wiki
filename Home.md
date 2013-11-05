@@ -3,7 +3,6 @@ Welcome to the sensor-cloud wiki!
 ## [[How stuff work]]
 * Webmachine/Mochiweb
 * Data store
-  
     * [[Elasticsearch|How-stuff-work#elasticsearch]]
     * [[Entities|How-stuff-work#entities]]
         * [[Users|How-stuff-work#users]]
@@ -12,7 +11,6 @@ Welcome to the sensor-cloud wiki!
         * [[Virtual Streams|How-stuff-work#virtual-streams]]
         * [[Groups|How-stuff-work#groups]]
         * [[Datapoints|How-stuff-work#datapoints]]
-
 * Polling system
 * [[Publisher/Subscriber system|Pub-Sub-System#]]
     * [[How to subscribe|Pub-Sub-System#How to subscribe]]
