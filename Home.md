@@ -1,7 +1,7 @@
 Welcome to the sensor-cloud wiki!
 
 ## [[How stuff work]]
-* [[Webmachine/Mochiweb|How-stuff-work#Webmachine/Mochiweb]]
+* [[Webmachine/Mochiweb|How-stuff-work#webmachinemochiweb]]
 * [[Data store|How-stuff-work#data-store]]
     * [[Elasticsearch|How-stuff-work#elasticsearch]]
     * [[Entities|How-stuff-work#entities]]
