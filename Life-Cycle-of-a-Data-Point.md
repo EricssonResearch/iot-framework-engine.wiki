@@ -25,6 +25,6 @@ Continue to read more in [common](Life-Cycle-of-a-Data-Point#common).
 
 
 ## Common
-Once the data point have been published for the stream it have also been stored in the data store in Elastic Search. History of data points for a stream could now be retrieved including the latest value and also clients and virtual streams could get the data point via their subscriptions.  
+Once the data point have been published for the stream it have also been stored in the data store in Elastic Search. History of data points for a stream could now be retrieved, including the latest value, and also clients and virtual streams could get the data point via their subscriptions.  
 In RabbitMQ each client and virtual stream subscribing to a stream has its own queue for that stream. These queues are temporary and will be deleted when the consumer disconnect.  
 If a virtual stream subscribe to the stream it will receive the data point and apply its function to it, store the calculated value in the data store in Elastic Search and publish it on its exchange which clients or other virtual streams might be subscribed to.
