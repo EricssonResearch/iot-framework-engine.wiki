@@ -9,7 +9,7 @@ A webmachine application uses URI dispatching to resources. This makes it possib
 The dispatch map data structure is a list of tuples.  
 The tuple is a 3-tuples of the form 
 `{pathspec, resource, args}`.
-* `pathspec` specifies the uri path that matches the URI for a request.
+* `pathspec` is a list of strings that specifies the uri path that matches the URI for a request.
 * `resource` is the name of the webmachine resource that is supposed to handle HTTP requests to the    corresponding `pathspec`.
 *  `args` is a list of arguments that could be passed to the resource upon execution, in most of the cases it is not needed.  
 
