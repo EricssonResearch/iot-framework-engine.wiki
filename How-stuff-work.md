@@ -13,6 +13,8 @@ The tuple is a 3-tuples of the form
 * `resource` is the name of the webmachine resource that is supposed to handle HTTP requests to the    corresponding `pathspec`.
 *  `args` is a list of arguments that could be passed to the resource upon execution, in most of the cases it is not needed.  
 
+Regarding the pathspec, wildcards are allowed to be used together with tokens that are encapsulated in `''`.
+Tokens could be used to assign values that could be used by the resource. The result would be a list of tupled key-value pairs where the key is an atom and the value is a string.
 ### Example
 
         {["streams", 'id'], streams, []}.
