@@ -77,3 +77,6 @@ Welcome to the sensor-cloud wiki!
     * [[Searching for Datapoints|API#Searching for Datapoints]]
     * [[Searching for Virtual Streams|API#Searching for Virtual Streams]]
     * [[Searching for Groups|API#Searching for Groups]]
+
+## Flow of data
+* [[Life-Cycle of a Data-Point|Life-Cycle of a Data-Point#]]
