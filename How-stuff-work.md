@@ -11,7 +11,7 @@ The tuple is a 3-tuples of the form
 `{pathspec, resource, args}`.
 * `pathspec` specifies the uri path that matches the URI for a request.
 * `resource` is the name of the webmachine resource that is supposed to handle HTTP requests to the    corresponding `pathspec`.
-*  `args` is a list of arguments that could be passed to the resource upon execution, in most of the cases it is not needed.
+*  `args` is a list of arguments that could be passed to the resource upon execution, in most of the cases it is not needed.  
 
 ### Example
 
@@ -21,7 +21,26 @@ The tuple is a 3-tuples of the form
 
 In this example we can see how different path specifications use different/same resources. HTTP requests made to `srv:8000/streams` will be handled by the `streams.erl` resource while requests made to `srv:8000/resources` will be handled by `resource.erl`. The first row shows how we can use uri information in our resources. A request could be made to `srv:8000/streams/1` and the value of `id` can be extracted by the resource `streams` using the webmachine API resource function `wrq:path_info` which would give us a list of tuples that are key-value paired, in this case we would get `[{id::atom, "1"::string}]`.
 
+A table with different examples can be found [here](https://github.com/basho/webmachine/wiki/Dispatching#examples).
+
 ## Configuration
+Configurations to a webmachine application can be done by defining a supervisor for the resource. If the name of our resource is `resource.erl` then the supervisor would be named `resource_sup.erl`. Configuration consist of a list of tuples. Once the desired configuration options have been defined, the next step is to create a child spec to give to an erlang supervisor process.
+
+### Example
+        init([]) ->
+        WebConfig = [
+                 {ip, "192.168.1.1"},
+                 {port, 8000},
+                 {dispatch, Dispatch}],
+        Web = {webmachine_mochiweb,
+           {webmachine_mochiweb, start, [WebConfig]},
+           permanent, 5000, worker, dynamic},
+        Processes = [Web],
+        {ok, { {one_for_one, 10, 10}, Processes} }.
+
+This is an example of a resource supervisor, we begin by defining the desired configurations such as ip-adress and port number as a list of tuples inside `WebConfig`, after that we create a child spec to give to an erlang supervisor process.
+
+A list of different configuration options can be found [here](https://github.com/basho/webmachine/wiki/Configuration).
 
 ## Reference
 * Webmachine GitHub Repository can be found [here](https://github.com/basho/webmachine).
