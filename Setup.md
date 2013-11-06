@@ -51,15 +51,6 @@ export R_HOME="/usr/lib/R"
 
 This will set the variable when you log in to the system (will not take effect until you relog/restart ubuntu). This way you don't have to worry about remembering to set it every time you start a new terminal.
 
-### rErlang
-rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run 
-
-```
-make install
-```
-
-It does require R to compile, so make sure you have done that first.
-
 ### Forecast package in R
 This one needs to be done manually, but is only required for actually running predictions. Start R in a terminal with the command 
 
@@ -80,6 +71,15 @@ q()
 ```
 
 You should now be ready to go.
+
+### rErlang
+rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run 
+
+```
+make install
+```
+
+It does require R to compile, so make sure you have done that first.
 
 ## Downloading the project
 All you need to do is check out our project. We recommend using the develop branch, as it is the latest (most) stable. The demo branch periodically has some newer functionality, but stability is not guaranteed.
