@@ -6,7 +6,8 @@ An application in webmachine is called a "resource". The resource contains the s
 
 ## Dispatcher
 A webmachine application uses URI dispatching to resources. This makes it possible to distribute URI's to different resources in webmachine. The dispatch configuration is done on `priv/dispatch.conf`. 
-The dispatch map data structure is a list of tuples. The tuple is a 3-tuples of the form 
+The dispatch map data structure is a list of tuples.  
+The tuple is a 3-tuples of the form 
 `{pathspec, resource, args}`.
 * `pathspec` specifies the uri path that matches the URI for a request.
 * `resource` is the name of the webmachine resource that is supposed to handle HTTP requests to the    corresponding `pathspec`.
