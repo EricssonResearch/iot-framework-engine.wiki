@@ -117,6 +117,7 @@ make run
 ```
 
 ## Running tests
+To run the test, you should make sure that the service is not already running. If you did a `make run` before, make sure to quit it, using `q().`. Now you can do a make test, make test will start the service, run the tests and then shut the service down.
 ```
 make test
 ```
