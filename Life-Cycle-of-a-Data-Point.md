@@ -1,6 +1,8 @@
 ## Terminology
 * **Publishing** - Meaning that the value gets sent into RabbitMQ.  
 * **Subscribing** - Meaning that we are listening for published values to RabbitMQ.  
+* **Consumer** - Someone/Something that is subscribing.
+* **Publisher** - Someone/Something that is publishing.
 
 ## Introduction
 There are two ways that a data point can enter the system and these are via the API and via the polling system. There are differences on how a data point is handled when it first arrives but later they are handled the same way.  
