@@ -1,11 +1,11 @@
 # Webmachine/Mochiweb
-Webmachine is an Restful API toolkit written in erlang, that is built on top of the excellent bit-pushing and HTTP syntax-management provided by [mochiweb](https://github.com/basho/mochiweb/). Webmachine makes it easier for us to integrate to our project, its portable and the official documentation is understandable.
+Webmachine is an Restful API toolkit written in erlang, that is built on top of the excellent bit-pushing and HTTP syntax-management provided by [mochiweb](https://github.com/basho/mochiweb/). Webmachine makes it easier for us to integrate a RESTful API to sensor-cloud.
 
 ## Resource
-An application in webmachine is called a "resource". The resource contains the source code of your application and together with webmachines API, you can modify the behavior of your application based on HTTP method requests but also on other HTTP options. Webmachine provides a toolkit of functions that could be used in the resource, more specified documentation about the functions can be found [here](https://github.com/basho/webmachine/wiki/Resource-Functions).
+An application in webmachine is called a resource. The resource contains the source code of your application and together with webmachines API, you can modify the behavior of your application based on HTTP method requests but also on other HTTP options. Webmachine provides a toolkit of functions that could be used in the resource, more specified documentation about the functions can be found [here](https://github.com/basho/webmachine/wiki/Resource-Functions).
 
 ## Dispatcher
-A webmachine application uses URI dispatching to resources. This makes it possible to distribute URI's to different resources in webmachine. The dispatch configuration is done on `priv/dispatch.conf`. 
+A webmachine application uses URI dispatching to resources. This makes it possible to distribute multiple URI paths to different resources in webmachine. The dispatch configuration is done on `priv/dispatch.conf`. 
 The dispatch map data structure is a list of tuples.  
 The tuple is a 3-tuples of the form 
 `{pathspec, resource, args}`.
@@ -19,9 +19,12 @@ The tuple is a 3-tuples of the form
         {["streams"], streams, []}.
         {["resources"], resource, []}.
 
-In this example we can see how different path specifications use different/same resources. HTTP requests made to `srv:8000/streams` will be handled by the `streams.erl` resource while requests made to `srv:8000/resources` will be handled by `resource.erl`. The first row shows how we can use uri information in our resources. A request could be made to `srv:8000/streams/1` and the value of `id` can be extracted by the resource `streams` using the resource function `wrq:path_info` which would give us a list of tuples that are key-value paired, in this case we would get `[{id::atom, "1"::string}]`.
+In this example we can see how different path specifications use different/same resources. HTTP requests made to `srv:8000/streams` will be handled by the `streams.erl` resource while requests made to `srv:8000/resources` will be handled by `resource.erl`. The first row shows how we can use uri information in our resources. A request could be made to `srv:8000/streams/1` and the value of `id` can be extracted by the resource `streams` using the webmachine API resource function `wrq:path_info` which would give us a list of tuples that are key-value paired, in this case we would get `[{id::atom, "1"::string}]`.
 
 ## Configuration
+
+## Reference
+* Webmachine GitHub Repository can be found [here](https://github.com/basho/webmachine).
 
 # Data store
 We are using elasticsearch for our datastore. Elasticsearch works like a document datastore that you can connect to with a RESTful API. To create/index new documents in elasticsearch, you do a POST request with a json object. This also means that when GETting a document you will get a json object. All entities in our system are stored as separate documents. The relations are not handled by elasticsearch in any way. The entity simply has the id of the "owner", for example a stream has the id of the resource that it belongs to.
