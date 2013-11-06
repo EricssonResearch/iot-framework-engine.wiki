@@ -1,3 +1,4 @@
+# Life Cycle of a Data Point
 ## Terminology
 * **Publishing** - Meaning that the value gets sent into RabbitMQ.  
 * **Subscribing** - Meaning that we are listening for published values to RabbitMQ.  
