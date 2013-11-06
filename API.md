@@ -252,7 +252,7 @@ Response:
 ```haxe
 {"ok":true,"found":true,"_index":"sensorcloud","_type":"stream","_id":"lEUbrYY3RT-VY-rdffE2Ug","_version":3}
 ```
-This has now deleted the stream document with the given stream id from the Elastic-Search data store. This should also delete all the data-points owned by the given stream id but this is not implemented yet.
+This has now deleted the stream document with the given stream id from the Elastic-Search data store. This will also delete all the data-points owned by the given stream id.
 
 ## Deleting a Data-Point
 You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
