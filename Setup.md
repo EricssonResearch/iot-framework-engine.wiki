@@ -25,6 +25,9 @@ Using a terminal, you enter the following commands:
     sudo apt-get update
     sudo apt-get install r-base
 ```
+
+If you don't have add-apt-repository you can get it via sudo apt-get install software-properties-common
+
 Now you should be ready to run R. If you run 
 
 ```
