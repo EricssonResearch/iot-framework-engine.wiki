@@ -275,8 +275,7 @@ Resources are searched by doing a POST request to the API at the resources tab w
 user@host ~ $ curl -XPOST 'localhost:8000/resources/_search'
 ```
 Response:
-```
-
+```haxe
 ```
 This will return all the resources from the Elastic-Search data store. In the JSON you can use all the queries types avaiable in ElasticSearch.
 
@@ -289,8 +288,6 @@ user@host ~ $ curl -XPOST'localhost:8000/streams/_search'
 ```
 Response:
 ```haxe
-
-
 ```
 This will return all the streams from the Elastic-Search data store. In the JSON you can use all the queries types avaiable in ElasticSearch.
 
