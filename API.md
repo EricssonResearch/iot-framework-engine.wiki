@@ -274,9 +274,7 @@ Resources are searched by doing a POST request to the API at the resources tab w
 ```haxe
 user@host ~ $ curl -XPOST 'localhost:8000/resources/_search'
 ```
-Response:
-```haxe
-```
+
 This will return all the resources from the Elastic-Search data store. In the JSON you can use all the queries types avaiable in ElasticSearch.
 
 ## Searching for Streams
@@ -286,9 +284,7 @@ Streams are searched by doing a POST request to the API at the streams tab with 
 ```haxe
 user@host ~ $ curl -XPOST'localhost:8000/streams/_search'
 ```
-Response:
-```haxe
-```
+
 This will return all the streams from the Elastic-Search data store. In the JSON you can use all the queries types avaiable in ElasticSearch.
 
 ## Searching for Data-Points
@@ -307,9 +303,5 @@ In order to do a basic search through all the data in the data store, you can us
 ```haxe
 user@host ~ $ curl -XPOST'localhost:8000/_search'
 ```
-Response:
-```haxe
 
-
-```
 This will return all the streams, users and groups from the Elastic-Search data store. In the JSON you can use all the queries types avaiable in ElasticSearch.
