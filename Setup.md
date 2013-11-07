@@ -26,7 +26,7 @@ Using a terminal, you enter the following commands:
     sudo apt-get install r-base
 ```
 
-If you don't have add-apt-repository you can get it via 
+If you don't have add-apt-repository you can get it via: 
 ```haxe
     sudo apt-get install software-properties-common
 ```
