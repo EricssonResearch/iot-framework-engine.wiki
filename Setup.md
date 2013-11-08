@@ -104,6 +104,7 @@ make install
 
 ### Configuring ES
 **NOTE: Since you change your config file in the lib folder, it will not be saved. If you do a new `make install` or a `make clean_libs` then your changes will be removed!**
+
 The configuration of ES can be found in the lib/elasticsearch/config folder.
 The file of interest is elasticsearch.yml
 
