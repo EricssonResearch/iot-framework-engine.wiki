@@ -61,6 +61,10 @@ Basically, the only thing we have changed is the cluster name.
 ## Entities
 The entities that exist within our system. Each of these entities is a special type of Elasticsearch document.
 ###  Users
+
+**Fields currently in a resource:**   
+* username
+
 ### Resources
 
 **Fields currently in a resource:**   
