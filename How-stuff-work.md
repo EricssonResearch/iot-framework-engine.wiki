@@ -1,5 +1,6 @@
 # Webmachine/Mochiweb
 Webmachine is an Restful API toolkit written in erlang, that is built on top of the excellent bit-pushing and HTTP syntax-management provided by [mochiweb](https://github.com/basho/mochiweb/). Webmachine makes it easier for us to integrate a RESTful API to sensor-cloud.
+* Webmachine GitHub Repository can be found [here](https://github.com/basho/webmachine).
 
 ## Resource
 An application in webmachine is called a resource. The resource contains the source code of your application and together with webmachines API, you can modify the behavior of your application based on HTTP method requests but also on other HTTP options. Webmachine provides a toolkit of functions that could be used in the resource, more specified documentation about the functions can be found [here](https://github.com/basho/webmachine/wiki/Resource-Functions).
@@ -43,9 +44,6 @@ Configurations to a webmachine application can be done by defining a supervisor 
 This is an example of a resource supervisor, we begin by defining the desired configurations such as ip-adress and port number as a list of tuples inside `WebConfig`, after that we create a child spec to give to an erlang supervisor process.
 
 A list of different configuration options can be found [here](https://github.com/basho/webmachine/wiki/Configuration).
-
-## Reference
-* Webmachine GitHub Repository can be found [here](https://github.com/basho/webmachine).
 
 # Data store
 We are using elasticsearch for our datastore. Elasticsearch works like a document datastore that you can connect to with a RESTful API. To create/index new documents in elasticsearch, you do a POST request with a json object. This also means that when GETting a document you will get a json object. All entities in our system are stored as separate documents. The relations are not handled by elasticsearch in any way. The entity simply has the id of the "owner", for example a stream has the id of the resource that it belongs to.
