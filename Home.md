@@ -5,7 +5,6 @@ Welcome to the sensor-cloud wiki!
     * [[Resource|How-stuff-work#resource]]
     * [[Dispatcher|How-stuff-work#dispatcher]]
     * [[Configuration|How-stuff-work#configuration]]
-    * [[Reference|How-stuff-work#reference]]
 * [[Data store|How-stuff-work#data-store]]
     * [[Elasticsearch|How-stuff-work#elasticsearch]]
     * [[Entities|How-stuff-work#entities]]
