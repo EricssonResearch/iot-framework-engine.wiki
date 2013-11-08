@@ -8,10 +8,10 @@
 ## Introduction
 There are two ways that a data point can enter the system and these are via the API and via the polling system. There are differences on how a data point is handled when it first arrives but later they are handled the same way.  
 Here we will explain these differences at arrival and then get to the common and lastly how we calculate predictions using R.    
-1. [**Polling system**](Life-Cycle-of-a-Data-Point#polling-system)  
-2. [**Post via the RESTful API**](Life-Cycle-of-a-Data-Point#post-via-the-restful-api)  
-3. [**Common**](Life-Cycle-of-a-Data-Point#common)  
-4. [**Predictions with R**](Life-Cycle-of-a-Data-Point#predictions-with-r)
+1. [**Polling system**](Flow-of-Data-in-the-System#polling-system)  
+2. [**Post via the RESTful API**](Flow-of-Data-in-the-System#post-via-the-restful-api)  
+3. [**Common**](Flow-of-Data-in-the-System#common)  
+4. [**Predictions with R**](Flow-of-Data-in-the-System#predictions-with-r)
 
 
 ## Polling system
