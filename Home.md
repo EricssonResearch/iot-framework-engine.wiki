@@ -28,10 +28,10 @@ Welcome to the sensor-cloud wiki!
 
 ## [[Setup]]
 * [[Install Erlang|Setup#install-erlang]]
-* [[Install R (and friends)|Setup#Install R (and friends)]]
+* [[Install R (and friends)|Setup#install r (and friends)]]
     * [[R|Setup#R]]
-        * [[Installing R|Setup#Installing R]]
-        * [[Setting R_HOME (important!)|Setup#Setting R_HOME (important!)]]
+        * [[Installing R|Setup#installing r]]
+        * [[Setting R_HOME (important!)|Setup#setting r_home (important!)]]
         * [[Forecast package in R|Setup#Forecast package in R]]    
         * [[rErlang|Setup#rErlang]]
     
