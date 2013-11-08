@@ -69,6 +69,7 @@ The entities that exist within our system. Each of these entities is a special t
 
 **Fields currently in a resource:**   
 * user_id
+* uuid
 * name
 * tags
 * description
