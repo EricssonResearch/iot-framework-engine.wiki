@@ -18,12 +18,12 @@ Here we will explain these differences at arrival and then get to the common and
 When polling we are polling resources and we get a blob of data in some kind of format, this then need to be parsed so that the requested data can be extracted. The relevant data should then be distributed to the resource's streams which in turn would store the data point in Elastic Search and publish it into RabbitMQ for any clients or virtual streams to subscribe to.    
 For now we don't have a polling system, but we have a test process that generate data at a specified interval (once per second). This test process generate only one value, i.e one resource having one stream.  
 The test process publish a data point into an exchange for a resource which have one or several streams processes subscribing to it. Once a stream process receives the data point it stores it in Elastic Search and publish it on its own exchange for clients or virtual streams to subscribe to.  
-Continue to read more in [common](Life-Cycle-of-a-Data-Point#common).
+Continue to read more in [common](Flow-of-Data-in-the-System#common).
 
 
 ## Post via the RESTful API
 When posting a data point via the RESTful API we now do it by specifying which stream we are pushing to, this allows us to store the data point directly into Elastic Search and publish it directly to RabbitMQ. The data point have to be stored successfully in Elastic Search before we publish it.  
-Continue to read more in [common](Life-Cycle-of-a-Data-Point#common).
+Continue to read more in [common](Flow-of-Data-in-the-System#common).
 
 
 ## Common
