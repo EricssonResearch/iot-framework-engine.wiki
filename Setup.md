@@ -109,11 +109,11 @@ The file of interest is elasticsearch.yml
 Most of the fields are commented out and this means that they will use the defaults. Some options that are good to know:
 
 ```
-cluster.name: my_cluster_name   # Defines the name of the cluster
-node.name: "My Unique Node Name"  # Defines the unique node name
-path.data: /my_path/data #Define where you want the data to be
-path.work: /my_path/work #Define where you want the temporary files
-path.logs: /my_path/logs #Define where you want the logs
+cluster.name: my_cluster_name        # Defines the name of the cluster
+node.name: "My Unique Node Name"     # Defines the unique node name
+path.data: /my_path/data             #Define where you want the data to be
+path.work: /my_path/work             #Define where you want the temporary files
+path.logs: /my_path/logs             #Define where you want the logs
 ```
 
 If you want the data to be persistant, you need to specify the data path. This might also cause you to have to run es with sudo `sudo make run_es`
