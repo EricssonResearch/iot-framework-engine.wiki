@@ -37,8 +37,9 @@ Welcome to the sensor-cloud wiki!
     
 * [[Downloading the project|Setup#Downloading the project]]
     * [[Downloading dependencies|Setup#Downloading dependencies]]
-* [[Running the elasticsearch server|Setup#Running the elasticsearch server]]
+* [[The elasticsearch server|Setup#The elasticsearch server]]
     * [[Configuring ES|Setup#Configuring ES]]
+    * [[Running ES|Setup#Running ES]]
 * [[Run the application|Setup#Run the application]]
 * [[Running tests|Setup#Running tests]]
 
