@@ -222,7 +222,7 @@ For further details check the documentation [here](https://github.com/squaremo/r
 ## How to use a web-socket
 [Top](How-stuff-work#publishersubscriber-system)  
 The system allows subscriptions via web-sockets, which is used to update web pages in real time.
-To let a webpage connect via a web-socket Socket.IO is used.  
+To let a webpage connect via a web-socket **Socket.IO.js** is used.  
 Here is an example of how to connect to a web-socket:
 
         var socket = io.connect(?IP_ADDRESS);
