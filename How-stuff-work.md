@@ -239,6 +239,6 @@ Tip: If you want to connect several clients on different things through one web-
 RabbitMQ is a message broker and provides robust messaging for many successful commercial websites, including Twitter. It runs on a majority of operating systems and is easy to use. RabbitMQ offers client`s libraries for many mainstream programming languages, including Erlang which we are using in this project. RabbitMQ is AMQP based protocol and the following are essential concepts:
 * **Queues.** A queue is used to cache incoming messages and a client could fetch messages from the queue.
 * **Exchange.** A exchange is where data points arrive and distribute to the connected queues according to some rule.
-* **Publisher/Subscriber.** A publisher is something that push data into the pub/sub system and a subscriber, commonly know as a consumer, is something that listens to specific data that comes in to the pub/sub system.
+* **Publisher/Subscriber.** A publisher is something that push data into the pub/sub system and a subscriber, commonly known as a consumer, is something that listens to specific data that comes in to the pub/sub system.
 
 If you would like to know more about RabbitMQ, please visit its [official website](http://www.rabbitmq.com/).
