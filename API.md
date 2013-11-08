@@ -313,7 +313,8 @@ In order to do a basic search through all the data in the data store, you can us
 
 ### Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST'localhost:8000/_search' 
+user@host ~ $ curl -XPOST 'localhost:8000/_search'  -H "Content-Type: application/json" -d '{"query" : {"query_string" : { "query" : "Norrtalje"}}}'
+
 ```
 
 Response:
