@@ -75,6 +75,8 @@ choose `y` twice, then select the mirror you want to use (preferably one close t
 q()
 ```
 
+You do not have to save the workspace, so just press `n`.
+
 You should now be ready to go.
 
 ### rErlang
