@@ -16,7 +16,7 @@ sudo dpkg -i <deb file>
 The backend system uses R for statistical computations, such as time series forecasting (a.k.a predictions). It can be used through calls to the API, and uses an internal interface to feed commands from Erlang to R and get back results. In order to compile the project, two of three parts are necessary, and in order to run time series forecasting, an extra step is required.
 
 ###R
-Installing R simply requires a few simple commands, but after you are required to manually set an environment variable when the installation is finished.
+Installing just R requires only a few simple commands, but after the installation has finished you are required to manually set an environment variable. This will probably be fixed in the future, but doing it manually can't do any harm.
 
 #### installing R
 Using a terminal, you enter the following commands:
@@ -55,6 +55,8 @@ export R_HOME="/usr/lib/R"
 ```
 
 This will set the variable when you log in to the system (will not take effect until you relog/restart ubuntu). This way you don't have to worry about remembering to set it every time you start a new terminal.
+
+We hope this step will become redundant in the future, but doing it is not going to break anything.
 
 ### Forecast package in R
 This one needs to be done manually, but is only required for actually running predictions. Start R in a terminal with the command 
