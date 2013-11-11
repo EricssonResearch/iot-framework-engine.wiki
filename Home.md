@@ -1,6 +1,6 @@
 Welcome to the sensor-cloud wiki!
 
-## [[How stuff works]]
+## [[How stuff work]]
 * [[Webmachine/Mochiweb|How-stuff-work#webmachinemochiweb]]
     * [[Resource|How-stuff-work#resource]]
     * [[Dispatcher|How-stuff-work#dispatcher]]
