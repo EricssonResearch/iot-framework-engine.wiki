@@ -1,5 +1,5 @@
 # Webmachine/Mochiweb
-Webmachine is an Restful API toolkit written in erlang, that is built on top of the excellent bit-pushing and HTTP syntax-management provided by [mochiweb](https://github.com/basho/mochiweb/). Webmachine makes it easier for us to integrate a RESTful API to sensor-cloud.
+Webmachine is a Restful API toolkit written in erlang, that is built on top of the excellent bit-pushing and HTTP syntax-management provided by [mochiweb](https://github.com/basho/mochiweb/). Webmachine makes it easier for us to integrate a RESTful API to sensor-cloud.
 * Webmachine GitHub Repository can be found [here](https://github.com/basho/webmachine).
 
 ## Resource
