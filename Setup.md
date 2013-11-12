@@ -142,13 +142,13 @@ This command starts the back-end service, enabling the API.
 make run
 ```
 
-You can also use the sensec.sh script to start RabbitMQ, ElasticSearch and Sensor-Cloud by using the following command:
+You can also use the sensec.sh script to start RabbitMQ, ElasticSearch, Node.js rt-script and Sensor-Cloud by using the following command:
 
 ```
 sudo ./sensec.sh start
 ```
 
-This will call the service wrappers for RabbitMQ, ElasticSearch and running Sensor-Cloud in erlang, the tasks are running in the background , Sensor-Cloud is running with the -noshell command so that erlang is not terminated if the task is running in the background. To close the services you can use:
+This will call the service wrappers for RabbitMQ, ElasticSearch, Node.js rt-script and running Sensor-Cloud in erlang, the tasks are running in the background , Sensor-Cloud is running with the -noshell command so that erlang is not terminated if the task is running in the background. To close the services you can use:
 
 ```
 sudo ./sensec.sh stop
