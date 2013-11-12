@@ -287,7 +287,7 @@ Streams are searched by doing a POST request to the API at the streams tab with 
 
 ### Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST'localhost:8000/streams/_search'  -H "Content-Type: application/json" -d '{"query" : {"query_string" : {"query" : "Norrtalje"}}}'
+user@host ~ $ curl -XPOST 'localhost:8000/streams/_search'  -H "Content-Type: application/json" -d '{"query" : {"query_string" : {"query" : "Norrtalje"}}}'
 
 ```
 
