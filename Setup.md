@@ -154,6 +154,8 @@ This will call the service wrappers for RabbitMQ, ElasticSearch and running Sens
 sudo ./sensec.sh stop
 ```
 
+Note that the script will log output for RabbitMQ, ElasticSearch and Sensor-Cloud in a folder called `logs` on the root directory of Sensor cloud.
+
 ## Running tests
 To run the test, you should make sure that the service is not already running. If you did a `make run` before, make sure to quit it, using `q().`. Now you can do a make test, make test will start the service, run the tests and then shut the service down.
 ```
