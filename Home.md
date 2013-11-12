@@ -47,7 +47,7 @@ Welcome to the sensor-cloud wiki!
     * [[Creating a User|API#creating a user]]
     * [[Creating a Resource|API#creating a resource]]
     * [[Creating a Stream|API#creating a stream]]
-    * [[Creating a Data-Point|API#creating a datapoint]]
+    * [[Creating a Data-Point|API#creating a data point]]
     * [[Creating a Virtual Stream|API#creating a virtual stream]]
     * [[Creating a Group|API#creating a group]]
 * [[Reading|API#creating]]
