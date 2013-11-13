@@ -270,6 +270,12 @@ Not implemented yet.
 ## Searching for Resources
 Resources are searched by doing a POST request to the API at the resources tab with the _search operation and sending the JSON with the query. `<API-URI>/resources/_search`.
 
+### Parameters:
+```haxe
+Size - It allows you to configure the maximum amount of hits to be returned.
+From - It defines the offset from the first result you want to fetch.
+```
+
 ### Example (webmachine running locally):
 ```haxe
 user@host ~ $ curl -XPOST 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources/_search' -H "Content-Type: application/json" -d '{"query" : {"query_string" : {"query" : "Temperature"}}}'
@@ -284,6 +290,12 @@ This will return all the resources from the Elastic-Search data store. In the JS
 
 ## Searching for Streams
 Streams are searched by doing a POST request to the API at the streams tab with the _search operation and sending the JSON with the query. `<API-URI>/streams/_search`.
+
+### Parameters:
+```haxe
+Size - It allows you to configure the maximum amount of hits to be returned.
+From - It defines the offset from the first result you want to fetch.
+```
 
 ### Example (webmachine running locally):
 ```haxe
@@ -310,6 +322,13 @@ Not implemented yet.
 
 ## General Search
 In order to do a basic search through all the data in the data store, you can use the general search. Streams, groups and users are searched by doing a POST request to the API with the _search operation and sending the JSON with the query. `<API-URI>/_search`.
+
+### Parameters:
+```haxe
+Size - It allows you to configure the maximum amount of hits to be returned.
+From - It defines the offset from the first result you want to fetch.
+Sort - It allows to add one or more sort on specific fields.
+```
 
 ### Example (webmachine running locally):
 ```haxe
