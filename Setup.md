@@ -1,5 +1,7 @@
 NOTE: these instructions might only work with the Ubuntu 12.04 LTS 64bit release!
 
+Installation on OSX would most likely lead to a dead-end since libR.so is not available in the OSX version of R.
+
 To run the project, you first need to make sure that you have Erlang and R installed, and for some functionality in R to work you need to manually install a package for it..
 
 ## Install Erlang
