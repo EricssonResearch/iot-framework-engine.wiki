@@ -21,6 +21,7 @@ Response:
 This has now added the given user document to the system and it was assigned the id `E9ECUfb3Q6eNq6e8d1pgUg` from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Resource
+
 ###Fields
 ####Accepted Fields
 * user_id - string
@@ -90,6 +91,13 @@ This has now added the stream document to the system and it was assigned the id 
 (add example for the other URI)
 
 ##Creating a Data-Point
+
+###Fields
+####Accepted Fields
+* stream_id - string
+* timestamp - date
+* value - double
+
 A data-point is created by doing a POST request to the API at the data tab of the stream it belongs to, i.e. `<API-URI>/streams/<SID>/data`, where you send along a JSON object that is the data-point that you want to create. Timestamp will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
@@ -207,6 +215,14 @@ Not implemented yet.
 
 
 # Updating
+
+
+###Fields
+####Accepted Fields
+* username - string
+* private - boolean
+
+
 ## Updating a User
 A user is updated by doing a PUT request to the API at the users tab with the id of the user you want to update, i.e. `<API-URI>/users/<UID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
 
@@ -228,6 +244,26 @@ This will now update the user document with the given user id to have the new us
 
 
 ## Updating a Resource
+
+###Fields
+####Accepted Fields
+* user_id - string
+* name - string
+* tags - string
+* model - string
+* description - string
+* type - string
+* manufacturer - string
+* uri - string
+* polling_freq - integer
+* creation_date - date
+* uuid - string
+* active - boolean
+* location - geo_point
+
+####Restricted Fields
+* creation_date - date
+
 A resource is updated by doing a PUT request to the API at the resources tab with the id of the resource you want to update, i.e. `<API-URI>/resources/<RID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
 
 ###  Example (webmachine running locally):
@@ -241,6 +277,30 @@ Response:
 This will now update the resource document with the given resource id to have the new name of Resource0 and the new description of Temperature in Uppsala Centrum, all the other fields will have the same values as before the update.
 
 ## Updating a Stream
+
+###Fields
+####Accepted Fields
+* resource_id - string
+* name - string
+* tags - string
+* description - string
+* private - boolean
+* type - string
+* accuracy - float
+* min_val - float
+* max_val - float
+* active - boolean
+* location - geo_point
+
+####Restricted Fields
+* quality - float
+* user_ranking - double
+* subscribers - integer
+* last_update - date
+* creation_date - date
+* history_size - long
+
+
 A stream is updated by doing a PUT request to the API at the streams tab with the id of the stream you want to update, i.e. `<API-URI>/streams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
 
 ###  Example (webmachine running locally):
