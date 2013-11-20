@@ -24,14 +24,18 @@ Installing just R requires only a few simple commands, but after the installatio
 Using a terminal, you enter the following commands:
 ```haxe
     sudo add-apt-repository "deb http://ftp.sunet.se/pub/lang/CRAN/bin/linux/ubuntu precise/"
-    sudo apt-get update
-    sudo apt-get install r-base
 ```
 
 If you don't have add-apt-repository you can get it via: 
 ```haxe
     sudo apt-get install software-properties-common
 ```
+
+```haxe
+    sudo apt-get update
+    sudo apt-get install r-base
+```
+
 
 
 #### Setting R_HOME (important!)
