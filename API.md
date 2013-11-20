@@ -1,7 +1,13 @@
-The API handles all external calls to the system in a RESTful manner. The back-end here uses the webmachine which is written in erlang. The webmachine will receive calls on port 8000 and then reroute them to the appropriate module which will handle the call. The examples below are done with the current version of develop at the time of the creation of this page, (2013-11-05, 16:03)
+The API handles all external calls to the system in a RESTful manner. The back-end here uses the webmachine which is written in erlang. The webmachine will receive calls on port 8000 and then reroute them to the appropriate module which will handle the call. The examples below are done with the current version of develop at the time of the creation of this page, (2013-11-05, 16:03). All fields are not available for all operations in the API. This is a conscious decision to prevent users from corrupting data.
 
 ## Creating
 ##Creating a User
+
+###Fields
+####Accepted Fields
+* username - string
+* private - boolean
+
 A user is created by doing a POST request to the API at the users tab, i.e. `<API-URI>/users`, where you send along a JSON object that is the user that you want to create.
 
 ###Example (webmachine running locally):
@@ -15,6 +21,25 @@ Response:
 This has now added the given user document to the system and it was assigned the id `E9ECUfb3Q6eNq6e8d1pgUg` from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Resource
+###Fields
+####Accepted Fields
+* user_id - string
+* name - string
+* tags - string
+* model - string
+* description - string
+* type - string
+* manufacturer - string
+* uri - string
+* polling_freq - integer
+* creation_date - date
+* uuid - string
+* active - boolean
+* location - geo_point
+
+####Restricted Fields
+* creation_date - date
+
 A resource is created by doing a POST request to the API at the resources tab, i.e. `<API-URI>/resources`, where you send along a JSON object that is the resource that you want to create. Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
@@ -28,6 +53,29 @@ Response:
 This has now added the resource document to the system and it was assigned the id `yYiUDG6QRfiVt2ey37AuDA` from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Stream
+
+###Fields
+####Accepted Fields
+* resource_id - string
+* name - string
+* tags - string
+* description - string
+* private - boolean
+* type - string
+* accuracy - float
+* min_val - float
+* max_val - float
+* active - boolean
+* location - geo_point
+
+####Restricted Fields
+* quality - float
+* user_ranking - double
+* subscribers - integer
+* last_update - date
+* creation_date - date
+* history_size - long
+
 A stream is created by doing a POST request to the API at the stream tab, i.e. `<API-URI>/streams`, where you send along a JSON object that is the stream that you want to create. You can also do requests to `<API-URI>/users/<UID>/resources/<RID>/streams` and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
