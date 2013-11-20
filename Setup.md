@@ -31,6 +31,7 @@ If you don't have add-apt-repository you can get it via:
     sudo apt-get install software-properties-common
 ```
 
+Then to do the actual installation:
 ```haxe
     sudo apt-get update
     sudo apt-get install r-base
