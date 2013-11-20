@@ -32,13 +32,7 @@ If you don't have add-apt-repository you can get it via:
 ```haxe
     sudo apt-get install software-properties-common
 ```
-Now you should be ready to run R. If you run 
 
-```
-make install
-```
-
-it should now be able to download and compile rErlang, and the rest of the project. 
 
 #### Setting R_HOME (important!)
 Unfortunately, R does not set the variable R_HOME to what we need to use it from within our engine. There are two ways to set this variable:
