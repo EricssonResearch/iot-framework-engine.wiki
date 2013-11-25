@@ -251,7 +251,7 @@ You can use the following snippet to subscribe asynchronously on stream updates.
         Connection connection = factory.newConnection();
         final Channel channel = connection.createChannel();
  
-        channel.exchangeDeclare(EXCHANGE_NAME, "fanout"); // FIXME
+        channel.exchangeDeclare(EXCHANGE_NAME, "fanout");
         String queueName = channel.queueDeclare().getQueue();
         channel.queueBind(queueName, EXCHANGE_NAME, "");
  
