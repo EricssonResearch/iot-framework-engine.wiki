@@ -234,6 +234,45 @@ Here is an example of how to connect to a web-socket:
 For further details look in the documentation [here](http://socket.io/)  
 Tip: If you want to connect several clients on different things through one web-socket, consider using namespaces, a functionality provided in Socket.IO.
 
+## How to subscribe using JAVA
+
+Subscribing in JAVA is rather straightforward using the rabbitmq client. First include the following maven artifact:
+
+<dependency>
+  <groupId>com.rabbitmq</groupId>
+  <artifactId>amqp-client</artifactId>
+  <version>3.2.1</version>
+</dependency>
+
+You can use the following snippet to subscribe asynchronously on stream updates. The exchange number is "streams.streamid" where streamid should be replaced by the id of the stream.
+
+ConnectionFactory factory = new ConnectionFactory();
+        factory.setHost("axondev.cf.ericsson.net");
+        Connection connection = factory.newConnection();
+        final Channel channel = connection.createChannel();
+ 
+        channel.exchangeDeclare(EXCHANGE_NAME, "fanout"); // FIXME
+        String queueName = channel.queueDeclare().getQueue();
+        channel.queueBind(queueName, EXCHANGE_NAME, "");
+ 
+        System.out.println(" [*] Waiting for messages. To exit press CTRL+C");
+ 
+        boolean autoAck = true;
+        channel.basicConsume(queueName, autoAck, "myConsumerTag",
+                new DefaultConsumer(channel) {
+                    @Override
+                    public void handleDelivery(String consumerTag,
+                                               Envelope envelope,
+                                               AMQP.BasicProperties properties,
+                                               byte[] body)
+                            throws IOException {
+                        //long deliveryTag = envelope.getDeliveryTag();
+                        // (process the message components here ...)
+                        //channel.basicAck(deliveryTag, false);
+                        // {"value":"10.9","timestamp":"2013-11-25T15:29:34.000","stream_id":"_9e-AzbuRPy_8eRD17IQPg"}
+                        String json = new String(body);
+                    }
+                });
 
 ##RabbitMQ
 [Top](How-stuff-work#publishersubscriber-system)  
