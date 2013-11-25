@@ -244,7 +244,7 @@ Subscribing in JAVA is rather straightforward using the rabbitmq client. First i
           <version>3.2.1</version>
         </dependency>
 
-You can use the following snippet to subscribe asynchronously on stream updates. The exchange number is "streams.streamid" where streamid should be replaced by the id of the stream.
+You can use the following snippet to subscribe asynchronously on stream updates. The EXCHANGE_NAME is "streams.streamid" where streamid should be replaced by the id of the stream.
 
         ConnectionFactory factory = new ConnectionFactory();
         factory.setHost("localhost"); // listening on port 5672
