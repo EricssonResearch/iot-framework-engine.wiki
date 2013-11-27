@@ -4,7 +4,7 @@ The polling system is supposed to interact with external resources and fetch the
 ## Frameworks  
 The system has been implemented using Erlang with gen_server and supervisor frameworks.  
 * **gen_server**: gen_server framework could encapsulate some frequently used operations, i.e. asynchronized call and the handling of coming messages. More information about the gen_server could be found [here](http://www.erlang.org/doc/man/gen_server.html)  
-* **supervisor**: supervisor framework  
+* **supervisor**: supervisor framework is used to build a hierarchical process structure called a supervision tree. When one child process is terminated by accident, the supervisor could restart it automatically. On the other hand, supervisor could provide some shorthand ways to overview or operate on the supervision tree.  
 
 ## Code Structure  
 ## Interfaces  
