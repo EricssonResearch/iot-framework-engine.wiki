@@ -136,6 +136,17 @@ make run_es
 
 Our back-end can be started without it, but the API can not be used unless it is started. 
 
+## Install nodejs
+
+Nodejs can be installed on the system by performing the following commands, this will install nodejs  
+together with the npm (node package manager) which is used to install rabbit and socket plugins.
+
+    sudo apt-get install python-software-properties python g++ make  
+    sudo add-apt-repository ppa:chris-lea/node.js  
+    sudo apt-get update  
+    sudo apt-get install nodejs  
+
+
 ## Run the application
 This command starts the back-end service, enabling the API.
 
