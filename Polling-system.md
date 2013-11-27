@@ -25,3 +25,7 @@ This command will notify the polling system to create a new poller. The record _
 ## How to refresh a poller  
 `gen_server:cast(polling_supervisor, {rebuild, Stream_id})`  
 After you change the information of stream, you may need this command to refresh the poller, just provide the id of the stream. Is is asynchronized call. The poller will fetch the data from the elasicsearch and change the state of itself.  
+
+## How to terminate a poller  
+`gen_server:cast(polling_supervisor, {terminate, Stream_id})`  
+This asynchronized call will terminate the poller with the stream id, if the poller not found, the polling system will return the error message.
