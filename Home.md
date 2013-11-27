@@ -14,7 +14,7 @@ Welcome to the sensor-cloud wiki!
         * [[Virtual Streams|How-stuff-work#virtual-streams]]
         * [[Groups|How-stuff-work#groups]]
         * [[Datapoints|How-stuff-work#datapoints]]
-* [[Polling system|How-stuff-work#Polling system]]
+* [[Polling system|Polling system]]
 * [[Publisher/Subscriber system|How-stuff-work#publishersubscriber-system]]
     * [[Concepts|How-stuff-work#concepts]]
     * [[Overview|How-stuff-work#overview]]
