@@ -17,6 +17,8 @@ Welcome to the sensor-cloud wiki!
 * [[Polling system|Polling system]]  
     * [[Concepts|Polling system#Concepts]]  
     * [[Frameworks|Polling system#Frameworks]]
+    * [[Code Structure|Polling system#Code Structure]]
+    * [[How to start system|Polling system#How to start system]]
 * [[Publisher/Subscriber system|How-stuff-work#publishersubscriber-system]]
     * [[Concepts|How-stuff-work#concepts]]
     * [[Overview|How-stuff-work#overview]]
