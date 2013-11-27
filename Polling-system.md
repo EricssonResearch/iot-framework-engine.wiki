@@ -21,3 +21,7 @@ This command will start the who system, and extract the streams` information fro
 ## How to create a new poller  
 `gen_server:cast(polling_supervisor, {create_poller, #pollerInfo{}}).`  
 This command will notify the polling system to create a new poller. The record _#pollerInfo_ is defined in the file **poller.hrl**. It is a asynchronized call. So when you use the command `supervisor:which_children(polling_monitor).` to check the children of polling system, you will find a new member!  
+
+## How to refresh a poller  
+`gen_server:cast(polling_supervisor, {rebuild, Stream_id})`  
+After you change the information of stream, you may need this command to refresh the poller, just provide the id of the stream. Is is asynchronized call. The poller will fetch the data from the elasicsearch and change the state of itself.  
