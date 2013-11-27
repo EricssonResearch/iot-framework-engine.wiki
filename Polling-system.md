@@ -7,4 +7,11 @@ The system has been implemented using Erlang with gen_server and supervisor fram
 * **supervisor**: supervisor framework is used to build a hierarchical process structure called a supervision tree. When one child process is terminated by accident, the supervisor could restart it automatically. On the other hand, supervisor could provide some shorthand ways to overview or operate on the supervision tree. More information could be found [here](http://www.erlang.org/doc/man/supervisor.html).  
 
 ## Code Structure  
+The whole polling system contains the following program files:  
+* **polling_system.erl**  
+* **polling_monitor.erl**
+* **poller.erl**  
+* **parser.erl**
+* **poll_help.erl**  
+
 ## Interfaces  
