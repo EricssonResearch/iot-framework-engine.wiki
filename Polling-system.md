@@ -8,10 +8,10 @@ The system has been implemented using Erlang with gen_server and supervisor fram
 
 ## Code Structure  
 The whole polling system contains the following program files:  
-* **polling_system.erl**  
-* **polling_monitor.erl**
-* **poller.erl**  
-* **parser.erl**
-* **poll_help.erl**  
+* **polling_system.erl**: the controller of the polling system, and provides the main interfaces for the developer to call. This process will be registered as _"polling_supervisor"_.    
+* **polling_monitor.erl**: the code implementing supervisor framework, Li Hao fails to integrate supervisor and gen_server together, so he has to split into two code. Not much logic contained, but this code offers a way to overview all pollers. registered as _"polling_monitor"_.    
+* **poller.erl**: the actor to interact with the external resources, will be supervised by monitor. Each poller has been implemented as a gen_server.  
+* **parser.erl**: contains the functions which are used to parse the coming data.  
+* **poll_help.erl**:  contains some help functions.  
 
 ## Interfaces  
