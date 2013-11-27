@@ -17,3 +17,7 @@ The whole polling system contains the following program files:
 ## How to start polling system  
 `polling_system:start_link().`  
 This command will start the who system, and extract the streams` information from the elasticsearch to generate pollers.  
+
+## How to create a new poller  
+`gen_server:cast(polling_supervisor, {create_poller, #pollerInfo{}}).`  
+This command will notify the polling system to create a new poller. The record _#pollerInfo_ is defined in the file **poller.hrl**. It is a asynchronized call. So when you use the command `supervisor:which_children(polling_monitor).` to check the children of polling system, you will find a new member!  
