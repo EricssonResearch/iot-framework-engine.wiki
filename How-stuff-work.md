@@ -122,10 +122,6 @@ A stream is a representation of a stream of data. A stream has meta-data associa
 
 ### Groups
 
-# Polling system  
-
-Not yet implemented
-
 # Publisher/Subscriber system
 
 1. [Concepts](How-stuff-work#concepts)
