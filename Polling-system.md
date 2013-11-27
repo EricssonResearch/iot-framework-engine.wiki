@@ -15,4 +15,5 @@ The whole polling system contains the following program files:
 * **poll_help.erl**:  contains some help functions.  
 
 ## How to start polling system  
-`polling_system:start_link().`
+`polling_system:start_link().`  
+This command will start the who system, and extract the streams` information from the elasticsearch to generate pollers.  
