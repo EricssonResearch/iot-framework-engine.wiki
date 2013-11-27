@@ -14,4 +14,5 @@ The whole polling system contains the following program files:
 * **parser.erl**: contains the functions which are used to parse the coming data.  
 * **poll_help.erl**:  contains some help functions.  
 
-## Interfaces  
+## How to start polling system  
+`polling_system:start_link().`
