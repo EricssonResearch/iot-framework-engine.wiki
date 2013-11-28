@@ -278,3 +278,28 @@ RabbitMQ is a message broker and provides robust messaging for many successful c
 * **Publisher/Subscriber.** A publisher is something that push data into the pub/sub system and a subscriber, commonly known as a consumer, is something that listens to specific data that comes in to the pub/sub system.
 
 If you would like to know more about RabbitMQ, please visit its [official website](http://www.rabbitmq.com/).
+
+
+#Statistical Analysis
+We have included functionality to do some statistical analysis on stream data. As we have connected the language R for statistical analysis, the possibilities for later expansions is very large.
+
+##R
+R is a programming language mainly for statistical analysis and is an open source dialect of S. It is a fairly well established language, so we can assume a good level of stability and reliability.
+
+It is implemented in C/C++, and has a lot of external libraries that can easily be installed from within R itself.
+
+For more information, look at the [R-Project homepage](http://www.r-project.org/).
+
+##rErlang
+Since the engine of SensorCloud is written in Erlang, we wanted to hook up R with Erlang somehow. While Erlang has good support for connecting in to C applications, it would have meant quit a deal of extra work for us if we would have done it ourselves. Luckily, there was already a project for this on R's homepage, called [rErlang](http://rserlang.r-forge.r-project.org/). It has an open [SVN repository](https://r-forge.r-project.org/scm/viewvc.php/trunk/?root=rserlang&pathrev=68) where we could get the necessary source. The project has not been updated since 2009, and it turned out to have several bugs in it. We uploaded the code to our own repository, both to be able to hook it up to our automatic download system for our dependencies, and to be able to make changes as we wanted to.
+
+The library consists of two parts; one small Erlang part that uses Erlangs built in functionality to connect it with the C side, and one fairly large C part. The library is meant to be able to both call R from Erlang and Erlang from R (not just responses), though we are only interested in calling R from Erlang. The C side communicates with Erlang (at least in part) by writing to stderr, while stdout is never emptied (one of the bugs we found was an overflow in the stdout buffer, since the had prints to it).
+
+rErlang starts an R process which it uses message passing to communicate with. While it is written to only have one rErlang process running at any given time, that restriction can fairly easily be fixed.
+
+We have written a wrapper for the [API](https://github.com/projectcs13/sensor-cloud/wiki/API) in Erlang. Expanding the functionality for new functionality with R does not require a lot of work.
+
+##Forecasting/Predictions
+Predictions is the first (and probably most important) statistical analysis we implemented. It uses an implementation of the [ARIMA](http://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average) method (AutoRegressive Integrated Moving Average) in R to make a prediction. The method as such seems to be very well established for doing time series forecasting. While it could be done for an arbitrary history size and an arbitrary prediction size, we have limited it for computational reasons (at the time of writing it is set to history size of 50 and prediction size of 25 number of datapoints).
+
+While the method itself has a few input variables, we use a package (forecast) in R that can calculate these for us, automating the entire process so we only have to give it the list of values from the stream.
