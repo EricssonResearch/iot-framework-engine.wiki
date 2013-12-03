@@ -32,9 +32,9 @@ Welcome to the sensor-cloud wiki!
     * [[How to use a web-socket|How-stuff-work#how-to-use-a-web-socket]]
     * [[RabbitMQ|How-stuff-work#rabbitmq]]
 * [[Statistical Analysis|How-stuff-work#Statistical Analysis]]
-    * [[R|How-stuff-work#R]]
-    * [[rErlang|How-stuff-work#rErlang]]
-    * [[Forecasting/Predictions|How-stuff-work#Forecasting/Predictions]]
+    * [[R|How-stuff-work#r]]
+    * [[rErlang|How-stuff-work#rerlang]]
+    * [[Forecasting/Predictions|How-stuff-work#forecastingpredictions]]
 
 ## [[Setup]]
 * [[Install Erlang|Setup#install-erlang]]
