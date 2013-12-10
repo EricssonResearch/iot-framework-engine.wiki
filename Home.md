@@ -37,13 +37,11 @@ Welcome to the sensor-cloud wiki!
     * [[Forecasting/Predictions|How-stuff-work#forecastingpredictions]]
 
 ## [[Setup]]
-* [[Install Erlang|Setup#install-erlang]]
-* [[Install R (and friends)|Setup#install-r-and-friends]]
-    * [[R|Setup#r]]
-        * [[Installing R|Setup#installing-r]]
-        * [[Setting R_HOME (important!)|Setup#setting-r_home-important]]
-        * [[Forecast package in R|Setup#forecast-package-in-r]]    
-        * [[rErlang|Setup#rerlang]]
+* [[Linux dependencies|Setup#linux-dependencies]]
+* [[R|Setup#r]]
+    * [[Setting R_HOME (important!)|Setup#setting-r_home-important]]
+    * [[Forecast package in R|Setup#forecast-package-in-r]]    
+    * [[rErlang|Setup#rerlang]]
     
 * [[Downloading the project|Setup#downloading the project]]
     * [[Downloading dependencies|Setup#downloading dependencies]]
