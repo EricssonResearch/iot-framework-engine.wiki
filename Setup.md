@@ -14,30 +14,11 @@ Install it:
 sudo dpkg -i <deb file>
 ```
 
-## Install R (and friends)
+## R 
 The backend system uses R for statistical computations, such as time series forecasting (a.k.a predictions). It can be used through calls to the API, and uses an internal interface to feed commands from Erlang to R and get back results. In order to compile the project, two of three parts are necessary, and in order to run time series forecasting, an extra step is required.
 
-###R
-Installing just R requires only a few simple commands, but after the installation has finished you are required to manually set an environment variable. This will probably be fixed in the future, but doing it manually can't do any harm.
-
-#### installing R
-Using a terminal, you enter the following commands:
-```haxe
-    sudo add-apt-repository "deb http://ftp.sunet.se/pub/lang/CRAN/bin/linux/ubuntu precise/"
-```
-
-If you don't have add-apt-repository you can get it via: 
-```haxe
-    sudo apt-get install software-properties-common
-```
-
-Then to do the actual installation:
-```haxe
-    sudo apt-get update
-    sudo apt-get install r-base
-```
-
-
+### Install R
+R was installed with during the linux dependencies installation. Now there are only a few extra steps needed for it to work properly.
 
 #### Setting R_HOME (important!)
 Unfortunately, R does not set the variable R_HOME to what we need to use it from within our engine. There are two ways to set this variable:
