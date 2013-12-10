@@ -1,26 +1,22 @@
 NOTE: these instructions might only work with the Ubuntu 12.04 LTS 64bit release!
 
 Installation on OSX would most likely lead to a dead-end since libR.so is not available in the OSX version of R.
-
 To run the project, you first need to make sure that you have Erlang and R installed, and for some functionality in R to work you need to manually install a package for it..
 
-## Install Erlang
-Download erlang: 
-http://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erlang_16.b.1~ubuntu~precise_amd64.deb
+# Linux dependencies
+Run 'make install_linux_deps' and it will install:
+* Erlang
+* R
+* NodeJS
+* Misc dependencies used by the application
 
-Install it:
-
-```bash
-sudo dpkg -i <deb file>
-```
-
-## R 
+# R 
 The backend system uses R for statistical computations, such as time series forecasting (a.k.a predictions). It can be used through calls to the API, and uses an internal interface to feed commands from Erlang to R and get back results. In order to compile the project, two of three parts are necessary, and in order to run time series forecasting, an extra step is required.
 
-### Install R
+## Install R
 R was installed with during the linux dependencies installation. Now there are only a few extra steps needed for it to work properly.
 
-#### Setting R_HOME (important!)
+### Setting R_HOME (important!)
 Unfortunately, R does not set the variable R_HOME to what we need to use it from within our engine. There are two ways to set this variable:
 * For each session, before you start the engine, run 
 
@@ -40,7 +36,7 @@ This will set the variable when you log in to the system (will not take effect u
 
 We hope this step will become redundant in the future, but doing it is not going to break anything.
 
-### Forecast package in R
+## Forecast package in R
 This one needs to be done manually, but is only required for actually running predictions. Start R in a terminal with the command 
 
 ```
@@ -63,7 +59,7 @@ You do not have to save the workspace, so just press `n`.
 
 You should now be ready to go.
 
-### rErlang
+## rErlang
 rErlang is our internal api for connecting Erlang and R. It is included as a dependency in our project and is automatically downloaded and compile when you run 
 
 ```
@@ -76,19 +72,15 @@ It does require R to compile, so make sure you have done that first.
 All you need to do is check out our project. We recommend using the develop branch, as it is the latest (most) stable. The demo branch periodically has some newer functionality, but stability is not guaranteed.
 
 ### Downloading dependencies
-The following commands will install the needed dependencies:
-
-```
-sudo apt-get install -qq xsltproc
-```
+The following commands will install the needed project dependencies:
 
 ```
 make install
 ```
 
-## The elasticsearch server
+# Elastic Search (ES)
 
-### Configuring ES
+## Configuring ES
 **NOTE: Since you change your config file in the lib folder, it will not be saved. If you do a new `make install` or a `make clean_libs` then your changes will be removed!**
 
 The configuration of ES can be found in the lib/elasticsearch/config folder.
@@ -108,7 +100,7 @@ If you want the data to be persistant, you need to specify the data path. This m
 More info about the options can be found in the file.
 
 
-### Running ES
+## Running ES
 This will run the elasticsearch server on your computer.
 
 ```
@@ -117,28 +109,31 @@ make run_es
 
 Our back-end can be started without it, but the API can not be used unless it is started. 
 
-## Install nodejs
-
-Nodejs can be installed on the system by performing the following commands, this will install nodejs  
-together with the npm (node package manager) which is used to install rabbit and socket plugins.
-
-    sudo apt-get install python-software-properties python g++ make  
-    sudo add-apt-repository ppa:chris-lea/node.js  
-    sudo apt-get update  
-    sudo apt-get install nodejs  
-
-
-## Run the application
+# Run the application
 This command starts the back-end service, enabling the API.
 
 ```
 make run
 ```
 
-You can also use the sensec.sh script to start RabbitMQ, ElasticSearch, Node.js rt-script and Sensor-Cloud by using the following command:
+You can also use the sensec.sh script to start RabbitMQ, ElasticSearch, Node.js rt-script and Sensor-Cloud by using the following command (the commands perform the exact same things):
 
 ```
+make run_all
+```
+OR
+```
 sudo ./sensec.sh start
+```
+
+Alternatively you can use the following command in order to setup all parts that is needed before running 'make test'.
+
+```
+make test_setup
+```
+OR
+```
+sudo ./sensec.sh test_setup
 ```
 
 This will call the service wrappers for RabbitMQ, ElasticSearch, Node.js rt-script and running Sensor-Cloud in erlang, the tasks are running in the background , Sensor-Cloud is running with the -noshell command so that erlang is not terminated if the task is running in the background. To close the services you can use:
