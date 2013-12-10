@@ -45,7 +45,7 @@ Welcome to the sensor-cloud wiki!
     
 * [[Downloading the project|Setup#downloading the project]]
     * [[Downloading dependencies|Setup#downloading dependencies]]
-* [[The elasticsearch server|Setup#the elasticsearch server]]
+* [[Elastic Search (ES) |Setup#elastic-search-es]]
     * [[Configuring ES|Setup#configuring es]]
     * [[Running ES|Setup#running es]]
 * [[Install nodejs|Setup#install-nodejs]]
