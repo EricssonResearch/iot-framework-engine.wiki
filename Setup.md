@@ -4,7 +4,12 @@ Installation on OSX would most likely lead to a dead-end since libR.so is not av
 To run the project, you first need to make sure that you have Erlang and R installed, and for some functionality in R to work you need to manually install a package for it..
 
 # Linux dependencies
-Run 'make install_linux_deps' and it will install:
+Run 
+```
+make install_linux_deps
+```
+
+and it will install:
 * Erlang
 * R
 * NodeJS
