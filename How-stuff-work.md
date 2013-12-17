@@ -155,11 +155,8 @@ When a new data point arrives for a stream, it is published in the pub/sub syste
 
 ##Program Structure
 [Top](How-stuff-work#publishersubscriber-system)  
-* **virtualStreamProcess.erl** The implementation of the virtual stream, it may contain the prediction functionality and its local data store in the future. Also the virtual stream may do some data processing in the final product.
-* **resourceProcessMock.erl** Test replacement for the coming pollers and parsers, this is a process which generate some random data and push them into the pub/sub system so we could test our code.
-* **streamProcess.erl** Implementation of a stream process. Each stream process is associated with one stream and handles to push data both to the DB and to the pub/sub system.
-* **datapoints_resource.erl** handles a data point when provided via the API.
-
+* **virtual_stream_process_supervisor.erl** A supervisor that dynamically can create and terminate virtual stream processes, which are used to handle incoming and outgoing data into and from the pub/sub system.
+* **gen_virtual_stream_process.erl** The implementation of the virtual stream process. Subscribes to the streams in question and is able to apply the function: **min**, **max**, **avg** or **total** on them as new data points arrive. It also have the function **diff** which it can apply only on one stream to work correctly.
 
 ## How to publish
 [Top](How-stuff-work#publishersubscriber-system)  
