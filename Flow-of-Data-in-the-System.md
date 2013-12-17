@@ -15,21 +15,19 @@ Here we will explain these differences at arrival and then get to the common and
 
 
 ## Polling system
-When polling we are polling resources and we get a blob of data in some kind of format, this then need to be parsed so that the requested data can be extracted. The relevant data should then be distributed to the resource's streams which in turn would store the data point in Elastic Search and publish it into RabbitMQ for any clients or virtual streams to subscribe to.    
-For now we don't have a polling system, but we have a test process that generate data at a specified interval (once per second). This test process generate only one value, i.e one resource having one stream.  
-The test process publish a data point into an exchange for a resource which have one or several streams processes subscribing to it. Once a stream process receives the data point it stores it in Elastic Search and publish it on its own exchange for clients or virtual streams to subscribe to.  
+When polling we are polling a specific stream for a resource and we get a blob of data in some kind of format, this then need to be parsed so that the requested data can be extracted, at the moment we are only able to parse Json formatted data. The relevant data is then made into a data point and stored in Elastic Search and published into RabbitMQ for clients and virtual streams to subscribe to.     
 Continue to read more in [common](Flow-of-Data-in-the-System#common).
 
 
 ## Post via the RESTful API
-When posting a data point via the RESTful API we now do it by specifying which stream we are pushing to, this allows us to store the data point directly into Elastic Search and publish it directly to RabbitMQ. The data point have to be stored successfully in Elastic Search before we publish it.  
+When posting a data point via the RESTful API we do it by specifying which stream we are pushing to, this allows us to store the data point directly into Elastic Search and publish it directly to RabbitMQ. The data point have to be stored successfully in Elastic Search before we publish it.  
 Continue to read more in [common](Flow-of-Data-in-the-System#common).
 
 
 ## Common
-Once the data point have been published for the stream it have also been stored in the data store in Elastic Search. History of data points for a stream could now be retrieved, including the latest value, and also clients and virtual streams could get the data point via their subscriptions.  
+Once a data point have been published for a stream, on the exchange **streams.streamid** where streamid is the id of the stream, it has also been stored in the data store in Elastic Search. History of data points for a stream could now be retrieved, including the latest value, and also clients and virtual streams could get the data point via their subscriptions.  
 In RabbitMQ each client and virtual stream subscribing to a stream has its own queue for that stream. These queues are temporary and will be deleted when the consumer disconnect.  
-If a virtual stream subscribe to the stream it will receive the data point and apply its function to it, store the calculated value in the data store in Elastic Search and publish it on its exchange which clients or other virtual streams might be subscribed to.
+If a virtual stream subscribe to the stream it will receive the data point and apply its function to it, store the calculated value in the data store in Elastic Search and publish it on its exchange, **vstreams.vstreamid**, which clients or other virtual streams might be subscribed to.
 
 
 ## Predictions with R
