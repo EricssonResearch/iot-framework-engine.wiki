@@ -120,7 +120,12 @@ A stream is a representation of a stream of data. A stream has meta-data associa
 * value
 * stream_id
 
-### Groups
+### VSdatapoints
+
+**Fields currently in a virtual stream datapoint:**
+* timestamp
+* value
+* stream_id
 
 # Publisher/Subscriber system
 
