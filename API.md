@@ -229,7 +229,24 @@ Response:
 ```haxe
 {"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
 ```
-This will return of all data-point documents owned by the stream with the given stream id currently in the system.
+This will return of all data-point documents owned by the stream with the given stream id currently in the system. 
+The user can also specify a timestamp range filter for the datapoints returned. Examples:
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams/Id/data/_search\?timestampFrom\=timestampFromValue\&timestampTo\=timestampToValue'
+```
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams/Id/data/_search\?timestampFrom\=timestampFromValue'
+```
+```haxe
+user@host ~ $ curl -XPOST localhost:8000/streams/Stream_Id/data/_search -d '{
+		"size" : 100,
+		query:{
+ 		   "filtered" : {
+ 		       "query" : {
+  		          "term" : { "streamid" : Id }
+  		      }, "filter" : {  "range" : {    "timestamp" : {"gte" : timestampFromValue,"lte" : timestampToValue}}}}
+		 },"sort" : [{"timestamp" : {"order" : "asc"}}]  }'
+```
 
 ## Reading a Virtual-Stream or listing several Virtual-Streams
 Not implemented yet.
