@@ -232,7 +232,32 @@ Response:
 This will return of all data-point documents owned by the stream with the given stream id currently in the system. 
 
 ## Reading a Virtual-Stream or listing several Virtual-Streams
-Not implemented yet.
+A virtual stream is read by doing a GET request to the API at the vstreams tab with the id of the vstream asked, i.e. `<API-URI>/vstreams/<VSID>` or if you want to list all virtual streams do a GET request to the streams tab, i.e. `<API-URI>/vstreams`, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. `<API-URI>/users/<UID>/resources/<RID>/vstreams`.
+
+###  Examples (webmachine running locally):
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/vstreams/lEUbrYY3RT-VY-rdffE2Ug'
+```
+Response:
+```haxe
+{"creation_date":"2013-12-17","description":"some_descr","function":["diff"],"history_size":3,"id":"weDGTMe5RvuT8XBMg-yTYw","last_updated":"2013-12-17T16:43:37.869","name":"myvstream2","streams_involved":["Ef47PMuKS3CQY9hQTxgh3g"],"timestampfrom":"now-1w","user_id":"testuser"}
+```
+This will return the virtual stream document specified by the given stream id. 
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/vstreams'
+```
+Response:
+```haxe
+{"users":[{"creation_date":"2013-12-18","description":"some_descr","function":["mean","2s"],"history_size":5,"id":"sty7PaSnSJqIt4VDtkSaHA","last_updated":"2013-12-17T16:43:36.000","name":"myvstream2","streams_involved":["Ef47PMuKS3CQY9hQTxgh3g","8Cg5YBsDT8q9M0ttVc8vHA"],"timestampfrom":"now-1w","user_id":"testuser"},{"creation_date":"2013-12-17","description":"some_descr","function":["diff"],"history_size":3,"id":"weDGTMe5RvuT8XBMg-yTYw","last_updated":"2013-12-17T16:43:37.869","name":"myvstream2","streams_involved":["Ef47PMuKS3CQY9hQTxgh3g"],"timestampfrom":"now-1w","user_id":"testuser2"}]}
+```
+This will return of all public virtual stream documents currently in the system. 
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/users/test_user/vstreams'
+```
+Response:
+```haxe
+{"users":[{"creation_date":"2013-12-18","description":"some_descr","function":["mean","2s"],"history_size":5,"id":"sty7PaSnSJqIt4VDtkSaHA","last_updated":"2013-12-17T16:43:36.000","name":"myvstream2","streams_involved":["Ef47PMuKS3CQY9hQTxgh3g","8Cg5YBsDT8q9M0ttVc8vHA"],"timestampfrom":"now-1w","user_id":"test_user"}]}
+```
 
 ## Reading a VSData-Point or listing several VSData-Points
 A virtual stream data-point can not currently be read individually but you can list all the vsdata-points belonging to a virtual stream by doing a GET request to the data tab of the vstream you want the data from, i.e. `<API-URI>/vstreams/<SID>/data`.
