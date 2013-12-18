@@ -508,12 +508,7 @@ In both GET cases the datapoints are returned sorted.
 Virtual Streams are searched by doing a POST request to the API at the vstreams tab with the _search operation and sending the JSON with the query. `<API-URI>/vstreams/_search`.
 Example:
 ```haxe
-curl -XPOST localhost:8000/vstreams/_search -d '{
-"size" : 100,
-query:{
-            "term" : { "user_id" : "testuser" }
-        } 
-}'
+curl -XPOST localhost:8000/vstreams/_search -d '{"size" : 100,query:{"term" : { "user_id" : "testuser" }} }'
 ```
 Response:
 ```haxe
