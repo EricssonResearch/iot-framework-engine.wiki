@@ -59,7 +59,7 @@ Welcome to the sensor-cloud wiki!
     * [[Creating a Stream|API#creating a stream]]
     * [[Creating a Data-Point|API#creating a data point]]
     * [[Creating a Virtual Stream|API#creating a virtual stream]]
-* [[Reading|API#creating]]
+* [[Reading|API#reading]]
     * [[Reading a User|API#reading a user]]
     * [[Reading a Resource|API#reading a resource]]
     * [[Reading a Stream|API#reading a stream]]
