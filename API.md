@@ -505,10 +505,20 @@ user@host ~ $ curl -XGET 'localhost:8000/streams/Stream_Id/data/_search\?timesta
 In both GET cases the datapoints are returned sorted.
 
 ## Searching for Virtual-Streams
-Not implemented yet.
-
-## Searching for Groups
-Not implemented yet.
+Virtual Streams are searched by doing a POST request to the API at the vstreams tab with the _search operation and sending the JSON with the query. `<API-URI>/vstreams/_search`.
+Example:
+```haxe
+curl -XPOST localhost:8000/vstreams/_search -d '{
+"size" : 100,
+query:{
+            "term" : { "user_id" : "testuser" }
+        } 
+}'
+```
+Response:
+```haxe
+{"hits":[{"creation_date":"2013-12-17","description":"blabla","function":["diff"],"history_size":3,"id":"weDGTMe5RvuT8XBMg-yTYw","last_updated":"2013-12-17T16:43:37.869","name":"myvstream2","streams_involved":["Ef47PMuKS3CQY9hQTxgh3g"],"timestampfrom":"now-1w","user_id":"testuser"}]}
+```
 
 ## General Search
 In order to do a basic search through all the data in the data store, you can use the general search. Streams, groups and users are searched by doing a POST request to the API with the _search operation and sending the JSON with the query. `<API-URI>/_search`.
