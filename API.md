@@ -77,7 +77,7 @@ This has now added the resource document to the system and it was assigned the i
 * creation_date - date
 * history_size - long
 
-A stream is created by doing a POST request to the API at the stream tab, i.e. `<API-URI>/streams`, where you send along a JSON object that is the stream that you want to create. You can also do requests to `<API-URI>/users/<UID>/resources/<RID>/streams` and then then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
+A stream is created by doing a POST request to the API at the stream tab, i.e. `<API-URI>/streams`, where you send along a JSON object that is the stream that you want to create. You can also do requests to `<API-URI>/users/<UID>/resources/<RID>/streams` and then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
 ###Example (webmachine running locally):
 ```haxe
@@ -111,11 +111,35 @@ Response:
 This has now added the given data-point document to the system, with the field "streamid" added with value of the given stream id, and it was assigned the id `EKeFQx-FR1CyCxiL4QXpHg` from elastic search, the document is of type data-point, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Virtual-Stream
-Not implemented yet.
 
-##Creating a Group
-Not implemented yet.
+###Fields
+####Accepted Fields
+* user_id - string
+* name - string
+* tags - string
+* description - string
+* private - boolean
+* streams_involved - string
+* function - string
 
+####Restricted Fields
+* last_update - date
+* creation_date - date
+* history_size - long
+
+A virtual stream is created by doing a POST request to the API at the vstreams tab, i.e. `<API-URI>/vstreams`, where you send along a JSON object that is the virtual stream that you want to create and provides information about the streams involved and the function it applies on them. Creation date will soon be changed so it is generated server side so then that field should not be part of the document here. Also, history_size and last_update will be automatically updated.
+The functions currently supported are "mean"(average), "total"(sum), "min", "max", "diff"(on one stream, the difference between a new value and the previous one). When posting a virtual stream, there will be an aggregation on the streams' history over time and VSdatapoints will be posted. "Diff" is not applied on the history. 
+TimestampFrom needs to be provided and specifies a starting point for when aggregating the history of the streams. Examples: "20131105T114543.0000", "now-1h", "now-1d" etc.
+Finally, the user must specify the time interval for the aggregation of the history over time(as 2nd parameter in the function list). Examples: 1s, 1m etc.
+
+###Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPOST 'localhost:8000/vstreams' -H "Content-type: application/json" -d '{"user_id":"my_user","name":"VStream1","tags":"average,temperature,celsius,uppsala","description":"Average Temperature in Celsius in Uppsala","private":"false","timestampfrom" : "now-1w","streams_involved": ["Ef47PMuKS3CQY9hQTxgh3g", "8Cg5YBsDT8q9M0ttVc8vHA"],"function":["mean", "2s"]}'
+```
+Response:
+```haxe
+{"ok":true,"_index":"sensorcloud","_type":"virtual_stream","_id":"sty7PaSnSJqIt4VDtkSaHA","_version":1}
+```
 
 
 # Reading
