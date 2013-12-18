@@ -234,9 +234,17 @@ This will return of all data-point documents owned by the stream with the given 
 ## Reading a Virtual-Stream or listing several Virtual-Streams
 Not implemented yet.
 
-## Reading a Group or listing several Groups
-Not implemented yet.
+## Reading a VSData-Point or listing several VSData-Points
+A virtual stream data-point can not currently be read individually but you can list all the vsdata-points belonging to a virtual stream by doing a GET request to the data tab of the vstream you want the data from, i.e. `<API-URI>/vstreams/<SID>/data`.
 
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/vstreams/lEUbrYY3RT-VY-rdffE2Ug/data'
+```
+Response:
+```haxe
+{"data":[{"id":"8yqXYdnxT9ew7Bg96dR6eA","stream_id":"weDGTMe5RvuT8XBMg-yTYw","timestamp":"2013-12-17T16:43:37.869","value":3.0},{"id":"bhz-tm1oTvu901syAPoUVg","stream_id":"weDGTMe5RvuT8XBMg-yTYw","timestamp":"2013-12-17T16:42:56.311","value":6.0},{"id":"pMUdBDk6RQagPPi5Q1yj4Q","stream_id":"weDGTMe5RvuT8XBMg-yTYw","timestamp":"2013-12-17T16:43:19.184","value":10.0}]}
+```
 
 # Updating
 
