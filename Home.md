@@ -79,9 +79,9 @@ Welcome to the sensor-cloud wiki!
     * [[Deleting a Data-Point|API#deleting a datapoint]]
     * [[Deleting a Virtual Stream|API#deleting a virtual stream]]
 * [[Searching|API#searching]]
-    * [[Searching for Users|API#searching for users]]
-    * [[Searching for Resources|API#searching for resources]]
-    * [[Searching for Streams|API#searching for streams]]
+    * [[Searching for Users|API#searching-for-users]]
+    * [[Searching for Resources|API#searching-for-resources]]
+    * [[Searching for Streams|API#searching-for-streams]]
     * [[Searching for Data-Points|API#searching-for-data-points]]
     * [[Searching for Virtual Streams|API#searching-for-virtual-streams]]
 
