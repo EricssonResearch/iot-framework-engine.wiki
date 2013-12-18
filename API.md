@@ -366,7 +366,7 @@ Response:
 ```haxe
 {"ok":true,"found":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":3}
 ```
-This has now deleted the user document with the given user id from the Elastic-Search data store.This should also delete all resource documents owned by the given user id and all streams that belong to these resources and delete all the data-points belonging to those streams but this has not been merged with develop yet.
+This has now deleted the user document with the given user id from the Elastic-Search data store.This should also delete all resource documents owned by the given user id and all streams and virtual streams that belong to these resources and delete all the data-points and vsdatapoints belonging to them.
 
 ## Deleting a Resource
 A resource is deleted by doing a DELETE request to the API at the resources tab with the id of the resource you want to delete, i.e. `<API-URI>/resources/<RID>`.
