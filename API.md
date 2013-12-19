@@ -382,7 +382,7 @@ Not allowed in the system.
 * description - string
 * private - boolean
 
-A virtual stream is updated by doing a PUT request to the API at the vstreams tab with the id of the virtual stream you want to update, i.e. `<API-URI>/streams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine. Function and streams_involved fields are not allowed to be updated, since they are the fundamental fields for the creation of the history of the virtual stream.
+A virtual stream is updated by doing a PUT request to the API at the vstreams tab with the id of the virtual stream you want to update, i.e. `<API-URI>/vstreams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine. Function and streams_involved fields are not allowed to be updated, since they are the fundamental fields for the creation of the history of the virtual stream.
 
 ###  Example (webmachine running locally):
 ```haxe
@@ -440,7 +440,17 @@ This has now deleted the stream document with the given stream id from the Elast
 You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
 
 ## Deleting a Virtual-Stream
-Not implemented yet.
+A virtual stream is deleted by doing a DELETE request to the API at the vstreams tab with the id of the virtual stream to be deleted, i.e. `<API-URI>/vstreams/<SID>`.
+
+### Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XDELETE 'localhost:8000/vstreams/4Qrp_S3PRESLaK9jIqb6eg'
+```
+Response:
+```haxe
+{"ok":true,"found":true,"_index":"sensorcloud","_type":"virtual_stream","_id":"4Qrp_S3PRESLaK9jIqb6eg","_version":5}
+```
+This has now deleted the vstream document with the given vstream id from the Elastic-Search data store. This will also delete all the vsdatapoints owned by the virtual stream.
 
 ## Deleting a Group
 Not implemented yet.
