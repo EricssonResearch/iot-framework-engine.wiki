@@ -374,10 +374,27 @@ This will now update the stream document with the given stream id to have the ne
 Not allowed in the system.
 
 ## Updating a Virtual-Stream
-Not implemented yet.
+###Fields
+####Accepted Fields
+* user_id - string
+* name - string
+* tags - string
+* description - string
+* private - boolean
 
-## Updating a Group
-Not implemented yet.
+A stream is updated by doing a PUT request to the API at the streams tab with the id of the stream you want to update, i.e. `<API-URI>/streams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPUT 'localhost:8000/vstreams/nmpBX6xsTBKBx0oTUqyHJQ -d '{"user_id" : "testuser", "name" : "updated_myvstream", "description" : "updated_description"}'
+```
+Response:
+```haxe
+{"user_id" : "testuser", "name" : "myvstream33", "description" : "blabla33"}'
+{"ok":true,"_index":"sensorcloud","_type":"virtual_stream","_id":"nmpBX6xsTBKBx0oTUqyHJQ","_version":4}
+```
+
+This will now update the virtual stream document with the given vstream id to have a name and description, while all the other fields will have the same values as before the update.
 
 # Deleting
 ## Deleting a User
