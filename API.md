@@ -382,7 +382,7 @@ Not allowed in the system.
 * description - string
 * private - boolean
 
-A stream is updated by doing a PUT request to the API at the streams tab with the id of the stream you want to update, i.e. `<API-URI>/streams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+A virtual stream is updated by doing a PUT request to the API at the vstreams tab with the id of the virtual stream you want to update, i.e. `<API-URI>/streams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine. Function and streams_involved fields are not allowed to be updated, since they are the fundamental fields for the creation of the history of the virtual stream.
 
 ###  Example (webmachine running locally):
 ```haxe
