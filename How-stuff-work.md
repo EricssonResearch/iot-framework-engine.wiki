@@ -136,7 +136,8 @@ A stream is a representation of a stream of data. A stream has meta-data associa
 5. [How to publish](How-stuff-work#how-to-publish)
 6. [How to subscribe](How-stuff-work#how-to-subscribe)
 7. [How to use a web-socket](How-stuff-work#how-to-use-a-web-socket)
-8. [RabbitMQ](How-stuff-work#rabbitmq)
+8. [How to subscribe using JAVA](How-stuff-work#how-to-subscribe-using-java)
+9. [RabbitMQ](How-stuff-work#rabbitmq)
 
 ##Concepts
 [Top](How-stuff-work#publishersubscriber-system)  
@@ -233,7 +234,7 @@ For further details look in the documentation [here](http://socket.io/)
 Tip: If you want to connect several clients on different things through one web-socket, consider using namespaces, a functionality provided in Socket.IO.
 
 ## How to subscribe using JAVA
-
+[Top](How-stuff-work#publishersubscriber-system)  
 Subscribing in JAVA is rather straightforward using the rabbitmq client. First include the following maven artifact:
 
         <dependency>
