@@ -110,6 +110,31 @@ Response:
 ```
 This has now added the given data-point document to the system, with the field "streamid" added with value of the given stream id, and it was assigned the id `EKeFQx-FR1CyCxiL4QXpHg` from elastic search, the document is of type data-point, under index sensorcloud, the post was ok and the document now have version one.
 
+##Creating multiple Data-Points
+
+Even though it is not possible to create multiple data points, a simple script can be used in this case to read a set of data points from an input file and re-use the method described previously for inserting a single Data-Point in a for loop.
+
+###Example (in python) (webmachine running locally)
+'''haxe
+from httplib2 import Http
+from urllib import urlencode
+import json
+
+text = open('/home/user/data_file').read()
+d = json.loads(text)
+h = Http()
+
+for datapoint in d['data'] :
+	jsondump = json.dumps(datapoint)
+	resp, content = h.request("http://localhost:8000/streams/stream_id_goes_here/data", "POST", jsondump)
+'''
+
+In this example we assume that the content of the data conforms to the following json structure:
+
+'''haxe
+{"data":[{"timestamp":"2013-12-04T17:43:02.000","value":117.96},{"timestamp":"2013-12-04T17:47:02.000","value":117.96}]}
+'''
+
 ##Creating a Virtual-Stream
 
 ###Fields
