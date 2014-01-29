@@ -115,7 +115,7 @@ This has now added the given data-point document to the system, with the field "
 Even though it is not possible to create multiple data points, a simple script can be used in this case to read a set of data points from an input file and re-use the method described previously for inserting a single Data-Point in a for loop.
 
 ###Example (in python) (webmachine running locally)
-'''haxe
+```haxe
 from httplib2 import Http
 from urllib import urlencode
 import json
@@ -127,13 +127,13 @@ h = Http()
 for datapoint in d['data'] :
 	jsondump = json.dumps(datapoint)
 	resp, content = h.request("http://localhost:8000/streams/stream_id_goes_here/data", "POST", jsondump)
-'''
+```
 
 In this example we assume that the content of the data conforms to the following json structure:
 
-'''haxe
+```haxe
 {"data":[{"timestamp":"2013-12-04T17:43:02.000","value":117.96},{"timestamp":"2013-12-04T17:47:02.000","value":117.96}]}
-'''
+```
 
 ##Creating a Virtual-Stream
 
