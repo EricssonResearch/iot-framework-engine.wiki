@@ -464,6 +464,12 @@ This has now deleted the stream document with the given stream id from the Elast
 ## Deleting a Data-Point
 You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
 
+However, it is possible to go around this limitation in the API by addressing directly the elastic search backend using a "Delete By Query" command:
+
+```haxe
+curl -XDELETE 'localhost:9200/sensorcloud/datapoint/_query?stream_id:[STREAM_ID_HERE]'
+```
+
 ## Deleting a Virtual-Stream
 A virtual stream is deleted by doing a DELETE request to the API at the vstreams tab with the id of the virtual stream to be deleted, i.e. `<API-URI>/vstreams/<SID>`.
 
