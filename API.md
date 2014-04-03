@@ -12,7 +12,7 @@ A user is created by doing a POST request to the API at the users tab, i.e. `<AP
 
 ###Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/users' -H "Content-type: application/json" -d '{"username" : "Tomas"}'
+user@host ~ $ curl -XPOST 'localhost:8000/users' -H "Content-type: application/json" -d '{"description":"user","email":"user@user.com","firstname":"user","password":"u$3r","private":false,"username":"user"}'
 ```
 Response:
 ```haxe
