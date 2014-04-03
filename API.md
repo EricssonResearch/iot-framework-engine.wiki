@@ -81,7 +81,7 @@ A stream is created by doing a POST request to the API at the stream tab, i.e. `
 
 ###Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/streams' -H "Content-type: application/json" -d '{"resource_id":"yYiUDG6QRfiVt2ey37AuDA","name":"Stream1","tags":"temperature,celsius,Norrtalje","description":"Temperature in Celsius in Norrtalje","private":"false","type":"Temperature","unit":"celsius","accuracy":0.95,"min_val":-50.0,"max_val":50.0, "location":"59.7667,18.7000"}'
+user@host ~ $ curl -XPOST 'localhost:8000/streams' -H "Content-type: application/json" -d '{"accuracy":"0.2","data_type":"application/json","description":"test","location":{"lat":59.357709,"lon":17.998635799999988},"max_val":"30","min_val":"-30","name":"t4","parser":"","polling":false,"polling_freq":0,"private":false,"resource":{"resource_type":"","uuid":""},"tags":"temperature","type":"test","unit":"celsius","uri":"","user_id":"user"}'
 ```
 Response:
 ```haxe
