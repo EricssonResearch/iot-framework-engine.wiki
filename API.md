@@ -244,17 +244,41 @@ Response:
 This will return of all stream documents owned by resource with the given resource id currently in the system.
 
 ## Reading a Data-Point or listing several Data-Points
-A data-point can not currently be read individually but you can list all the data points belonging to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. `<API-URI>/streams/<SID>/data`.
+There are different commands that can be used for reading data points. 
+
+One approach is to get all data points that belong to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. `<API-URI>/streams/<SID>/data`.
 
 ###  Example (webmachine running locally):
 ```haxe
 user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data'
 ```
 Response:
-```haxe
+```axe
 {"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
 ```
 This will return of all data-point documents owned by the stream with the given stream id currently in the system. 
+
+Another approach is to do a time-span GET request which should return the data-point documents within a time period. 
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data/_search?timestampFrom=2014-04-02&timestampTo=2014-04-02'
+```
+Response:
+```axe
+{"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
+```
+
+Another approach leverages directly the elastic search backend and allows for a search-request-from-size which returns a specific number of results.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPOST 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data/_search' -d '{ "from":0, "size":10 }’
+```
+Response:
+```axe
+{"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
+```
 
 ## Reading a Virtual-Stream or listing several Virtual-Streams
 A virtual stream is read by doing a GET request to the API at the vstreams tab with the id of the vstream asked, i.e. `<API-URI>/vstreams/<VSID>` or if you want to list all virtual streams do a GET request to the streams tab, i.e. `<API-URI>/vstreams`, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. `<API-URI>/users/<UID>/resources/<RID>/vstreams`.
