@@ -1,0 +1,1 @@
+Include sample queries about how to use the semantic annotation API via CURL commands
