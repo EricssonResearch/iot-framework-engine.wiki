@@ -1,4 +1,4 @@
-Welcome to the sensor-cloud wiki!
+Welcome to the iot-framework-engine wiki!
 
 ## [[How stuff works|How stuff work]]
 * [[Webmachine/Mochiweb|How-stuff-work#webmachinemochiweb]]
