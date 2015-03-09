@@ -84,6 +84,7 @@ Welcome to the iot-framework-engine wiki!
     * [[Searching for Streams|API#searching-for-streams]]
     * [[Searching for Data-Points|API#searching-for-data-points]]
     * [[Searching for Virtual Streams|API#searching-for-virtual-streams]]
+* [[Semantic Annotation]]
 
 ## [[Flow of Data in the System|Flow of Data in the System#]]
 * [[Life-Cycle of a Data-Point|Flow of Data in the System#Life-Cycle of a Data-Point]]
