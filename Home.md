@@ -51,6 +51,7 @@ Welcome to the iot-framework-engine wiki!
 * [[Install nodejs|Setup#install-nodejs]]
 * [[Run the application|Setup#run the application]]
 * [[Running tests|Setup#running tests]]
+* [[Enable/disable OpenID]]
 
 ## [[API]]
 * [[Creating|API#creating]]
