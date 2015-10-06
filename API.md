@@ -16,9 +16,9 @@ user@host ~ $ curl -XPOST 'localhost:8000/users' -H "Content-type: application/j
 ```
 Response:
 ```haxe
-{"ok":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":1}
+{"_id":"user","_index":"sensorcloud","_type":"user","_version":1,"access_token":"access_token_here","created":true,"refresh_token":"refresh_token_here"}
 ```
-This has now added the given user document to the system and it was assigned the id `E9ECUfb3Q6eNq6e8d1pgUg` from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
+This has now added the given user document to the system and it was assigned the id `user` from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Creating a Resource
 
