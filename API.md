@@ -1,11 +1,26 @@
-The API handles all external calls to the system in a RESTful manner. The back-end here uses the webmachine which is written in erlang. The webmachine will receive calls on port 8000 and then reroute them to the appropriate module which will handle the call. The examples below are done with the current version of develop at the time of the creation of this page, (2013-11-05, 16:03). All fields are not available for all operations in the API. This is a conscious decision to prevent users from corrupting data.
+The API handles all external calls to the system in a RESTful manner. The back-end here uses the webmachine which is written in erlang. The webmachine will receive calls on port 8000 and then reroute them to the appropriate module which will handle the call. All fields are not available for all operations in the API. This is a conscious decision to prevent users from corrupting data.
 
 ## Creating
 ##Creating a User
 
 ###Fields
-####Accepted Fields
+####Mandatory Fields
 * username - string
+
+####Accepted Fields
+* access_token - string
+* admin - boolean
+* description - string
+* email - string
+* firstname - string
+* image_url - string
+* lastname - string
+* notifications - object
+* password - string
+* rankings - ( rank - float , stream_id - string )
+* refresh_token - string
+* subscriptions - ( stream_id - string )
+* triggers - ( function - string, input - float, streams - string )
 * private - boolean
 
 A user is created by doing a POST request to the API at the users tab, i.e. `<API-URI>/users`, where you send along a JSON object that is the user that you want to create.
