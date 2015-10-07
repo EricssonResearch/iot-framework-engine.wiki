@@ -1,4 +1,4 @@
-The API handles all external calls to the system in a RESTful manner. The back-end here uses the webmachine which is written in erlang. The webmachine will receive calls on port 8000 and then reroute them to the appropriate module which will handle the call. All fields are not available for all operations in the API. This is a conscious decision to prevent users from corrupting data.
+The API handles all external calls to the system in a RESTful manner. The back-end utilizes webmachine which is written in erlang. Webmachine receives calls on port 8000 and then reroute them to the appropriate module which will handle the call. All fields are not available for all operations in the API. This is a conscious decision to prevent users from corrupting data.
 
 ##Users
 ##Creating a User
@@ -72,7 +72,6 @@ The Response should look like this, it will be changed soon:
 ```haxe
 {"ok":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":2}
 ```
-
 This will now update the user document with the given user id to have the new username of Andreas, all the other fields will have the same values as before the update. 
 
 ## Deleting a User
@@ -185,25 +184,29 @@ This has now deleted the resource document with the given resource id from the E
 
 ###Fields
 ####Accepted Fields
-* resource_id - string
+* accuracy - float
 * name - string
 * tags - string
 * description - string
 * private - boolean
 * type - string
-* accuracy - float
 * min_val - float
 * max_val - float
 * active - boolean
 * location - geo_point
+* resource - ( resource_id - string , uuid - string )
+* unit - string
+* uri - string
+* user - string
 
 ####Restricted Fields
 * quality - float
 * user_ranking - double
 * subscribers - integer
-* last_update - date
+* parser - string
+* polling_freq - long
 * creation_date - date
-* history_size - long
+* data_type - string
 
 A stream is created by doing a POST request to the API at the stream tab, i.e. `<API-URI>/streams`, where you send along a JSON object that is the stream that you want to create. You can also do requests to `<API-URI>/users/<UID>/resources/<RID>/streams` and then the field "resource_id" will be added to the document with the value "rid". Creation date will soon be changed so it is generated server side so then that field should not be part of the document here.
 
@@ -217,6 +220,38 @@ Response:
 ```
 This has now added the stream document to the system and it was assigned the id `lEUbrYY3RT-VY-rdffE2Ug` from elastic search, the document is of type stream, under index sensorcloud, the post was ok and the document now have version one.
 (add example for the other URI)
+
+## Reading a Stream or listing several Streams
+A stream is read by doing a GET request to the API at the streams tab with the id of the stream you want, i.e. `<API-URI>/streams/<SID>` or if you want to list all streams do a GET request to the streams tab, i.e. `<API-URI>/streams`, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. `<API-URI>/users/<UID>/resources/<RID>/streams`.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug'
+```
+Response:
+```haxe
+{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}
+```
+This will return the stream document specified by the given stream id.
+
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams'
+```
+Response:
+```haxe
+{"streams":[{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}]}
+```
+This will return of all stream documents currently in the system.
+
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources/yYiUDG6QRfiVt2ey37AuDA/streams'
+```
+Response:
+```haxe
+{"streams":[{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}]}
+```
+This will return of all stream documents owned by resource with the given resource id currently in the system.
+
 
 ## Updating a Stream
 
@@ -311,6 +346,44 @@ In this example we assume that the content of the data conforms to the following
 {"data":[{"timestamp":"2013-12-04T17:43:02.000","value":117.96},{"timestamp":"2013-12-04T17:47:02.000","value":117.96}]}
 ```
 
+## Reading a Data-Point or listing several Data-Points
+There are different commands that can be used for reading data points. 
+
+One approach is to get all data points that belong to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. `<API-URI>/streams/<SID>/data`.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data'
+```
+Response:
+```axe
+{"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
+```
+This will return of all data-point documents owned by the stream with the given stream id currently in the system. 
+
+Another approach is to do a time-span GET request which should return the data-point documents within a time period. 
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data/_search?timestampFrom=2014-04-02&timestampTo=2014-04-02'
+```
+Response:
+```axe
+{"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
+```
+
+Another approach leverages directly the elastic search backend and allows for a search-request-from-size which returns a specific number of results.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPOST 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data/_search' -d '{ "from":0, "size":10 }’
+```
+Response:
+```axe
+{"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
+```
+
+
 ## Searching for Data-Points
 Datapoints are searched by doing a POST or GET request to the API at the data tab with the _search operation and sending the JSON with the query. `<API-URI>/streams/_search`.
 
@@ -379,76 +452,6 @@ Response:
 ```haxe
 {"ok":true,"_index":"sensorcloud","_type":"virtual_stream","_id":"sty7PaSnSJqIt4VDtkSaHA","_version":1}
 ```
-
-
-## Reading a Stream or listing several Streams
-A stream is read by doing a GET request to the API at the streams tab with the id of the stream you want, i.e. `<API-URI>/streams/<SID>` or if you want to list all streams do a GET request to the streams tab, i.e. `<API-URI>/streams`, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. `<API-URI>/users/<UID>/resources/<RID>/streams`.
-
-###  Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug'
-```
-Response:
-```haxe
-{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}
-```
-This will return the stream document specified by the given stream id.
-
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/streams'
-```
-Response:
-```haxe
-{"streams":[{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}]}
-```
-This will return of all stream documents currently in the system.
-
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources/yYiUDG6QRfiVt2ey37AuDA/streams'
-```
-Response:
-```haxe
-{"streams":[{"accuracy":0.95,"active":"true","creation_date":"2013-10-01","description":"Temperature in Celsius in Norrtalje","history_size":5000,"id":"lEUbrYY3RT-VY-rdffE2Ug","last_updated":"2013-10-05T010502.0000","location":"59.7667,18.7000","max_val":50.0,"min_val":-50.0,"name":"Stream1","private":"false","resource_id":"yYiUDG6QRfiVt2ey37AuDA","subscribers":6,"tags":"temperature,celsius,Norrtalje","type":"Temperature","unit":"celsius","user_ranking":10.0}]}
-```
-This will return of all stream documents owned by resource with the given resource id currently in the system.
-
-## Reading a Data-Point or listing several Data-Points
-There are different commands that can be used for reading data points. 
-
-One approach is to get all data points that belong to a stream by doing a GET request to the data tab of the stream you want the data from, i.e. `<API-URI>/streams/<SID>/data`.
-
-###  Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data'
-```
-Response:
-```axe
-{"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
-```
-This will return of all data-point documents owned by the stream with the given stream id currently in the system. 
-
-Another approach is to do a time-span GET request which should return the data-point documents within a time period. 
-
-###  Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data/_search?timestampFrom=2014-04-02&timestampTo=2014-04-02'
-```
-Response:
-```axe
-{"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
-```
-
-Another approach leverages directly the elastic search backend and allows for a search-request-from-size which returns a specific number of results.
-
-###  Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug/data/_search' -d '{ "from":0, "size":10 }’
-```
-Response:
-```axe
-{"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
-```
-
 ## Reading a Virtual-Stream or listing several Virtual-Streams
 A virtual stream is read by doing a GET request to the API at the vstreams tab with the id of the vstream asked, i.e. `<API-URI>/vstreams/<VSID>` or if you want to list all virtual streams do a GET request to the streams tab, i.e. `<API-URI>/vstreams`, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. `<API-URI>/users/<UID>/resources/<RID>/vstreams`.
 
