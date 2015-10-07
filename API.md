@@ -111,6 +111,28 @@ Response:
 ```
 This has now added the resource document to the system and it was assigned the id `yYiUDG6QRfiVt2ey37AuDA` from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
 
+## Reading a Resource or listing several Resources
+A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. `<API-URI>/resources/<UID>`, listing all resources in the system is not allowed, if you want to list all resources belonging to a user do a get request to the same tab but before specify the user under the users tab, i.e. `<API-URI>/users/<UID>/resources`.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA'
+```
+Response:
+```haxe
+{"active":"true","creation_date":"2013-09-23","description":"Temperature in Uppsala","id":"yYiUDG6QRfiVt2ey37AuDA","location":"59.8581,17.6447","make":"23","manufacturer":"Ericsson","model":"MES013","name":"Resource1","polling_freq":"20","serial":"0943123","tags":"temperature,Uppsala","type":"Temperature","uri":"http://uppsala.com","user_id":"E9ECUfb3Q6eNq6e8d1pgUg"}
+```
+This will return the resource document specified by the resource id.
+
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources'
+```
+Response:
+```haxe
+{"resources":[{"active":"true","creation_date":"2013-09-23","description":"Temperature in Uppsala","id":"yYiUDG6QRfiVt2ey37AuDA","location":"59.8581,17.6447","make":"23","manufacturer":"Ericsson","model":"MES013","name":"Resource1","polling_freq":"20","serial":"0943123","tags":"temperature,Uppsala","type":"Temperature","uri":"http://uppsala.com","user_id":"E9ECUfb3Q6eNq6e8d1pgUg"}]}
+```
+This will return of all resource documents owned by user with the given user id currently in the system.
+
 ## Updating a Resource
 
 A resource is updated by doing a PUT request to the API at the resources tab with the id of the resource you want to update, i.e. `<API-URI>/resources/<RID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
@@ -266,15 +288,6 @@ Response:
 ```
 This has now deleted the stream document with the given stream id from the Elastic-Search data store. This will also delete all the data-points owned by the given stream id.
 
-## Deleting a Data-Point
-You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
-
-However, it is possible to go around this limitation in the API by addressing directly the elastic search backend using a "Delete By Query" command:
-
-```haxe
-curl -XDELETE 'localhost:9200/sensorcloud/datapoint/_query?stream_id:[STREAM_ID_HERE]'
-```
-
 ##Data-Points
 ##Creating a Data-Point
 
@@ -349,6 +362,15 @@ user@host ~ $ curl -XGET 'localhost:8000/streams/Stream_Id/data/_search\?timesta
 
 In both GET cases the datapoints are returned sorted.
 
+## Deleting a Data-Point
+You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
+
+However, it is possible to go around this limitation in the API by addressing directly the elastic search backend using a "Delete By Query" command:
+
+```haxe
+curl -XDELETE 'localhost:9200/sensorcloud/datapoint/_query?stream_id:[STREAM_ID_HERE]'
+```
+
 ##Virtual-Streams
 ##Creating a Virtual-Stream
 
@@ -381,27 +403,6 @@ Response:
 {"ok":true,"_index":"sensorcloud","_type":"virtual_stream","_id":"sty7PaSnSJqIt4VDtkSaHA","_version":1}
 ```
 
-## Reading a Resource or listing several Resources
-A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. `<API-URI>/resources/<UID>`, listing all resources in the system is not allowed, if you want to list all resources belonging to a user do a get request to the same tab but before specify the user under the users tab, i.e. `<API-URI>/users/<UID>/resources`.
-
-###  Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA'
-```
-Response:
-```haxe
-{"active":"true","creation_date":"2013-09-23","description":"Temperature in Uppsala","id":"yYiUDG6QRfiVt2ey37AuDA","location":"59.8581,17.6447","make":"23","manufacturer":"Ericsson","model":"MES013","name":"Resource1","polling_freq":"20","serial":"0943123","tags":"temperature,Uppsala","type":"Temperature","uri":"http://uppsala.com","user_id":"E9ECUfb3Q6eNq6e8d1pgUg"}
-```
-This will return the resource document specified by the resource id.
-
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources'
-```
-Response:
-```haxe
-{"resources":[{"active":"true","creation_date":"2013-09-23","description":"Temperature in Uppsala","id":"yYiUDG6QRfiVt2ey37AuDA","location":"59.8581,17.6447","make":"23","manufacturer":"Ericsson","model":"MES013","name":"Resource1","polling_freq":"20","serial":"0943123","tags":"temperature,Uppsala","type":"Temperature","uri":"http://uppsala.com","user_id":"E9ECUfb3Q6eNq6e8d1pgUg"}]}
-```
-This will return of all resource documents owned by user with the given user id currently in the system.
 
 ## Reading a Stream or listing several Streams
 A stream is read by doing a GET request to the API at the streams tab with the id of the stream you want, i.e. `<API-URI>/streams/<SID>` or if you want to list all streams do a GET request to the streams tab, i.e. `<API-URI>/streams`, if you want to list all streams belonging to a resource do a get request to the same tab but before specify the user and resource, i.e. `<API-URI>/users/<UID>/resources/<RID>/streams`.
