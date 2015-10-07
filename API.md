@@ -194,6 +194,7 @@ Response:
 ```haxe
 {"ok":true,"_index":"sensorcloud","_type":"virtual_stream","_id":"sty7PaSnSJqIt4VDtkSaHA","_version":1}
 ```
+
 ## Reading a Resource or listing several Resources
 A resource is read by doing a GET request to the API at the resources tab with the id of the resource you want, i.e. `<API-URI>/resources/<UID>`, listing all resources in the system is not allowed, if you want to list all resources belonging to a user do a get request to the same tab but before specify the user under the users tab, i.e. `<API-URI>/users/<UID>/resources`.
 
