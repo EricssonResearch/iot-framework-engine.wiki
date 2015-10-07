@@ -35,7 +35,6 @@ Response:
 ```
 This has now added the given user document to the system and it was assigned the id `user` from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
-# Reading
 ## Reading a User or listing several Users
 A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. `<API-URI>/users/<UID>` or if you want to list all users do a GET request to the users tab, i.e. `<API-URI>/users`.
 
@@ -220,28 +219,6 @@ This has now added the stream document to the system and it was assigned the id 
 (add example for the other URI)
 
 ## Updating a Stream
-
-###Fields
-####Accepted Fields
-* resource_id - string
-* name - string
-* tags - string
-* description - string
-* private - boolean
-* type - string
-* accuracy - float
-* min_val - float
-* max_val - float
-* active - boolean
-* location - geo_point
-
-####Restricted Fields
-* quality - float
-* user_ranking - double
-* subscribers - integer
-* last_update - date
-* creation_date - date
-* history_size - long
 
 A stream is updated by doing a PUT request to the API at the streams tab with the id of the stream you want to update, i.e. `<API-URI>/streams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
 
@@ -522,10 +499,6 @@ Response:
 ```haxe
 {"hits":[{"creation_date":"2013-12-17","description":"blabla","function":["diff"],"history_size":3,"id":"weDGTMe5RvuT8XBMg-yTYw","last_updated":"2013-12-17T16:43:37.869","name":"myvstream2","streams_involved":["Ef47PMuKS3CQY9hQTxgh3g"],"timestampfrom":"now-1w","user_id":"testuser"}]}
 ```
-
-## Updating a Data-Point
-Not allowed in the system.
-
 ## Updating a Virtual-Stream
 ###Fields
 ####Accepted Fields
