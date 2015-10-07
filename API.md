@@ -35,28 +35,6 @@ Response:
 ```
 This has now added the given user document to the system and it was assigned the id `user` from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
-##Resources
-##Creating a Resource
-
-###Fields
-####Accepted Fields
-* name - string
-* description - string
-* model - string
-* manufacturer - string
-
-A resource is created by doing a POST request to the API at the resources tab, i.e. `<API-URI>/resources`, where you send along a JSON object that is the resource that you want to create.
-
-###Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: application/json" -d '{"description": "The AM2302 is a wired version of the DHT22, in a large plastic body. It is a basic, low-cost digital temperature and humidity sensor.", "manufacturer": "unknown", "model": "AM2302", "name": "AM2302"}'
-```
-Response:
-```haxe
-{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":1}
-```
-This has now added the resource document to the system and it was assigned the id `yYiUDG6QRfiVt2ey37AuDA` from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
-
 # Reading
 ## Reading a User or listing several Users
 A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. `<API-URI>/users/<UID>` or if you want to list all users do a GET request to the users tab, i.e. `<API-URI>/users`.
@@ -79,6 +57,28 @@ Response:
 {"users":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
 ```
 This will return of all user documents currently in the system.
+
+##Resources
+##Creating a Resource
+
+###Fields
+####Accepted Fields
+* name - string
+* description - string
+* model - string
+* manufacturer - string
+
+A resource is created by doing a POST request to the API at the resources tab, i.e. `<API-URI>/resources`, where you send along a JSON object that is the resource that you want to create.
+
+###Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPOST 'localhost:8000/resources' -H "Content-type: application/json" -d '{"description": "The AM2302 is a wired version of the DHT22, in a large plastic body. It is a basic, low-cost digital temperature and humidity sensor.", "manufacturer": "unknown", "model": "AM2302", "name": "AM2302"}'
+```
+Response:
+```haxe
+{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":1}
+```
+This has now added the resource document to the system and it was assigned the id `yYiUDG6QRfiVt2ey37AuDA` from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
 
 ##Streams
 ##Creating a Stream
