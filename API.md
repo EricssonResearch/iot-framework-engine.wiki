@@ -58,6 +58,37 @@ Response:
 ```
 This will return of all user documents currently in the system.
 
+## Updating a User
+A user is updated by doing a PUT request to the API at the users tab with the id of the user you want to update, i.e. `<API-URI>/users/<UID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPUT 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg' -H "Content-type: application/json" -d '{"username" : "Andreas"}'
+```
+Response (now):
+```haxe
+{"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":1,"exists":true,"_source":{"username":"Tomas"}}
+```
+The Response should look like this, it will be changed soon:
+```haxe
+{"ok":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":2}
+```
+
+This will now update the user document with the given user id to have the new username of Andreas, all the other fields will have the same values as before the update. 
+
+## Deleting a User
+A user is deleted by doing a DELETE request to the API at the users tab with the id of the user you want to delete, i.e. `<API-URI>/users/<UID>`.
+
+### Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XDELETE 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg'
+```
+Response:
+```haxe
+{"ok":true,"found":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":3}
+```
+This has now deleted the user document with the given user id from the Elastic-Search data store.This should also delete all resource documents owned by the given user id and all streams and virtual streams that belong to these resources and delete all the data-points and vsdatapoints belonging to them.
+
 ##Resources
 ##Creating a Resource
 
@@ -79,6 +110,54 @@ Response:
 {"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":1}
 ```
 This has now added the resource document to the system and it was assigned the id `yYiUDG6QRfiVt2ey37AuDA` from elastic search, the document is of type resource, under index sensorcloud, the post was ok and the document now have version one.
+
+## Updating a Resource
+
+A resource is updated by doing a PUT request to the API at the resources tab with the id of the resource you want to update, i.e. `<API-URI>/resources/<RID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPUT 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA' -H "Content-type: application/json" -d '{"name" : "Resource0","description":"Temperature in Uppsala Centrum"}'
+```
+Response:
+```haxe
+{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":2}
+```
+This will now update the resource document with the given resource id to have the new name of Resource0 and the new description of Temperature in Uppsala Centrum, all the other fields will have the same values as before the update.
+
+## Searching for Resources
+Resources are searched by doing a POST request to the API at the resources tab with the _search operation and sending the JSON with the query. `<API-URI>/resources/_search`.
+
+### Parameters:
+```haxe
+Size - It allows you to configure the maximum amount of hits to be returned.
+From - It defines the offset from the first result you want to fetch.
+```
+
+### Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPOST 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources/_search' -H "Content-Type: application/json" -d '{"query" : {"query_string" : {"query" : "Temperature"}}}'
+```
+
+Response:
+```haxe
+{"took":28,"timed_out":false,"_shards":{"total":5,"successful":5,"failed":0},"hits":{"total":1,"max_score":1.0,"hits":[{"_index":"sensorcloud","_type":"resource","_id":"ijX1afSDQcWQg3fXfkq0oQ","_score":1.0,"_source":{"user_id":"E9ECUfb3Q6eNq6e8d1pgUg","name":"Resource1","tags":"temperature,Uppsala","description":"Temperature in Uppsala","type":"Temperature","manufacturer":"Ericsson","model":"MES013","make":"23","serial":"0943123","location":"59.8581,17.6447","active":"true","uri":"http://uppsala.com","polling_freq":"20","creation_date":"2013-09-23"}}]}}
+```
+
+This will return all the resources from the Elastic-Search data store. In the JSON you can use all the queries types available in ElasticSearch.
+
+## Deleting a Resource
+A resource is deleted by doing a DELETE request to the API at the resources tab with the id of the resource you want to delete, i.e. `<API-URI>/resources/<RID>`.
+
+### Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XDELETE 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA'
+```
+Response:
+```haxe
+{"ok":true,"found":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":3}
+```
+This has now deleted the resource document with the given resource id from the Elastic-Search data store. This will also delete all stream documents owned by the given resource id and should also delete all the data-points belonging to these streams but this is not implemented yet.
 
 ##Streams
 ##Creating a Stream
@@ -117,6 +196,84 @@ Response:
 ```
 This has now added the stream document to the system and it was assigned the id `lEUbrYY3RT-VY-rdffE2Ug` from elastic search, the document is of type stream, under index sensorcloud, the post was ok and the document now have version one.
 (add example for the other URI)
+
+## Updating a Stream
+
+###Fields
+####Accepted Fields
+* resource_id - string
+* name - string
+* tags - string
+* description - string
+* private - boolean
+* type - string
+* accuracy - float
+* min_val - float
+* max_val - float
+* active - boolean
+* location - geo_point
+
+####Restricted Fields
+* quality - float
+* user_ranking - double
+* subscribers - integer
+* last_update - date
+* creation_date - date
+* history_size - long
+
+A stream is updated by doing a PUT request to the API at the streams tab with the id of the stream you want to update, i.e. `<API-URI>/streams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPUT 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug' -H "Content-type: application/json" -d '{"name" : "Stream0","description":"Temperature in Uppsala Centrum in Celsius"}'
+```
+Response:
+```haxe
+{"ok":true,"_index":"sensorcloud","_type":"stream","_id":"lEUbrYY3RT-VY-rdffE2Ug","_version":2}
+```
+This will now update the stream document with the given stream id to have the new name of Stream0 and the new description of Temperature in Uppsala Centrum in Celsius, all the other fields will have the same values as before the update.
+
+## Searching for Streams
+Streams are searched by doing a POST request to the API at the streams tab with the _search operation and sending the JSON with the query. `<API-URI>/streams/_search`.
+
+### Parameters:
+```haxe
+Size - It allows you to configure the maximum amount of hits to be returned.
+From - It defines the offset from the first result you want to fetch.
+```
+
+### Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPOST 'localhost:8000/streams/_search'  -H "Content-Type: application/json" -d '{"query" : {"query_string" : {"query" : "Norrtalje"}}}'
+
+```
+
+Response:
+```haxe
+{"took":22,"timed_out":false,"_shards":{"total":5,"successful":5,"failed":0},"hits":{"total":1,"max_score":1.0,"hits":[{"_index":"sensorcloud","_type":"stream","_id":"EjOuve1EQ-qgD_Q55LpYLQ","_score":1.0,"_source":{"resource_id":"yYiUDG6QRfiVt2ey37AuDA","name":"Stream1","tags":"temperature,celsius,Norrtalje","description":"Temperature in Celsius in Norrtalje","private":"false","type":"Temperature","unit":"celsius","accuracy":0.95,"min_val":-50.0,"max_val":50.0,"active":"true","user_ranking":10.0,"subscribers":6,"last_updated":"2013-10-05T010502.0000", "creation_date":"2013-10-01","history_size": 5000,"location":"59.7667,18.7000"}}]}}
+```
+
+## Deleting a Stream
+A stream is deleted by doing a DELETE request to the API at the stream tab with the id of the stream you want to delete, i.e. `<API-URI>/streams/<SID>`.
+
+### Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XDELETE 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug'
+```
+Response:
+```haxe
+{"ok":true,"found":true,"_index":"sensorcloud","_type":"stream","_id":"lEUbrYY3RT-VY-rdffE2Ug","_version":3}
+```
+This has now deleted the stream document with the given stream id from the Elastic-Search data store. This will also delete all the data-points owned by the given stream id.
+
+## Deleting a Data-Point
+You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
+
+However, it is possible to go around this limitation in the API by addressing directly the elastic search backend using a "Delete By Query" command:
+
+```haxe
+curl -XDELETE 'localhost:9200/sensorcloud/datapoint/_query?stream_id:[STREAM_ID_HERE]'
+```
 
 ##Data-Points
 ##Creating a Data-Point
@@ -163,6 +320,35 @@ In this example we assume that the content of the data conforms to the following
 ```haxe
 {"data":[{"timestamp":"2013-12-04T17:43:02.000","value":117.96},{"timestamp":"2013-12-04T17:47:02.000","value":117.96}]}
 ```
+
+## Searching for Data-Points
+Datapoints are searched by doing a POST or GET request to the API at the data tab with the _search operation and sending the JSON with the query. `<API-URI>/streams/_search`.
+
+### Parameters:
+```haxe
+timeStampFrom - Starting timestamp to be returned.
+timeStampTo - It defines the offset from the first result you want to fetch.
+```
+Examples:
+```haxe
+user@host ~ $ curl -XPOST localhost:8000/streams/Stream_Id/data/_search -d '{
+		"size" : 100,
+		query:{
+ 		   "filtered" : {
+ 		       "query" : {
+  		          "term" : { "streamid" : Stream_Id }
+  		      }, "filter" : {  "range" : {    "timestamp" : {"gte" : timestampFromValue,"lte" : timestampToValue}}}}
+		 },"sort" : [{"timestamp" : {"order" : "asc"}}]  }'
+```
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams/Stream_Id/data/_search\?timestampFrom\=timestampFromValue\&timestampTo\=timestampToValue'
+```
+```haxe
+user@host ~ $ curl -XGET 'localhost:8000/streams/Stream_Id/data/_search\?timestampFrom\=timestampFromValue'
+```
+
+In both GET cases the datapoints are returned sorted.
+
 ##Virtual-Streams
 ##Creating a Virtual-Stream
 
@@ -325,104 +511,16 @@ Response:
 {"data":[{"id":"8yqXYdnxT9ew7Bg96dR6eA","stream_id":"weDGTMe5RvuT8XBMg-yTYw","timestamp":"2013-12-17T16:43:37.869","value":3.0},{"id":"bhz-tm1oTvu901syAPoUVg","stream_id":"weDGTMe5RvuT8XBMg-yTYw","timestamp":"2013-12-17T16:42:56.311","value":6.0},{"id":"pMUdBDk6RQagPPi5Q1yj4Q","stream_id":"weDGTMe5RvuT8XBMg-yTYw","timestamp":"2013-12-17T16:43:19.184","value":10.0}]}
 ```
 
-# Updating
-
-
-###Fields
-####Accepted Fields
-* username - string
-* private - boolean
-
-
-## Updating a User
-A user is updated by doing a PUT request to the API at the users tab with the id of the user you want to update, i.e. `<API-URI>/users/<UID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
-
-###  Example (webmachine running locally):
+## Searching for Virtual-Streams
+Virtual Streams are searched by doing a POST request to the API at the vstreams tab with the _search operation and sending the JSON with the query. `<API-URI>/vstreams/_search`.
+Example:
 ```haxe
-user@host ~ $ curl -XPUT 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg' -H "Content-type: application/json" -d '{"username" : "Andreas"}'
-```
-Response (now):
-```haxe
-{"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":1,"exists":true,"_source":{"username":"Tomas"}}
-```
-The Response should look like this, it will be changed soon:
-```haxe
-{"ok":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":2}
-```
-
-This will now update the user document with the given user id to have the new username of Andreas, all the other fields will have the same values as before the update. 
-
-
-
-## Updating a Resource
-
-###Fields
-####Accepted Fields
-* user_id - string
-* name - string
-* tags - string
-* model - string
-* description - string
-* type - string
-* manufacturer - string
-* uri - string
-* polling_freq - integer
-* creation_date - date
-* uuid - string
-* active - boolean
-* location - geo_point
-
-####Restricted Fields
-* creation_date - date
-
-A resource is updated by doing a PUT request to the API at the resources tab with the id of the resource you want to update, i.e. `<API-URI>/resources/<RID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
-
-###  Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XPUT 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA' -H "Content-type: application/json" -d '{"name" : "Resource0","description":"Temperature in Uppsala Centrum"}'
+curl -XPOST localhost:8000/vstreams/_search -d '{"size" : 100,query:{"term" : { "user_id" : "testuser" }} }'
 ```
 Response:
 ```haxe
-{"ok":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":2}
+{"hits":[{"creation_date":"2013-12-17","description":"blabla","function":["diff"],"history_size":3,"id":"weDGTMe5RvuT8XBMg-yTYw","last_updated":"2013-12-17T16:43:37.869","name":"myvstream2","streams_involved":["Ef47PMuKS3CQY9hQTxgh3g"],"timestampfrom":"now-1w","user_id":"testuser"}]}
 ```
-This will now update the resource document with the given resource id to have the new name of Resource0 and the new description of Temperature in Uppsala Centrum, all the other fields will have the same values as before the update.
-
-## Updating a Stream
-
-###Fields
-####Accepted Fields
-* resource_id - string
-* name - string
-* tags - string
-* description - string
-* private - boolean
-* type - string
-* accuracy - float
-* min_val - float
-* max_val - float
-* active - boolean
-* location - geo_point
-
-####Restricted Fields
-* quality - float
-* user_ranking - double
-* subscribers - integer
-* last_update - date
-* creation_date - date
-* history_size - long
-
-
-A stream is updated by doing a PUT request to the API at the streams tab with the id of the stream you want to update, i.e. `<API-URI>/streams/<SID>`. This update will happen in a field by field fashion, i.e. that a field in the document in the system will only change value if the field is specified in the update document that is passed to webmachine.
-
-###  Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XPUT 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug' -H "Content-type: application/json" -d '{"name" : "Stream0","description":"Temperature in Uppsala Centrum in Celsius"}'
-```
-Response:
-```haxe
-{"ok":true,"_index":"sensorcloud","_type":"stream","_id":"lEUbrYY3RT-VY-rdffE2Ug","_version":2}
-```
-This will now update the stream document with the given stream id to have the new name of Stream0 and the new description of Temperature in Uppsala Centrum in Celsius, all the other fields will have the same values as before the update.
 
 ## Updating a Data-Point
 Not allowed in the system.
@@ -450,54 +548,7 @@ Response:
 
 This will now update the virtual stream document with the given vstream id to have a name and description, while all the other fields will have the same values as before the update.
 
-# Deleting
-## Deleting a User
-A user is deleted by doing a DELETE request to the API at the users tab with the id of the user you want to delete, i.e. `<API-URI>/users/<UID>`.
-
-### Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XDELETE 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg'
-```
-Response:
-```haxe
-{"ok":true,"found":true,"_index":"sensorcloud","_type":"user","_id":"E9ECUfb3Q6eNq6e8d1pgUg","_version":3}
-```
-This has now deleted the user document with the given user id from the Elastic-Search data store.This should also delete all resource documents owned by the given user id and all streams and virtual streams that belong to these resources and delete all the data-points and vsdatapoints belonging to them.
-
-## Deleting a Resource
-A resource is deleted by doing a DELETE request to the API at the resources tab with the id of the resource you want to delete, i.e. `<API-URI>/resources/<RID>`.
-
-### Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XDELETE 'localhost:8000/resources/yYiUDG6QRfiVt2ey37AuDA'
-```
-Response:
-```haxe
-{"ok":true,"found":true,"_index":"sensorcloud","_type":"resource","_id":"yYiUDG6QRfiVt2ey37AuDA","_version":3}
-```
-This has now deleted the resource document with the given resource id from the Elastic-Search data store. This will also delete all stream documents owned by the given resource id and should also delete all the data-points belonging to these streams but this is not implemented yet.
-
-## Deleting a Stream
-A stream is deleted by doing a DELETE request to the API at the stream tab with the id of the stream you want to delete, i.e. `<API-URI>/streams/<SID>`.
-
-### Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XDELETE 'localhost:8000/streams/lEUbrYY3RT-VY-rdffE2Ug'
-```
-Response:
-```haxe
-{"ok":true,"found":true,"_index":"sensorcloud","_type":"stream","_id":"lEUbrYY3RT-VY-rdffE2Ug","_version":3}
-```
-This has now deleted the stream document with the given stream id from the Elastic-Search data store. This will also delete all the data-points owned by the given stream id.
-
-## Deleting a Data-Point
-You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
-
-However, it is possible to go around this limitation in the API by addressing directly the elastic search backend using a "Delete By Query" command:
-
-```haxe
-curl -XDELETE 'localhost:9200/sensorcloud/datapoint/_query?stream_id:[STREAM_ID_HERE]'
-```
+This will return all the streams from the Elastic-Search data store. In the JSON you can use all the queries types available in ElasticSearch.
 
 ## Deleting a Virtual-Stream
 A virtual stream is deleted by doing a DELETE request to the API at the vstreams tab with the id of the virtual stream to be deleted, i.e. `<API-URI>/vstreams/<SID>`.
@@ -511,96 +562,6 @@ Response:
 {"ok":true,"found":true,"_index":"sensorcloud","_type":"virtual_stream","_id":"4Qrp_S3PRESLaK9jIqb6eg","_version":5}
 ```
 This has now deleted the vstream document with the given vstream id from the Elastic-Search data store. This will also delete all the vsdatapoints owned by the virtual stream.
-
-## Deleting a Group
-Not implemented yet.
-
-# Searching
-## Searching for Users
-Not implemented yet.
-
-## Searching for Resources
-Resources are searched by doing a POST request to the API at the resources tab with the _search operation and sending the JSON with the query. `<API-URI>/resources/_search`.
-
-### Parameters:
-```haxe
-Size - It allows you to configure the maximum amount of hits to be returned.
-From - It defines the offset from the first result you want to fetch.
-```
-
-### Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg/resources/_search' -H "Content-Type: application/json" -d '{"query" : {"query_string" : {"query" : "Temperature"}}}'
-```
-
-Response:
-```haxe
-{"took":28,"timed_out":false,"_shards":{"total":5,"successful":5,"failed":0},"hits":{"total":1,"max_score":1.0,"hits":[{"_index":"sensorcloud","_type":"resource","_id":"ijX1afSDQcWQg3fXfkq0oQ","_score":1.0,"_source":{"user_id":"E9ECUfb3Q6eNq6e8d1pgUg","name":"Resource1","tags":"temperature,Uppsala","description":"Temperature in Uppsala","type":"Temperature","manufacturer":"Ericsson","model":"MES013","make":"23","serial":"0943123","location":"59.8581,17.6447","active":"true","uri":"http://uppsala.com","polling_freq":"20","creation_date":"2013-09-23"}}]}}
-```
-
-This will return all the resources from the Elastic-Search data store. In the JSON you can use all the queries types avaiable in ElasticSearch.
-
-## Searching for Streams
-Streams are searched by doing a POST request to the API at the streams tab with the _search operation and sending the JSON with the query. `<API-URI>/streams/_search`.
-
-### Parameters:
-```haxe
-Size - It allows you to configure the maximum amount of hits to be returned.
-From - It defines the offset from the first result you want to fetch.
-```
-
-### Example (webmachine running locally):
-```haxe
-user@host ~ $ curl -XPOST 'localhost:8000/streams/_search'  -H "Content-Type: application/json" -d '{"query" : {"query_string" : {"query" : "Norrtalje"}}}'
-
-```
-
-Response:
-```haxe
-{"took":22,"timed_out":false,"_shards":{"total":5,"successful":5,"failed":0},"hits":{"total":1,"max_score":1.0,"hits":[{"_index":"sensorcloud","_type":"stream","_id":"EjOuve1EQ-qgD_Q55LpYLQ","_score":1.0,"_source":{"resource_id":"yYiUDG6QRfiVt2ey37AuDA","name":"Stream1","tags":"temperature,celsius,Norrtalje","description":"Temperature in Celsius in Norrtalje","private":"false","type":"Temperature","unit":"celsius","accuracy":0.95,"min_val":-50.0,"max_val":50.0,"active":"true","user_ranking":10.0,"subscribers":6,"last_updated":"2013-10-05T010502.0000", "creation_date":"2013-10-01","history_size": 5000,"location":"59.7667,18.7000"}}]}}
-```
-
-
-This will return all the streams from the Elastic-Search data store. In the JSON you can use all the queries types avaiable in ElasticSearch.
-
-## Searching for Data-Points
-Datapoints are searched by doing a POST or GET request to the API at the data tab with the _search operation and sending the JSON with the query. `<API-URI>/streams/_search`.
-
-### Parameters:
-```haxe
-timeStampFrom - Starting timestamp to be returned.
-timeStampTo - It defines the offset from the first result you want to fetch.
-```
-Examples:
-```haxe
-user@host ~ $ curl -XPOST localhost:8000/streams/Stream_Id/data/_search -d '{
-		"size" : 100,
-		query:{
- 		   "filtered" : {
- 		       "query" : {
-  		          "term" : { "streamid" : Stream_Id }
-  		      }, "filter" : {  "range" : {    "timestamp" : {"gte" : timestampFromValue,"lte" : timestampToValue}}}}
-		 },"sort" : [{"timestamp" : {"order" : "asc"}}]  }'
-```
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/streams/Stream_Id/data/_search\?timestampFrom\=timestampFromValue\&timestampTo\=timestampToValue'
-```
-```haxe
-user@host ~ $ curl -XGET 'localhost:8000/streams/Stream_Id/data/_search\?timestampFrom\=timestampFromValue'
-```
-
-In both GET cases the datapoints are returned sorted.
-
-## Searching for Virtual-Streams
-Virtual Streams are searched by doing a POST request to the API at the vstreams tab with the _search operation and sending the JSON with the query. `<API-URI>/vstreams/_search`.
-Example:
-```haxe
-curl -XPOST localhost:8000/vstreams/_search -d '{"size" : 100,query:{"term" : { "user_id" : "testuser" }} }'
-```
-Response:
-```haxe
-{"hits":[{"creation_date":"2013-12-17","description":"blabla","function":["diff"],"history_size":3,"id":"weDGTMe5RvuT8XBMg-yTYw","last_updated":"2013-12-17T16:43:37.869","name":"myvstream2","streams_involved":["Ef47PMuKS3CQY9hQTxgh3g"],"timestampfrom":"now-1w","user_id":"testuser"}]}
-```
 
 ## General Search
 In order to do a basic search through all the data in the data store, you can use the general search. Streams, groups and users are searched by doing a POST request to the API with the _search operation and sending the JSON with the query. `<API-URI>/_search`.
