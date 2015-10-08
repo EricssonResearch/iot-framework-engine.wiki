@@ -36,24 +36,24 @@ Response:
 This has now added the given user document to the system and it was assigned the id `user` from elastic search, the document is of type user, under index sensorcloud, the post was ok and the document now have version one.
 
 ## Reading a User or listing several Users
-A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. `<API-URI>/users/<UID>` or if you want to list all users do a GET request to the users tab, i.e. `<API-URI>/users`.
+A user is read by doing a GET request to the API at the users tab with the id of the user you want, i.e. `<API-URI>/users/<username>` or if you want to list all users do a GET request to the users tab, i.e. `<API-URI>/users`.
 
 ###  Example (webmachine running locally):
 ```haxe
-user@host ~ $ curl -XGET 'localhost:8000/users/E9ECUfb3Q6eNq6e8d1pgUg'
+user@host ~ $ curl -XGET 'localhost:8000/users/username'
 ```
 Response:
 ```haxe
-{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}
+{"access_token":"access_token","notifications":[],"password":"","private":false,"rankings":[],"refresh_token":"refresh_token","subscriptions":[],"triggers":[],"username":"username"}
 ```
-This will return the user document specified by the user id.
+This will return the user document specified by the user name.
 
 ```haxe
 user@host ~ $ curl -XGET 'localhost:8000/users'
 ```
 Response:
 ```haxe
-{"users":[{"id":"E9ECUfb3Q6eNq6e8d1pgUg","username":"Tomas"}]}
+{"users":[{"access_token":"access_token","notifications":[],"password":"","private":false,"rankings":[],"refresh_token":"refresh_token","subscriptions":[],"triggers":[],"username":"username"}]}
 ```
 This will return of all user documents currently in the system.
 
@@ -252,6 +252,12 @@ Response:
 ```
 This will return of all stream documents owned by resource with the given resource id currently in the system.
 
+## Retrieving all Streams that belong to a certain user
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPOST localhost:8000/streams/_search -H "Content-Type: application/json" -d '{"query" : {"match" : {"user_id" : “username"}}}’
+```
 
 ## Updating a Stream
 
