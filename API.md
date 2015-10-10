@@ -197,7 +197,7 @@ This has now deleted the resource document with the given resource id from the E
 * resource - ( resource_id - string , uuid - string )
 * unit - string
 * uri - string
-* user - string
+* user_id - string
 
 ####Restricted Fields
 * quality - float
