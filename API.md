@@ -327,9 +327,18 @@ Response:
 ```
 This has now added the given data-point document to the system, with the field "streamid" added with value of the given stream id, and it was assigned the id `EKeFQx-FR1CyCxiL4QXpHg` from elastic search, the document is of type data-point, under index sensorcloud, the post was ok and the document now have version one.
 
-##Creating multiple Data-Points
+##Post multiple data-points using a single HTTP request
 
-Even though it is not possible to create multiple data points, a simple script can be used in this case to read a set of data points from an input file and re-use the method described previously for inserting a single Data-Point in a for loop.
+The following HTTP POST request can be used to submit multiple data points using a single HTTP connection:
+
+###  Example (webmachine running locally):
+```haxe
+user@host ~ $ curl -XPOST 'localhost:8000/streams/[stream_id_here]/data' -d '{"batch":[{"value":1.0},{"value":2.0},{"value":3.0},{"value":4.0}]}'
+```
+
+##Submitting multiple Data-Points from a file
+
+The following script can be used in order to read a set of data points from an input file and submit the corresponding data points as multiple http requests to the iot-framework-engine.
 
 ###Example (in python) (webmachine running locally)
 ```python
@@ -388,7 +397,6 @@ Response:
 ```axe
 {"data":[{"id":"EKeFQx-FR1CyCxiL4QXpHg","streamid":"lEUbrYY3RT-VY-rdffE2Ug","timestamp":"20131105T114543.0000","value":-2.5}]}
 ```
-
 
 ## Searching for Data-Points
 Datapoints are searched by doing a POST or GET request to the API at the data tab with the _search operation and sending the JSON with the query. `<API-URI>/streams/_search`.
