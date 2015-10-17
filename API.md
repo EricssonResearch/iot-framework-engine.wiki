@@ -418,13 +418,13 @@ user@host ~ $ curl -XGET 'localhost:8000/streams/Stream_Id/data/_search\?timesta
 
 In both GET cases the datapoints are returned sorted.
 
-## Deleting a Data-Point
-You are currently not allowed to delete data-points without also deleting the stream they are owned by so there is no call for deleting just data-points.
+## Purging all Datapoints from a stream
+You are currently not allowed to delete all data-points without also deleting the stream that owns them
 
-However, it is possible to go around this limitation in the API by addressing directly the elastic search backend using a "Delete By Query" command:
+However, it is possible to go around this limitation in the API by addressing directly the elastic search backend using a "Delete By Query" command such as:
 
 ```haxe
-curl -XDELETE 'localhost:9200/sensorcloud/datapoint/_query?stream_id:[STREAM_ID_HERE]'
+curl -XDELETE localhost:9200/sensorcloud/datapoint/_query -d '{"query" : { "term" : { "stream_id” : “stream_id_here” }}}'
 ```
 
 ##Virtual-Streams
