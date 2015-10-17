@@ -6,22 +6,22 @@ The API handles all external calls to the system in a RESTful manner. The back-e
 ###Fields
 ####Mandatory Fields
 * username - string
-
-####Accepted Fields
-* access_token - string
-* admin - boolean
 * description - string
 * email - string
 * firstname - string
 * image_url - string
 * lastname - string
+* private - boolean
+
+####System-controlled Fields
+* access_token - string
+* admin - boolean
 * notifications - object
 * password - string
 * rankings - ( rank - float , stream_id - string )
 * refresh_token - string
 * subscriptions - ( stream_id - string )
 * triggers - ( function - string, input - float, streams - string )
-* private - boolean
 
 A user is created by doing a POST request to the API at the users tab, i.e. `<API-URI>/users`, where you send along a JSON object that is the user that you want to create.
 
